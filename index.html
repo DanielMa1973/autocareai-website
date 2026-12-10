@@ -1,10 +1,12 @@
 <!DOCTYPE html>
+<!-- AutocareAI 官网 v3.8 · 2026-12-10 · 体验区说明改为“上线后，为企业定制专属方案，包括 logo、特色服务和价格等”；第二句改为“而是客户随时有求，服务顾问必应”，删“随时，随地”；场景顺序：车上 → 有求必应 → Google；场景和聊天窗里的“你的门店”改为“**门店”；“不再上 Google”改为“不用上 Google”；第三句改为“不是叫你加班，而是客户有求、服务顾问必应，随时随地”；“智能保养贴”加粗+虚线，悬停/点击弹出解释；“车窗贴”更名为“智能保养贴 / Smart Service Tag”；体验区改为内嵌真实聊天窗（带服务顾问头像）；主按钮改为“首月 $49 体验”直连 Stripe 付款；首尾主题统一为“让你的服务顾问，跟着每辆车出发”；首屏左文右图、定位三句话并入场景、删除重复区块；首月 $49；精简版：首屏一句承诺 + 四场景 + 定位三句话 + 算账 + 体验 + 定价 + 5 条 FAQ -->
 <html lang="zh-Hans">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AutocareAI — 下班了，客户还在问 | GTA汽修门店AI服务顾问</title>
-  <meta name="description" content="为多伦多/GTA汽修门店定制的AI服务顾问：24小时在线、中英双语、像老师傅一样把车况讲明白，把深夜和周末的咨询直接约进店。$199/月起，首月 $29 试用。">
+  <meta name="version" content="v3.8 2026-12-10">
+  <title>AutocareAI — 让你的服务顾问，跟着每辆车出发 | GTA汽修门店AI服务顾问</title>
+  <meta name="description" content="为多伦多/GTA汽修门店定制的中英双语AI服务顾问：下班替你接咨询，交车后跟着客户的车走，把Google来的客人留在你店里。没有官网也能用。$199/月起，首月 $49。">
   <link rel="canonical" href="https://autocareai.ca/">
   <link rel="alternate" hreflang="zh-Hans" href="https://autocareai.ca/">
   <link rel="alternate" hreflang="en" href="https://autocareai.ca/?lang=en">
@@ -12,9 +14,10 @@
   <meta name="theme-color" content="#0F1E3C">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AutocareAI">
-  <meta property="og:title" content="AutocareAI — 下班了，客户还在问">
-  <meta property="og:description" content="GTA汽修门店专属AI服务顾问：24小时在线、中英双语，把深夜和周末的咨询直接约进店。">
+  <meta property="og:title" content="AutocareAI — 让你的服务顾问，跟着每辆车出发">
+  <meta property="og:description" content="GTA汽修门店的中英双语AI服务顾问：下班替你接咨询，交车后跟着客户的车走。首月 $49。">
   <meta property="og:url" content="https://autocareai.ca">
+  <meta property="og:image" content="https://autocareai.ca/images/scene-car.webp">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -23,16 +26,9 @@
   "name": "AutocareAI",
   "alternateName": "Auto3iii Technology Ca. Ltd",
   "url": "https://autocareai.ca",
-  "description": "为 GTA 汽修门店定制 AI 服务顾问的 B2B SaaS 公司：24 小时中英双语接待门店客户，把车况讲明白，把咨询约进店。An AI service advisor for auto repair shops in the Greater Toronto Area.",
+  "description": "为 GTA 汽修门店定制 AI 服务顾问的 B2B SaaS 公司：24 小时中英双语接待门店客户，用 NFC 智能保养贴把服务顾问放到每个客户的车上。An AI service advisor for auto repair shops in the Greater Toronto Area.",
   "address": { "@type": "PostalAddress", "addressLocality": "Toronto", "addressRegion": "ON", "addressCountry": "CA" },
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "telephone": "+1-647-619-2775",
-    "email": "daniel@autocareai.ca",
-    "contactType": "sales",
-    "areaServed": "CA",
-    "availableLanguage": ["zh", "en"]
-  }
+  "contactPoint": { "@type": "ContactPoint", "telephone": "+1-647-619-2775", "email": "daniel@autocareai.ca", "contactType": "sales", "areaServed": "CA", "availableLanguage": ["zh", "en"] }
 }
   </script>
   <script type="application/ld+json">
@@ -44,14 +40,8 @@
   "provider": { "@id": "https://autocareai.ca/#organization" },
   "areaServed": { "@type": "Place", "name": "Greater Toronto Area" },
   "audience": { "@type": "Audience", "audienceType": "汽修门店 / Auto Repair Shops" },
-  "offers": {
-    "@type": "Offer",
-    "price": "199",
-    "priceCurrency": "CAD",
-    "priceSpecification": { "@type": "UnitPriceSpecification", "price": "199", "priceCurrency": "CAD", "unitText": "MONTH" },
-    "url": "https://autocareai.ca/#pricing"
-  },
-  "description": "24/7 中英双语 AI 服务顾问，嵌入门店官网，解读车况、回答价格区间、引导预约。按月订阅，$199 CAD/月起，新门店首月 $29 试用。"
+  "offers": { "@type": "Offer", "price": "199", "priceCurrency": "CAD", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "199", "priceCurrency": "CAD", "unitText": "MONTH" }, "url": "https://autocareai.ca/#pricing" },
+  "description": "24/7 中英双语 AI 服务顾问：嵌入门店官网或使用托管页面（没有官网也能用），可配 NFC 智能保养贴。解读车况、给价格区间、引导预约。$199 CAD/月起，首月 $49。"
 }
   </script>
   <script type="application/ld+json">
@@ -59,12 +49,11 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "汽修店怎么上线 AI 服务顾问？", "acceptedAnswer": { "@type": "Answer", "text": "填写约 15 分钟的门店信息表（服务项目、价格区间、营业时间等），AutocareAI 在 3 个工作日内完成定制并发送测试链接。老板确认效果后，交付一行嵌入代码即可在门店官网上线。" } },
-    { "@type": "Question", "name": "AI 会不会替门店乱报价、乱承诺？", "acceptedAnswer": { "@type": "Answer", "text": "不会。AI 只给门店设定的参考价格区间，不承诺具体报价或维修时长，不处理投诉纠纷，拿不准的问题会引导客户直接联系门店。" } },
-    { "@type": "Question", "name": "AI 说话能不能像老板本人？", "acceptedAnswer": { "@type": "Answer", "text": "可以。进阶服务会根据老板真实的说话方式（聊天记录或简短访谈）定制语气，打招呼、解释价格、安抚客户都更像老板本人。" } },
-    { "@type": "Question", "name": "AI 服务顾问多少钱？", "acceptedAnswer": { "@type": "Answer", "text": "月度订阅，$199 CAD/月起，具体费用依门店情况浮动。新门店首月 $29 试用：AI 配置好、老板确认效果后再绑卡开通，试用期内随时取消，不再续费；满一个月后按 $199/月起自动续订。" } },
-    { "@type": "Question", "name": "客户对话记录安全吗？", "acceptedAnswer": { "@type": "Answer", "text": "每家门店的对话记录严格隔离，仅本门店可见，数据处理遵循加拿大隐私法 PIPEDA。" } },
-    { "@type": "Question", "name": "AI 能回答哪些问题？", "acceptedAnswer": { "@type": "Answer", "text": "故障症状解读、保养周期、门店服务和价格区间、营业时间与预约，也能陪客户聊买车成本、保险、停车等用车问题，让客户平时就愿意来问。" } }
+    { "@type": "Question", "name": "我的汽修店没有官网，能用 AI 服务顾问吗？", "acceptedAnswer": { "@type": "Answer", "text": "能。AutocareAI 提供托管页面，打开就是 AI 服务顾问的对话框。把链接填进 Google 商家资料的“网站”一栏，再配上前台二维码和智能保养贴即可。" } },
+    { "@type": "Question", "name": "智能保养贴是什么？客人要下载 App 吗？", "acceptedAnswer": { "@type": "Answer", "text": "不用下载 App。智能保养贴交车时贴在挡风玻璃角落（就是平时贴换机油提醒的位置），内含 NFC 芯片和二维码，客人用手机碰一下或扫一下，就直接打开和门店 AI 服务顾问的对话。" } },
+    { "@type": "Question", "name": "AI 会不会替门店乱报价、乱承诺？", "acceptedAnswer": { "@type": "Answer", "text": "不会。AI 只给门店设定的参考价格区间，不承诺具体报价或维修时长，不处理投诉纠纷，拿不准的问题会引导客户联系门店。" } },
+    { "@type": "Question", "name": "AI 说话能不能像老板本人？", "acceptedAnswer": { "@type": "Answer", "text": "可以。进阶服务会根据老板真实的说话方式定制语气，打招呼、解释价格、安抚客户都更像本人。" } },
+    { "@type": "Question", "name": "客户对话记录安全吗？", "acceptedAnswer": { "@type": "Answer", "text": "每家门店的对话记录严格隔离，仅本门店可见，数据处理遵循加拿大隐私法 PIPEDA。" } }
   ]
 }
   </script>
@@ -126,6 +115,9 @@
     /* DM WELCOME */
     #dm-bar { display: none; background: var(--gold); color: var(--navy); }
     #dm-bar.show { display: block; }
+    #sub-bar { display: none; background: #DCFCE7; color: #14532D; }
+    #sub-bar.show { display: block; }
+    #sub-bar p { font-size: 14px; font-weight: 600; }
     .dm-in { max-width: var(--max); margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
     .dm-in p { font-size: 14px; font-weight: 600; }
     .dm-in .dm-actions { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; }
@@ -133,85 +125,127 @@
     .dm-x { background: none; border: none; font-size: 20px; color: var(--navy); cursor: pointer; padding: 4px 8px; }
 
     /* HERO */
-    .hero { background: radial-gradient(1200px 500px at 85% -10%, #1D3466 0%, transparent 60%), var(--navy); color: var(--white); overflow: hidden; }
-    .hero-in { max-width: var(--max); margin: 0 auto; padding: 72px 24px 80px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+    .hero { background: radial-gradient(1000px 520px at 80% 10%, #1D3466 0%, transparent 60%), var(--navy); color: var(--white); }
+    .hero-in { max-width: var(--max); margin: 0 auto; padding: 72px 24px 80px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 48px; align-items: center; }
+    .hero-vis { position: relative; aspect-ratio: 640 / 440; }
+    .hero-vis svg { position: absolute; inset: 0; width: 100%; height: 100%; }
     .eyebrow { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(245,166,35,.45); color: var(--gold); border-radius: 999px; padding: 5px 14px; font-size: 13px; font-weight: 600; letter-spacing: .3px; }
     .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 0 4px rgba(74,222,128,.18); }
-    .hero h1 { font-size: clamp(38px, 5.6vw, 64px); line-height: 1.08; font-weight: 900; letter-spacing: -1.5px; margin: 22px 0 18px; text-wrap: balance; }
+    .hero h1 { font-size: clamp(40px, 5.6vw, 66px); line-height: 1.08; font-weight: 900; letter-spacing: -1.5px; margin: 22px 0 18px; text-wrap: balance; }
     .hero h1 span { color: var(--gold); display: block; }
-    .hero-sub { font-size: 18px; line-height: 1.7; color: #CCD3E0; max-width: 540px; text-wrap: pretty; }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 26px; }
-    .hero-ctas .btn { padding: 14px 24px; font-size: 16px; }
+    .hero-sub { font-size: 19px; line-height: 1.7; color: #CCD3E0; max-width: 520px; text-wrap: pretty; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 24px; }
+    .hero-ctas .btn { padding: 15px 26px; font-size: 16px; }
     .hero-facts { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 14px; color: #B9C2D3; }
     .hero-facts span { display: inline-flex; align-items: center; gap: 7px; }
     .hero-facts svg { width: 16px; height: 16px; color: var(--gold); }
-    .hero-contact { margin-top: 16px; font-size: 13.5px; color: #9AA5BA; }
-    .hero-contact a { color: #E5E9F1; text-decoration: underline; text-underline-offset: 3px; }
+    .hero-trust { margin-top: 18px; font-size: 13.5px; color: #9AA5BA; }
+    .hero-trust b { color: #E5E9F1; font-weight: 600; }
 
-    /* HERO PHONE MOCKUP */
-    .phone { background: #0B1427; border: 1px solid rgba(255,255,255,.1); border-radius: 28px; padding: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 8px rgba(255,255,255,.03); max-width: 400px; margin-left: auto; width: 100%; }
-    .phone-head { display: flex; align-items: center; gap: 10px; padding: 10px 12px 14px; border-bottom: 1px solid rgba(255,255,255,.08); }
-    .ph-av { width: 36px; height: 36px; border-radius: 50%; background: var(--gold); color: var(--navy); display: grid; place-items: center; font-weight: 800; font-size: 14px; }
-    .ph-name { font-size: 14px; font-weight: 700; }
-    .ph-status { font-size: 11.5px; color: #8FA0BD; display: flex; align-items: center; gap: 5px; }
-    .ph-status i { width: 6px; height: 6px; border-radius: 50%; background: #4ADE80; }
-    .ph-time { text-align: center; font-size: 11.5px; color: #8FA0BD; margin: 14px 0 6px; }
-    .ph-time b { color: var(--gold); font-weight: 600; }
-    .ph-body { padding: 4px 6px 10px; display: flex; flex-direction: column; gap: 10px; min-height: 400px; }
-    .bub { max-width: 86%; font-size: 13.5px; line-height: 1.6; padding: 9px 13px; border-radius: 16px; opacity: 0; transform: translateY(8px); animation: pop .45s ease forwards; }
-    .bub.u { align-self: flex-end; background: var(--gold); color: var(--navy); font-weight: 500; border-bottom-right-radius: 4px; }
-    .bub.a { align-self: flex-start; background: rgba(255,255,255,.09); color: #E8ECF3; border-bottom-left-radius: 4px; }
-    .bub.ok { background: rgba(74,222,128,.14); color: #CFF7DC; border: 1px solid rgba(74,222,128,.35); }
-    .bub:nth-child(1) { animation-delay: .4s; } .bub:nth-child(2) { animation-delay: 1.4s; } .bub:nth-child(3) { animation-delay: 2.6s; }
-    .bub:nth-child(4) { animation-delay: 3.4s; } .bub:nth-child(5) { animation-delay: 4.4s; } .bub:nth-child(6) { animation-delay: 5.6s; }
-    @keyframes pop { to { opacity: 1; transform: none; } }
-    .ph-caption { text-align: center; font-size: 12px; color: #8FA0BD; margin-top: 12px; }
+
+    /* SCENES (coded) */
+    .scenes-sec { padding: 88px 0 40px; }
+    .sc-row { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 56px; align-items: center; margin-bottom: 88px; }
+    .sc-row.rev { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+    .sc-row.rev .sc-text { order: 2; }
+    .sc-text .n { display: block; font-size: 17px; font-weight: 600; color: var(--muted); }
+    .sc-text .n s { text-decoration-thickness: 2px; text-decoration-color: rgba(91,100,114,.55); }
+    .sc-text h2 em { font-style: normal; color: var(--gold-ink); }
+    .sc-text h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; letter-spacing: -.8px; color: var(--navy); font-weight: 900; margin: 14px 0 14px; text-wrap: balance; }
+    .sc-text p { font-size: 17px; color: var(--muted); line-height: 1.75; max-width: 440px; text-wrap: pretty; }
+    .sc-vis { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 16 / 11; background: var(--navy); box-shadow: 0 24px 60px rgba(15,30,60,.22); }
+    .av { background: #C9A96E url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI+CiAgPGRlZnM+PGNsaXBQYXRoIGlkPSJjIj48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjEwMCIvPjwvY2xpcFBhdGg+PC9kZWZzPgogIDxnIGNsaXAtcGF0aD0idXJsKCNjKSI+CiAgICA8cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0M5QTk2RSIvPgogICAgPGNpcmNsZSBjeD0iMTAwIiBjeT0iMTAwIiByPSI3OCIgZmlsbD0iI0Q4QkM4NiIvPgogICAgPHBhdGggZD0iTTI4IDIxMCBDMzQgMTU4IDY0IDE0MiAxMDAgMTQyIEMxMzYgMTQyIDE2NiAxNTggMTcyIDIxMCBaIiBmaWxsPSIjMUYyQTQ0Ii8+CiAgICA8cGF0aCBkPSJNODIgMTQyIEwxMDAgMTcwIEwxMTggMTQyIFoiIGZpbGw9IiNGNUYxRTgiLz4KICAgIDxyZWN0IHg9Ijg4IiB5PSIxMjAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNiIgcng9IjgiIGZpbGw9IiNFOUI5OEYiLz4KICAgIDxlbGxpcHNlIGN4PSI2MSIgY3k9Ijk2IiByeD0iOCIgcnk9IjExIiBmaWxsPSIjRTlCOThGIi8+CiAgICA8ZWxsaXBzZSBjeD0iMTM5IiBjeT0iOTYiIHJ4PSI4IiByeT0iMTEiIGZpbGw9IiNFOUI5OEYiLz4KICAgIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSI5MiIgcng9IjM4IiByeT0iNDQiIGZpbGw9IiNGMkM5QTAiLz4KICAgIDxwYXRoIGQ9Ik02MCA4OCBDNTggNTIgODAgNDAgMTAyIDQxIEMxMjYgNDIgMTQ0IDU2IDE0MCA5MCBDMTM2IDc0IDEyOCA2NiAxMTggNjIgQzEwNCA3MCA4NCA3MCA3MCA2NiBDNjQgNzIgNjIgODAgNjAgODggWiIgZmlsbD0iIzJCMjQyMCIvPgogICAgPHBhdGggZD0iTTgwIDg2IHE3IC01IDE0IDAiIHN0cm9rZT0iIzJCMjQyMCIgc3Ryb2tlLXdpZHRoPSIzLjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTEwNiA4NiBxNyAtNSAxNCAwIiBzdHJva2U9IiMyQjI0MjAiIHN0cm9rZS13aWR0aD0iMy41IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxlbGxpcHNlIGN4PSI4NyIgY3k9Ijk3IiByeD0iNCIgcnk9IjUiIGZpbGw9IiMyQjI0MjAiLz4KICAgIDxlbGxpcHNlIGN4PSIxMTMiIGN5PSI5NyIgcng9IjQiIHJ5PSI1IiBmaWxsPSIjMkIyNDIwIi8+CiAgICA8Y2lyY2xlIGN4PSI3OCIgY3k9IjExMCIgcj0iNiIgZmlsbD0iI0YwQTk4QSIgb3BhY2l0eT0iMC41NSIvPgogICAgPGNpcmNsZSBjeD0iMTIyIiBjeT0iMTEwIiByPSI2IiBmaWxsPSIjRjBBOThBIiBvcGFjaXR5PSIwLjU1Ii8+CiAgICA8cGF0aCBkPSJNODggMTE0IHExMiAxMSAyNCAwIiBzdHJva2U9IiM3QTNFMkUiIHN0cm9rZS13aWR0aD0iMy41IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik01NyA5NiBDNTUgNTAgMTQ1IDUwIDE0MyA5NiIgc3Ryb2tlPSIjMTgxODFCIiBzdHJva2Utd2lkdGg9IjciIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHJlY3QgeD0iNTAiIHk9Ijg4IiB3aWR0aD0iMTQiIGhlaWdodD0iMjQiIHJ4PSI2IiBmaWxsPSIjMTgxODFCIi8+CiAgICA8cmVjdCB4PSIxMzYiIHk9Ijg4IiB3aWR0aD0iMTQiIGhlaWdodD0iMjQiIHJ4PSI2IiBmaWxsPSIjMTgxODFCIi8+CiAgICA8cGF0aCBkPSJNNTcgMTEwIEM2MCAxMjggNzIgMTMyIDg0IDEyOCIgc3Ryb2tlPSIjMTgxODFCIiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGNpcmNsZSBjeD0iODYiIGN5PSIxMjciIHI9IjQuNSIgZmlsbD0iI0U2Qzk4RiIgc3Ryb2tlPSIjMTgxODFCIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8L2c+Cjwvc3ZnPgo=") center / cover; border-radius: 50%; flex-shrink: 0; }
+
+    /* phone */
+    .ph { position: absolute; background: #0B1427; border: 6px solid #2A3A5E; border-radius: 30px; box-shadow: 0 24px 48px rgba(0,0,0,.5); display: flex; flex-direction: column; overflow: hidden; color: #fff; }
+    .ph-h { display: flex; align-items: center; gap: 8px; padding: 16px 12px 10px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .ph-h .av { width: 28px; height: 28px; }
+    .ph-h b { display: block; font-size: 12px; } .ph-h small { display: block; font-size: 10px; color: #4ADE80; }
+    .ph-h em { margin-left: auto; font-style: normal; font-size: 11px; color: #8FA0BD; }
+    .ph-b { flex: 1; padding: 12px 10px; display: flex; flex-direction: column; gap: 8px; }
+    .bb { max-width: 86%; font-size: 12px; line-height: 1.5; padding: 7px 10px; border-radius: 12px; }
+    .bb.u { align-self: flex-end; background: var(--gold); color: var(--navy); font-weight: 500; border-bottom-right-radius: 3px; }
+    .bb.a { align-self: flex-start; background: rgba(255,255,255,.1); border-bottom-left-radius: 3px; }
+    .bb.ok { background: rgba(74,222,128,.16); color: #CFF7DC; border: 1px solid rgba(74,222,128,.4); }
+
+    /* scene 1: night */
+    .v-night { background: radial-gradient(circle at 80% 12%, #233a6b 0%, transparent 45%), #0A1530; }
+    .v-night .moon { position: absolute; left: 44%; top: 10%; width: 54px; height: 54px; border-radius: 50%; box-shadow: 14px -6px 0 0 #F7E7B8; transform: rotate(-20deg); }
+    .v-night .star { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: .6; }
+    .shop { position: absolute; left: 6%; bottom: 0; width: 52%; height: 62%; background: #1A2D52; border-radius: 8px 8px 0 0; }
+    .shop .sign { position: absolute; left: 12%; right: 12%; top: -18px; height: 40px; background: var(--gold); color: var(--navy); border-radius: 8px; display: grid; place-items: center; font-weight: 900; font-size: clamp(14px, 1.6vw, 19px); letter-spacing: 2px; }
+    .shop .shutter { position: absolute; left: 10%; right: 10%; top: 44px; bottom: 0; background: repeating-linear-gradient(180deg, #2A3D66 0 12px, #213357 12px 16px); border-radius: 4px 4px 0 0; }
+    .shop .closed { position: absolute; left: 50%; top: 42%; transform: translateX(-50%); background: #0A1530; border: 1px solid rgba(255,255,255,.2); color: #fff; font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 6px; white-space: nowrap; }
+    .v-night .ph { right: 7%; top: 10%; width: 38%; height: 86%; }
+
+    /* scene 2: windshield */
+    .v-car { background: #101C36; }
+    .glass { position: absolute; left: -4%; top: 8%; width: 74%; height: 104%; border-radius: 140px 0 0 0; border: 16px solid #1F2B44; background: linear-gradient(155deg, #2E4466 0%, #1B2B48 55%, #14213A 100%); overflow: hidden; }
+    .glass::before, .glass::after { content: ""; position: absolute; top: -20%; width: 46px; height: 140%; background: rgba(255,255,255,.05); transform: rotate(28deg); }
+    .glass::before { left: 40%; } .glass::after { left: 58%; width: 18px; }
+    .stk { position: absolute; left: 12%; top: 12%; width: 50%; min-width: 170px; background: #FBF7EF; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 24px rgba(0,0,0,.4); color: #18181b; }
+    .stk-in { display: flex; align-items: center; gap: 10px; padding: 12px; }
+    .stk .av { width: 48px; height: 48px; }
+    .stk small { display: block; font-size: 10px; font-weight: 700; color: #8a6a2f; }
+    .stk b { display: block; font-size: clamp(15px, 1.7vw, 20px); font-weight: 900; line-height: 1.2; white-space: nowrap; }
+    .stk-f { background: #18181b; color: #F7B540; font-size: 10px; text-align: center; padding: 5px; }
+    .waves { position: absolute; left: 50%; top: 22%; width: 10%; }
+    .v-car .ph { right: 6%; top: 9%; width: 34%; height: 84%; transform: rotate(6deg); }
+    .ntf { margin: 18px 8px 0; padding: 9px; border-radius: 12px; background: rgba(255,255,255,.12); display: flex; align-items: center; gap: 8px; }
+    .ntf .av { width: 26px; height: 26px; }
+    .ntf b { display: block; font-size: 11px; } .ntf small { display: block; font-size: 10px; color: #CCD3E0; }
+
+    /* scene 3: network */
+    .v-net { background: radial-gradient(circle at 50% 50%, #1D3466 0%, #0F1E3C 65%); }
+    .v-net svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    /* scene 4: flow */
+    .sc-vis.v-flow { aspect-ratio: auto; }
+    .v-flow { background: #0F1E3C; padding: 32px 7%; display: flex; flex-direction: column; justify-content: center; }
+    .fl { position: relative; display: flex; flex-direction: column; gap: 12px; }
+    .fl::before { content: ""; position: absolute; left: 21px; top: 22px; bottom: 22px; width: 2px; background: linear-gradient(var(--gold), rgba(245,166,35,.2)); }
+    .fs { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 10px 14px 10px 0; color: #fff; }
+    .fs i { width: 44px; height: 44px; border-radius: 50%; background: #1A2D52; border: 2px solid var(--gold); display: grid; place-items: center; font-style: normal; font-weight: 900; color: var(--gold); font-size: 15px; margin-left: -1px; }
+    .fs b { display: block; font-size: 15px; } .fs small { display: block; font-size: 12.5px; color: #B9C2D3; line-height: 1.5; }
+    .fs.last { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+    .fs.last i { background: var(--navy); color: var(--gold); }
+    .fs.last small { color: #3a2a08; }
 
     /* SECTIONS */
-    section.s { padding: 96px 0; }
+    section.s { padding: 88px 0; }
     section.alt { background: var(--soft); }
     .kicker { font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 10px; }
     .s h2 { font-size: clamp(28px, 3.6vw, 42px); line-height: 1.18; letter-spacing: -.8px; color: var(--navy); font-weight: 800; text-wrap: balance; }
     .lead { font-size: 17px; color: var(--muted); margin-top: 14px; max-width: 680px; text-wrap: pretty; }
-    .head { margin-bottom: 44px; }
+    .head { margin-bottom: 40px; }
     .head.c { text-align: center; } .head.c .lead { margin-left: auto; margin-right: auto; }
 
-    /* 168 HOURS */
-    .hours { display: grid; grid-template-columns: 1fr 1.25fr; gap: 48px; align-items: center; }
-    .big-stat { font-size: clamp(64px, 9vw, 112px); font-weight: 900; color: var(--navy); line-height: 1; letter-spacing: -3px; }
-    .big-stat span { color: var(--gold); }
-    .stat-label { font-size: 18px; font-weight: 600; color: var(--navy); margin-top: 8px; }
-    .stat-note { font-size: 15px; color: var(--muted); margin-top: 14px; max-width: 420px; }
-    .week { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
-    .week-grid { display: grid; grid-template-columns: 34px repeat(24, minmax(0, 1fr)); gap: 3px; align-items: center; }
-    .week-grid .d { font-size: 11.5px; color: var(--muted); font-weight: 600; }
-    .week-grid .c { aspect-ratio: 1; border-radius: 3px; background: var(--gold); }
-    .week-grid .c.on { background: #C9D0DC; }
-    .week-axis { display: grid; grid-template-columns: 34px repeat(4, 1fr); font-size: 11px; color: var(--muted); margin-top: 8px; }
-    .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; font-size: 13px; color: var(--ink); }
-    .legend span { display: inline-flex; align-items: center; gap: 7px; }
-    .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
-    .week-note { font-size: 12px; color: var(--muted); margin-top: 10px; }
-
-    /* PAIN CARDS */
-    .cards3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 56px; }
-    .card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
-    .ico { width: 46px; height: 46px; border-radius: 12px; background: var(--gold-soft); display: grid; place-items: center; margin-bottom: 18px; color: var(--navy); }
-    .ico svg { width: 22px; height: 22px; }
-    .card h3 { font-size: 18px; color: var(--navy); margin-bottom: 8px; line-height: 1.35; }
-    .card p { font-size: 15px; color: var(--muted); line-height: 1.7; }
-
-    /* PILLARS */
-    .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .pillar { border-radius: var(--radius); padding: 32px 28px; background: var(--navy); color: var(--white); position: relative; overflow: hidden; }
-    .pillar .n { font-size: 13px; font-weight: 700; color: var(--gold); letter-spacing: 1px; }
-    .pillar h3 { font-size: 24px; margin: 10px 0 12px; letter-spacing: -.4px; }
-    .pillar .vs { font-size: 14px; color: #8FA0BD; margin-bottom: 12px; }
-    .pillar .vs s { color: #8FA0BD; }
-    .pillar p { font-size: 15px; color: #CCD3E0; line-height: 1.7; }
-    .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 32px; }
-    .chip { border: 1px solid var(--line); background: var(--white); border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 600; color: var(--navy); display: inline-flex; align-items: center; gap: 7px; }
-    .chip svg { width: 15px; height: 15px; color: var(--gold-ink); }
+    /* MONEY */
+    .money { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+    .panel { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+    .panel h3 { font-size: 19px; color: var(--navy); margin-bottom: 4px; }
+    .panel .sub { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+    .stat { display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; }
+    .stat b { font-size: 56px; font-weight: 900; color: var(--navy); letter-spacing: -2px; line-height: 1; }
+    .stat b span { color: var(--gold); }
+    .stat small { font-size: 15px; color: var(--muted); }
+    table.cmp { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; }
+    table.cmp th, table.cmp td { padding: 13px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+    table.cmp thead th { font-size: 13px; color: var(--muted); font-weight: 600; }
+    table.cmp thead th.ai { color: var(--navy); background: var(--gold-soft); border-radius: 10px 10px 0 0; }
+    table.cmp tbody th { font-weight: 600; color: var(--ink); font-size: 14px; }
+    table.cmp td.ai { background: var(--gold-soft); font-weight: 800; color: var(--navy); }
+    table.cmp tbody tr:last-child th, table.cmp tbody tr:last-child td { border-bottom: none; }
+    table.cmp tbody tr:last-child td.ai { border-radius: 0 0 10px 10px; }
+    .panel-note { font-size: 12.5px; color: var(--muted); margin-top: 14px; }
+    .roi { display: flex; flex-direction: column; gap: 14px; }
+    .roi label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--ink); font-weight: 500; }
+    .roi input { font: inherit; font-size: 16px; font-weight: 700; color: var(--navy); border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--soft); min-height: 44px; }
+    .roi input:focus { outline: none; border-color: var(--gold); background: var(--white); }
+    .roi-out { background: var(--navy); color: var(--white); border-radius: 14px; padding: 20px; text-align: center; margin-top: 6px; }
+    .roi-out p { font-size: 14px; color: #CCD3E0; }
+    .roi-out strong { display: block; font-size: 40px; color: var(--gold); letter-spacing: -1px; margin: 4px 0; }
+    .roi-out small { font-size: 13px; color: #9AA5BA; }
 
     /* TRY */
     .try { background: var(--navy); color: var(--white); border-radius: 28px; padding: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
@@ -223,45 +257,9 @@
     .prompt svg { width: 18px; height: 18px; color: var(--gold); flex-shrink: 0; margin-left: auto; }
     .try-note { font-size: 13px; color: #8FA0BD; margin-top: 14px; }
 
-    /* COMPARE + ROI */
-    .money { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
-    .panel { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
-    .panel h3 { font-size: 19px; color: var(--navy); margin-bottom: 4px; }
-    .panel .sub { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
-    table.cmp { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; }
-    table.cmp th, table.cmp td { padding: 13px 12px; text-align: left; border-bottom: 1px solid var(--line); }
-    table.cmp thead th { font-size: 13px; color: var(--muted); font-weight: 600; }
-    table.cmp thead th.ai { color: var(--navy); background: var(--gold-soft); border-radius: 10px 10px 0 0; }
-    table.cmp tbody th { font-weight: 600; color: var(--ink); font-size: 14px; }
-    table.cmp td.ai { background: var(--gold-soft); font-weight: 800; color: var(--navy); }
-    table.cmp tbody tr:last-child th, table.cmp tbody tr:last-child td { border-bottom: none; }
-    table.cmp tbody tr:last-child td.ai { border-radius: 0 0 10px 10px; }
-    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
-    .duo div { background: var(--soft); border-radius: 12px; padding: 16px; font-size: 14px; color: var(--muted); line-height: 1.6; }
-    .duo strong { display: block; color: var(--navy); font-size: 15px; margin-bottom: 4px; }
-    .panel-note { font-size: 12.5px; color: var(--muted); margin-top: 14px; }
-    .roi { display: flex; flex-direction: column; gap: 14px; }
-    .roi label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--ink); font-weight: 500; }
-    .roi input { font: inherit; font-size: 16px; font-weight: 700; color: var(--navy); border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--soft); min-height: 44px; }
-    .roi input:focus { outline: none; border-color: var(--gold); background: var(--white); }
-    .roi-out { background: var(--navy); color: var(--white); border-radius: 14px; padding: 20px; text-align: center; margin-top: 6px; }
-    .roi-out p { font-size: 14px; color: #CCD3E0; }
-    .roi-out strong { display: block; font-size: 40px; color: var(--gold); letter-spacing: -1px; margin: 4px 0; }
-    .roi-out small { font-size: 13px; color: #9AA5BA; }
-
-    /* CASE */
-    .case { display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; }
-    .case-badge { width: 72px; height: 72px; border-radius: 18px; background: var(--navy); color: var(--gold); display: grid; place-items: center; font-weight: 900; font-size: 24px; }
-    .case h3 { font-size: 22px; color: var(--navy); }
-    .case .meta { font-size: 14px; color: var(--muted); margin: 4px 0 14px; }
-    .case-facts { display: flex; flex-wrap: wrap; gap: 8px; }
-    .case-facts span { background: var(--soft); border-radius: 8px; padding: 6px 12px; font-size: 13.5px; color: var(--navy); font-weight: 500; }
-    .case-tag { font-size: 13px; font-weight: 700; color: var(--gold-ink); background: var(--gold-soft); border-radius: 999px; padding: 6px 14px; white-space: nowrap; align-self: start; }
-    .case-note { grid-column: 1 / -1; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
-
     /* PRICING */
     .pricing { background: var(--navy); color: var(--white); }
-    .pricing .s h2, .pricing h2 { color: var(--white); }
+    .pricing h2 { color: var(--white); }
     .pricing .lead { color: #CCD3E0; }
     .price-box { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: start; }
     .price-card { background: var(--white); color: var(--ink); border-radius: 24px; padding: 36px; }
@@ -305,6 +303,7 @@
     .foot b { color: var(--white); font-weight: 700; }
 
     /* CHAT FAB + WINDOW */
+    .ph-av { width: 36px; height: 36px; border-radius: 50%; background: var(--gold); color: var(--navy); display: grid; place-items: center; font-weight: 800; font-size: 14px; }
     #chat-fab { position: fixed; bottom: 24px; right: 24px; width: 60px; height: 60px; background: var(--gold); border-radius: 50%; display: grid; place-items: center; cursor: pointer; z-index: 100; box-shadow: 0 6px 24px rgba(245,166,35,.45); border: none; color: var(--navy); transition: transform .2s; }
     #chat-fab:hover { transform: scale(1.06); }
     #chat-fab svg { width: 26px; height: 26px; }
@@ -346,6 +345,28 @@
     .cw-privacy { text-align: center; font-size: 10.5px; color: rgba(255,255,255,.45); padding: 2px 12px 10px; line-height: 1.5; }
     .cw-privacy a { text-decoration: underline; }
 
+
+    /* INLINE CHAT (try section) */
+    .try { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+    #chat-window { position: relative; inset: auto; width: 100%; height: 540px; display: flex; z-index: auto; border-radius: 22px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+    .cw-hav { width: 40px; height: 40px; border: 2px solid var(--gold); }
+    .cw-bot { display: flex; align-items: flex-end; gap: 8px; max-width: 92%; }
+    .cw-av { width: 30px; height: 30px; }
+    .cw-quick-wrap { margin-left: 38px; }
+    .cw-quick { flex-direction: row; flex-wrap: wrap; }
+    .cw-qr { border-radius: 999px; padding: 8px 14px; }
+    .cw-photo { background: var(--gold); color: var(--navy); border-color: var(--gold); font-weight: 700; }
+
+
+    /* TERM: 智能保养贴 */
+    .term { font-weight: 700; color: inherit; text-decoration: underline dotted 2px; text-decoration-color: var(--gold); text-underline-offset: 4px; cursor: help; white-space: nowrap; border-radius: 4px; }
+    .term::after { content: ""; display: inline-block; width: .8em; height: .8em; margin-left: .2em; vertical-align: -.05em; background: var(--gold); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5M12 7.5v.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5M12 7.5v.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+    .term:hover, .term:focus-visible { background: rgba(245,166,35,.16); outline: none; }
+    .fs.last .term { text-decoration-color: var(--navy); } .fs.last .term::after { background: var(--navy); }
+    #term-pop { position: absolute; z-index: 300; width: min(320px, calc(100vw - 24px)); background: var(--navy); color: #E8ECF3; border: 1px solid rgba(245,166,35,.45); border-radius: 14px; padding: 14px 16px; box-shadow: 0 16px 40px rgba(10,20,40,.35); font-size: 14px; line-height: 1.65; text-align: left; }
+    #term-pop .tp-h { display: flex; align-items: center; gap: 8px; color: var(--gold); margin-bottom: 6px; font-size: 15px; }
+    #term-pop p { color: #CCD3E0; font-size: 14px; }
+
     /* BOOKING MODAL */
     #book-modal { position: fixed; inset: 0; background: rgba(10,20,40,.6); z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px; }
     #book-modal.open { display: flex; }
@@ -370,40 +391,51 @@
     /* RESPONSIVE */
     @media (max-width: 960px) {
       .nav-links { display: none; }
-      .hero-in { grid-template-columns: 1fr; padding: 52px 24px 64px; gap: 44px; }
-      .phone { margin: 0 auto; }
-      .hours, .money, .try, .price-box { grid-template-columns: 1fr; }
-      .cards3, .pillars { grid-template-columns: 1fr; }
+      .money, .try, .price-box { grid-template-columns: 1fr; }
+      .hero-in { grid-template-columns: 1fr; }
+      .hero-vis { max-width: 520px; width: 100%; margin: 0 auto; }
       .try { padding: 36px 24px; }
-      .case { grid-template-columns: auto 1fr; }
-      .case-tag { grid-column: 1 / -1; justify-self: start; grid-row: 1; }
       section.s { padding: 72px 0; }
+      .hero-in { padding: 56px 24px 64px; }
+      .sc-row { grid-template-columns: 1fr; gap: 28px; margin-bottom: 64px; }
+      .sc-row.rev { grid-template-columns: 1fr; }
+      .sc-row.rev .sc-text { order: 0; }
+      .scenes-sec { padding: 64px 0 8px; }
     }
     @media (max-width: 560px) {
       .wrap, .nav-in, .dm-in { padding-left: 18px; padding-right: 18px; }
       .nav-in { gap: 10px; }
       .logo small { display: none; }
       .nav-cta { padding: 8px 12px; font-size: 13px; }
-      .hero-in { padding: 40px 18px 56px; }
+      .hero-in { padding: 40px 18px 52px; }
       .hero-sub { font-size: 16.5px; }
       .hero-ctas .btn { width: 100%; }
-      .week { padding: 16px; }
-      .week-grid { gap: 2px; grid-template-columns: 28px repeat(24, minmax(0, 1fr)); }
-      .week-axis { grid-template-columns: 28px repeat(4, 1fr); }
-      .panel, .card, .price-card { padding: 22px; }
+      .sc-vis { aspect-ratio: 1 / 1.02; }
+      .v-night .ph { width: 54%; height: 90%; top: 6%; right: 4%; }
+      .v-car .ph { width: 52%; height: 84%; right: 3%; }
+      .shop { left: 3%; width: 40%; height: 50%; }
+      .shop .sign { left: 6%; right: 6%; font-size: 12px; letter-spacing: 0; height: 32px; top: -14px; }
+      .shop .shutter { top: 34px; }
+      .shop .closed { font-size: 10px; padding: 4px 6px; }
+      .v-night .moon { left: 26%; top: 8%; width: 40px; height: 40px; }
+      .stk { left: 7%; top: 10%; width: 42%; min-width: 0; }
+      .stk-in { flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px; }
+      .stk .av { width: 38px; height: 38px; }
+      .waves { display: none; }
+      .bb { font-size: 11px; }
+      .fs b { font-size: 14px; } .fs small { font-size: 12px; }
+      .panel, .price-card { padding: 22px; }
       table.cmp th, table.cmp td { padding: 11px 8px; font-size: 13.5px; }
-      .case { grid-template-columns: 1fr; padding: 24px; }
-      .case-tag { display: none; }
-      .duo { grid-template-columns: 1fr; }
       .price { font-size: 52px; }
-      #chat-window { width: calc(100vw - 24px); right: 12px; bottom: 88px; height: 72vh; }
+      #chat-window { height: 540px; }
+      #chat-fab { display: none; }
+      .try { padding: 28px 16px; }
       #chat-fab { right: 16px; bottom: 16px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- IN-APP BROWSER BANNER -->
   <div id="inapp-banner" role="alert">
     <div class="inapp-inner">
       <div>
@@ -414,7 +446,6 @@
     </div>
   </div>
 
-  <!-- NAV -->
   <nav class="top" aria-label="主导航">
     <div class="nav-in">
       <a href="#" class="logo" aria-label="AutocareAI">
@@ -422,21 +453,20 @@
         <span><b>AutocareAI</b><small>Smart for Cars, Heart for You</small></span>
       </a>
       <div class="nav-links">
-        <a href="#problem" data-i18n="nav.problem">为什么需要</a>
-        <a href="#try" data-i18n="nav.try">立即体验</a>
+        <a href="#scenes" data-i18n="nav.what">我们做什么</a>
         <a href="#money" data-i18n="nav.money">算一笔账</a>
+        <a href="#try" data-i18n="nav.try">立即体验</a>
         <a href="#pricing" data-i18n="nav.pricing">定价</a>
         <a href="#faq" data-i18n="nav.faq">常见问题</a>
       </div>
       <button class="lang-btn" id="lang-btn" type="button" onclick="toggleLang()" aria-label="Switch language 切换语言">EN</button>
-      <a href="/onboard.html" data-book class="btn btn-gold nav-cta" data-i18n="nav.cta">预约演示</a>
+      <a href="#pricing" data-pay class="btn btn-gold nav-cta" data-i18n="nav.cta">首月 $49 体验</a>
     </div>
   </nav>
 
-  <!-- DM WELCOME BAR (shown when ?utm_source=dm) -->
   <div id="dm-bar" role="region" aria-label="欢迎">
     <div class="dm-in">
-      <p data-i18n="dm.p">欢迎扫码进来的老板！两分钟看懂：先当一回车主试试 AI，觉得行再约 15 分钟现场演示。</p>
+      <p data-i18n="dm.p">欢迎扫码进来的老板！先当一回车主试试 AI，觉得行再约 15 分钟演示。</p>
       <div class="dm-actions">
         <button type="button" class="btn btn-navy" onclick="openChat()" data-i18n="dm.try">先试 AI</button>
         <a href="/onboard.html" data-book class="btn btn-line" data-i18n="dm.book">约演示</a>
@@ -445,159 +475,128 @@
     </div>
   </div>
 
+  <div id="sub-bar" role="status">
+    <div class="dm-in">
+      <p data-i18n="sub.p">开通成功，欢迎加入！下一步：花 15 分钟填门店信息表，我们 3 个工作日内上线。</p>
+      <div class="dm-actions"><a href="/onboard.html" class="btn btn-navy" data-i18n="sub.cta">填门店信息表</a></div>
+    </div>
+  </div>
+
   <main>
-  <!-- HERO -->
   <section class="hero">
     <div class="hero-in">
-      <div>
+      <div class="hero-text">
         <span class="eyebrow"><i aria-hidden="true"></i><span data-i18n="hero.eyebrow">GTA 汽修门店专属 AI 服务顾问</span></span>
-        <h1 data-i18n="hero.h1">下班了，<span>客户还在问。</span></h1>
-        <p class="hero-sub" data-i18n="hero.sub">晚上、周末、想用中文问的客户——这些咨询没人接，生意就去了别家。AutocareAI 给你的门店配一位 24 小时在线、中英双语的 AI 服务顾问，像老师傅一样把车况讲明白，直接约进店。</p>
+        <h1 data-i18n="hero.h1">让你的服务顾问，<span>跟着每辆车出发。</span></h1>
+        <p class="hero-sub" data-i18n="hero.sub">中英双语 AI 服务顾问：店里 24 小时有人值守，交车后跟着客户的车走。客人下次有问题，第一个找的还是你。</p>
         <div class="hero-ctas">
-          <a href="/onboard.html" data-book class="btn btn-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span data-i18n="hero.cta1">预约免费演示</span></a>
+          <a href="#pricing" data-pay class="btn btn-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span data-i18n="hero.cta1">首月 $49，马上体验</span></a>
           <button type="button" class="btn btn-ghost" onclick="openChat()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-i18n="hero.cta2">当一回车主，试试 AI</span></button>
         </div>
         <div class="hero-facts">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hero.f1">$199/月起</span></span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hero.f2">首月 $29 试用</span></span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hero.f3">3 个工作日上线</span></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hero.f1">随时取消</span></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hero.f2">3 个工作日上线</span></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hero.f3">没有官网也能用</span></span>
         </div>
-        <p class="hero-contact"><span data-i18n="hero.contact">不想填表？直接打电话</span> <a href="tel:+16476192775">647-619-2775</a> · <a href="https://wa.me/16476192775">WhatsApp</a></p>
+        <p class="hero-trust" data-i18n="hero.trust">首个签约门店：<b>Markham 德系车专修店</b></p>
       </div>
+      <div class="hero-vis" role="img" aria-label="一家汽修店在中间，周围一圈客户的车，每辆车都连着这家店的服务顾问">
+        <svg viewBox="0 0 640 440" aria-hidden="true">
+            <defs>
+              <g id="car"><rect x="-38" y="-24" width="76" height="48" rx="12" fill="#1A2D52" stroke="rgba(255,255,255,.14)"/><g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-20 6v-5l5-7h20l7 7h4v5"/><path d="M-22 6h44"/><circle cx="-11" cy="9" r="3.5"/><circle cx="11" cy="9" r="3.5"/></g><circle cx="32" cy="-20" r="10" fill="#F5A623" stroke="#0F1E3C" stroke-width="3"/><path d="M28 -20l3 3 5-6" fill="none" stroke="#0F1E3C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+            </defs>
+            <ellipse cx="320" cy="220" rx="250" ry="170" fill="none" stroke="rgba(245,166,35,.25)" stroke-width="1.5" stroke-dasharray="5 7"/>
+            <g stroke="rgba(245,166,35,.55)" stroke-width="1.6" stroke-dasharray="5 6">
+              <line x1="320" y1="220" x2="320" y2="50"/><line x1="320" y1="220" x2="497" y2="100"/><line x1="320" y1="220" x2="570" y2="220"/><line x1="320" y1="220" x2="497" y2="340"/>
+              <line x1="320" y1="220" x2="320" y2="390"/><line x1="320" y1="220" x2="143" y2="340"/><line x1="320" y1="220" x2="70" y2="220"/><line x1="320" y1="220" x2="143" y2="100"/>
+            </g>
+            <use href="#car" x="320" y="50"/><use href="#car" x="497" y="100"/><use href="#car" x="570" y="220"/><use href="#car" x="497" y="340"/>
+            <use href="#car" x="320" y="390"/><use href="#car" x="143" y="340"/><use href="#car" x="70" y="220"/><use href="#car" x="143" y="100"/>
+            <circle cx="320" cy="220" r="92" fill="rgba(245,166,35,.1)"/>
+            <circle cx="320" cy="220" r="72" fill="#0F1E3C" stroke="#F5A623" stroke-width="3"/>
+            <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI+CiAgPGRlZnM+PGNsaXBQYXRoIGlkPSJjIj48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjEwMCIvPjwvY2xpcFBhdGg+PC9kZWZzPgogIDxnIGNsaXAtcGF0aD0idXJsKCNjKSI+CiAgICA8cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0M5QTk2RSIvPgogICAgPGNpcmNsZSBjeD0iMTAwIiBjeT0iMTAwIiByPSI3OCIgZmlsbD0iI0Q4QkM4NiIvPgogICAgPHBhdGggZD0iTTI4IDIxMCBDMzQgMTU4IDY0IDE0MiAxMDAgMTQyIEMxMzYgMTQyIDE2NiAxNTggMTcyIDIxMCBaIiBmaWxsPSIjMUYyQTQ0Ii8+CiAgICA8cGF0aCBkPSJNODIgMTQyIEwxMDAgMTcwIEwxMTggMTQyIFoiIGZpbGw9IiNGNUYxRTgiLz4KICAgIDxyZWN0IHg9Ijg4IiB5PSIxMjAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNiIgcng9IjgiIGZpbGw9IiNFOUI5OEYiLz4KICAgIDxlbGxpcHNlIGN4PSI2MSIgY3k9Ijk2IiByeD0iOCIgcnk9IjExIiBmaWxsPSIjRTlCOThGIi8+CiAgICA8ZWxsaXBzZSBjeD0iMTM5IiBjeT0iOTYiIHJ4PSI4IiByeT0iMTEiIGZpbGw9IiNFOUI5OEYiLz4KICAgIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSI5MiIgcng9IjM4IiByeT0iNDQiIGZpbGw9IiNGMkM5QTAiLz4KICAgIDxwYXRoIGQ9Ik02MCA4OCBDNTggNTIgODAgNDAgMTAyIDQxIEMxMjYgNDIgMTQ0IDU2IDE0MCA5MCBDMTM2IDc0IDEyOCA2NiAxMTggNjIgQzEwNCA3MCA4NCA3MCA3MCA2NiBDNjQgNzIgNjIgODAgNjAgODggWiIgZmlsbD0iIzJCMjQyMCIvPgogICAgPHBhdGggZD0iTTgwIDg2IHE3IC01IDE0IDAiIHN0cm9rZT0iIzJCMjQyMCIgc3Ryb2tlLXdpZHRoPSIzLjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTEwNiA4NiBxNyAtNSAxNCAwIiBzdHJva2U9IiMyQjI0MjAiIHN0cm9rZS13aWR0aD0iMy41IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxlbGxpcHNlIGN4PSI4NyIgY3k9Ijk3IiByeD0iNCIgcnk9IjUiIGZpbGw9IiMyQjI0MjAiLz4KICAgIDxlbGxpcHNlIGN4PSIxMTMiIGN5PSI5NyIgcng9IjQiIHJ5PSI1IiBmaWxsPSIjMkIyNDIwIi8+CiAgICA8Y2lyY2xlIGN4PSI3OCIgY3k9IjExMCIgcj0iNiIgZmlsbD0iI0YwQTk4QSIgb3BhY2l0eT0iMC41NSIvPgogICAgPGNpcmNsZSBjeD0iMTIyIiBjeT0iMTEwIiByPSI2IiBmaWxsPSIjRjBBOThBIiBvcGFjaXR5PSIwLjU1Ii8+CiAgICA8cGF0aCBkPSJNODggMTE0IHExMiAxMSAyNCAwIiBzdHJva2U9IiM3QTNFMkUiIHN0cm9rZS13aWR0aD0iMy41IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik01NyA5NiBDNTUgNTAgMTQ1IDUwIDE0MyA5NiIgc3Ryb2tlPSIjMTgxODFCIiBzdHJva2Utd2lkdGg9IjciIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHJlY3QgeD0iNTAiIHk9Ijg4IiB3aWR0aD0iMTQiIGhlaWdodD0iMjQiIHJ4PSI2IiBmaWxsPSIjMTgxODFCIi8+CiAgICA8cmVjdCB4PSIxMzYiIHk9Ijg4IiB3aWR0aD0iMTQiIGhlaWdodD0iMjQiIHJ4PSI2IiBmaWxsPSIjMTgxODFCIi8+CiAgICA8cGF0aCBkPSJNNTcgMTEwIEM2MCAxMjggNzIgMTMyIDg0IDEyOCIgc3Ryb2tlPSIjMTgxODFCIiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGNpcmNsZSBjeD0iODYiIGN5PSIxMjciIHI9IjQuNSIgZmlsbD0iI0U2Qzk4RiIgc3Ryb2tlPSIjMTgxODFCIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8L2c+Cjwvc3ZnPgo=" x="292" y="168" width="56" height="56"/>
+            <text x="320" y="250" text-anchor="middle" fill="#fff" font-size="17" font-weight="900" font-family="Noto Sans SC, sans-serif" data-i18n="s.shop">**门店</text>
+            <text x="320" y="270" text-anchor="middle" fill="#4ADE80" font-size="12" font-family="Noto Sans SC, sans-serif" data-i18n="s3.on">24 小时在线</text>
+          </svg>
+      </div>
+    </div>
+  </section>
 
-      <div class="phone" role="img" aria-label="示例对话：深夜客户咨询刹车抖动，AI 解读后帮他约好第二天检测">
-        <div class="phone-head">
-          <div class="ph-av" aria-hidden="true">AI</div>
-          <div>
-            <div class="ph-name" data-i18n="ph.name">你的门店 · AI 服务顾问</div>
-            <div class="ph-status"><i aria-hidden="true"></i><span data-i18n="ph.status">在线 · 中英文均可</span></div>
+  <section class="scenes-sec" id="scenes">
+    <div class="wrap">
+      <div class="sc-row">
+        <div class="sc-text">
+          <span class="n" data-i18n="p1.not">我们不是<s>帮你做网站</s></span>
+          <h2 data-i18n="p1.t">而是把服务顾问<br><em>放到每个客户的车上</em>。</h2>
+          <p data-i18n="s2.p">交车时在挡风玻璃上贴一张<span class="term" tabindex="0" role="button" aria-label="智能保养贴：查看解释">智能保养贴</span>。故障灯亮了、该换雪胎了，客人手机碰一下就能问，不用下载 App。</p>
+        </div>
+        <div class="sc-vis v-car" role="img" aria-label="挡风玻璃角落贴着门店的 NFC 智能保养贴，手机一碰就打开和门店 AI 服务顾问的对话">
+          <div class="glass">
+            <div class="stk"><div class="stk-in"><span class="av"></span><div><small data-i18n="s.shop">**门店</small><b data-i18n="s2.stk">碰一下<br>就问</b></div></div><div class="stk-f" data-i18n="s2.stkf">手机背面贴这里</div></div>
+          </div>
+          <svg class="waves" viewBox="0 0 60 80" fill="none" stroke="#F5A623" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M10 26a20 20 0 0 1 0 28" opacity=".9"/><path d="M24 16a36 36 0 0 1 0 48" opacity=".6"/><path d="M38 6a52 52 0 0 1 0 68" opacity=".35"/></svg>
+          <div class="ph">
+            <div class="ntf"><span class="av"></span><div><b data-i18n="s.shop">**门店</b><small data-i18n="s2.ntf">点这里，开始对话</small></div></div>
+            <div class="ph-b">
+              <div class="bb a" data-i18n="s2.m1">车出什么问题了？拍张照片发我看看。</div>
+              <div class="bb u" data-i18n="s2.m2">下周想换雪胎，周六有位置吗？</div>
+              <div class="bb a ok" data-i18n="s2.m3">周六上午 10 点有位置，帮您约上？</div>
+            </div>
           </div>
         </div>
-        <p class="ph-time" data-i18n="ph.time">周三 晚上 11:47 · <b>门店已下班</b></p>
-        <div class="ph-body" aria-hidden="true">
-          <div class="bub u" data-i18n="ph.m1">你好，我车一刹车方向盘就抖，还能开吗？</div>
-          <div class="bub a" data-i18n="ph.m2">朋友别慌。刹车时抖，多半是刹车盘变形或磨损不均。短途慢开问题不大，但别拖——拖久了可能连刹车片一起换。车开了多少公里？</div>
-          <div class="bub u" data-i18n="ph.m3">8 万多</div>
-          <div class="bub a" data-i18n="ph.m4">正好到检查节点了。明早 9 点开门，我先帮你约个 10 分钟的检测？</div>
-          <div class="bub u" data-i18n="ph.m5">好，麻烦了</div>
-          <div class="bub a ok" data-i18n="ph.m6">已约好：周四上午 10:00。车况已同步给师傅，到店直接检测。</div>
-        </div>
       </div>
-    </div>
-  </section>
 
-  <!-- PROBLEM: 168 HOURS -->
-  <section class="s alt" id="problem">
-    <div class="wrap">
-      <div class="hours">
-        <div>
-          <p class="kicker" data-i18n="p.kicker">一周 168 小时</p>
-          <div class="big-stat">73<span>%</span></div>
-          <p class="stat-label" data-i18n="p.label">的时间，门店没人接咨询</p>
-          <p class="stat-note" data-i18n="p.note">前台按周一到周五、每天 9 小时算，一周只能覆盖约 45 小时。剩下的晚上和周末，正是车主下班后有空查、有空问的时候。</p>
+      <div class="sc-row rev">
+        <div class="sc-text">
+          <span class="n" data-i18n="p3.not">我们不是<s>叫你加班</s></span>
+          <h2 data-i18n="p3.t">而是客户随时有求，<br><em>服务顾问必应</em>。</h2>
+          <p data-i18n="s1.p">晚上 11 点 40 分，客人发现刹车有异响。AI 服务顾问当场回复、问清车况，约好明早第一个修。</p>
         </div>
-        <div class="week">
-          <div class="week-grid" id="week-grid" aria-hidden="true"></div>
-          <div class="week-axis" aria-hidden="true"><span></span><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span></div>
-          <div class="legend">
-            <span><i style="background:#C9D0DC"></i><span data-i18n="p.l1">前台在岗 · 约 45 小时</span></span>
-            <span><i style="background:#F5A623"></i><span data-i18n="p.l2">没人接 · 约 123 小时</span></span>
+        <div class="sc-vis v-night" role="img" aria-label="深夜，汽修店已打烊，客人在手机上和 AI 服务顾问约好第二天维修">
+          <span class="moon"></span>
+          <span class="star" style="left:8%;top:12%"></span><span class="star" style="left:30%;top:7%"></span><span class="star" style="left:46%;top:18%"></span><span class="star" style="left:18%;top:28%"></span>
+          <div class="shop"><div class="sign" data-i18n="s1.sign">**门店</div><div class="shutter"></div><div class="closed" data-i18n="s1.closed">已打烊 CLOSED</div></div>
+          <div class="ph">
+            <div class="ph-h"><span class="av"></span><div><b data-i18n="s.shop">**门店</b><small data-i18n="s.on">AI 服务顾问 · 在线</small></div><em>23:40</em></div>
+            <div class="ph-b">
+              <div class="bb u" data-i18n="s1.m1">刹车一踩就吱吱响，明天能修吗？</div>
+              <div class="bb a" data-i18n="s1.m2">多半是刹车片快磨完了，建议尽快换。您开的什么车？</div>
+              <div class="bb u" data-i18n="s1.m3">2018 款凯美瑞</div>
+              <div class="bb a ok" data-i18n="s1.m4">已帮您约明早 8:30，第一个修。</div>
+            </div>
           </div>
-          <p class="week-note" data-i18n="p.wnote">* 举例计算：按周一至周五 9:00–18:00 在岗估算，实际以门店营业时间为准。</p>
         </div>
       </div>
 
-      <div class="cards3">
-        <div class="card">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14M5 12h9M5 16h6"/><path d="m15 15 2 2 4-4"/></svg></div>
-          <h3 data-i18n="c1.t">客户说不清，门店听不懂</h3>
-          <p data-i18n="c1.p">大多伦多华人近 70 万（2021 人口普查）。“我车有异响”说不清楚，客户更可能换一家听得懂的店，而不是反复比划。</p>
+      <div class="sc-row">
+        <div class="sc-text">
+          <span class="n" data-i18n="p2.not">我们不是<s>取代 Google</s></span>
+          <h2 data-i18n="p2.t">而是把 Google 来的客人<br><em>留在你店里</em>。</h2>
+          <p data-i18n="s4.p">Google 来的客人会同时问三五家店，谁先回复，客人就是谁的。</p>
         </div>
-        <div class="card">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
-          <h3 data-i18n="c2.t">留不住客户的，不是价格</h3>
-          <p data-i18n="c2.p">车主看不懂报价、对建议半信半疑。信任靠的是把原因和紧急程度讲明白，而不是更低的价格。</p>
-        </div>
-        <div class="card">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
-          <h3 data-i18n="c3.t">客户开始“先问 AI”</h3>
-          <p data-i18n="c3.p">找修车行的路径正从搜索引擎转向直接问 AI。门店在这一步“不在场”，后面服务再好也没机会证明。</p>
+        <div class="sc-vis v-flow" role="img" aria-label="五个步骤：Google 地图搜到店、24 小时秒回、中文沟通、一次对话约上时间、交车贴上智能保养贴">
+          <div class="fl">
+            <div class="fs"><i>1</i><div><b data-i18n="f1.t">Google 地图搜到店</b><small data-i18n="f1.p">点“网站”直接进入聊天</small></div></div>
+            <div class="fs"><i>2</i><div><b data-i18n="f2.t">24 小时秒回</b><small data-i18n="f2.p">别家转语音信箱，你已经在问车况</small></div></div>
+            <div class="fs"><i>3</i><div><b data-i18n="f3.t">中文沟通</b><small data-i18n="f3.p">问得清楚，听得明白</small></div></div>
+            <div class="fs"><i>4</i><div><b data-i18n="f4.t">一次对话约上时间</b><small data-i18n="f4.p">看照片、给价格区间、直接预约</small></div></div>
+            <div class="fs last"><i>5</i><div><b data-i18n="f5.t">交车贴上<span class="term" tabindex="0" role="button" aria-label="智能保养贴：查看解释">智能保养贴</span></b><small data-i18n="f5.p">下次碰一下就找你，不用上 Google</small></div></div>
+          </div>
         </div>
       </div>
+
     </div>
   </section>
 
-  <!-- SOLUTION: PILLARS -->
-  <section class="s" id="solution">
-    <div class="wrap">
-      <div class="head c">
-        <p class="kicker" data-i18n="sol.kicker">解决方案</p>
-        <h2 data-i18n="sol.h2">不要通用机器人，要你门店的专属服务顾问</h2>
-        <p class="lead" data-i18n="sol.lead">它学的是你店的服务项目、价格区间和营业时间，代表你的门店说话。</p>
-      </div>
-      <div class="pillars">
-        <div class="pillar">
-          <span class="n">01</span>
-          <h3 data-i18n="pl1.t">懂车，够专业</h3>
-          <p class="vs" data-i18n="pl1.vs">要随时被问，<s>不是换机油才想起</s></p>
-          <p data-i18n="pl1.p">故障症状、保养周期、买车成本、保险停车——客户平时有问题都愿意来问，门店一直在他身边。</p>
-        </div>
-        <div class="pillar">
-          <span class="n">02</span>
-          <h3 data-i18n="pl2.t">懂客户，说人话</h3>
-          <p class="vs" data-i18n="pl2.vs">要讲明白，<s>不是只会打招呼报价</s></p>
-          <p data-i18n="pl2.p">中英文随时切换。客户问“严不严重、要不要马上修”，AI 像老师傅一样把原因和紧急程度讲清楚。</p>
-        </div>
-        <div class="pillar">
-          <span class="n">03</span>
-          <h3 data-i18n="pl3.t">懂老板，有温度</h3>
-          <p class="vs" data-i18n="pl3.vs">要像本人，<s>不是客服腔调</s></p>
-          <p data-i18n="pl3.p">进阶服务可以学老板本人的说话方式——打招呼、解释价格、安抚情绪，都是你的语感。</p>
-        </div>
-      </div>
-      <div class="chips">
-        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="chip1">24 小时接待</span></span>
-        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="chip2">中英双语</span></span>
-        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="chip3">看图识别警告灯</span></span>
-        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="chip4">门店价格区间</span></span>
-        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="chip5">引导预约进店</span></span>
-        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="chip6">一行代码嵌入官网</span></span>
-      </div>
-    </div>
-  </section>
-
-  <!-- TRY IT -->
-  <section class="s alt" id="try">
-    <div class="wrap">
-      <div class="try">
-        <div>
-          <p class="kicker" style="color:#F5A623" data-i18n="try.kicker">现在就能试</p>
-          <h2 data-i18n="try.h2">换你来当一回车主</h2>
-          <p class="lead" data-i18n="try.lead">这是一家演示门店的 AI 服务顾问。点一个问题，或者拍张仪表盘照片发过去——你的客户以后看到的就是这样，只是换成你门店的服务和价格。</p>
-          <p class="try-note" data-i18n="try.note">演示版 · 不会真的预约 · 对话会被记录用于改进服务</p>
-        </div>
-        <div class="prompts">
-          <button type="button" class="prompt" data-ask="q1"><span data-i18n="q1">刹车的时候方向盘抖，严重吗？</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          <button type="button" class="prompt" data-ask="q2"><span data-i18n="q2">仪表盘亮了个黄灯，还能开吗？</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          <button type="button" class="prompt" data-ask="q3"><span data-i18n="q3">换机油大概多少钱？周六能做吗？</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          <button type="button" class="prompt" data-ask="q4"><span data-i18n="q4">My check engine light is on. Is it safe to drive?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- MONEY: COMPARE + ROI -->
   <section class="s" id="money">
     <div class="wrap">
       <div class="head c">
         <p class="kicker" data-i18n="m.kicker">算一笔账</p>
-        <h2 data-i18n="m.h2">不到一个前台 6% 的成本，24 小时在线</h2>
-        <p class="lead" data-i18n="m.lead">它不抢前台的饭碗：上班时帮前台分担线上咨询，下班后替你守店。</p>
+        <h2 data-i18n="m.h2">不到一个前台 6% 的成本，一周 168 小时在线</h2>
       </div>
       <div class="money">
         <div class="panel">
-          <h3 data-i18n="m.t1">真人前台 vs AI 服务顾问</h3>
-          <p class="sub" data-i18n="m.s1">按年薪 $40,000–60,000、每周营业 5–6 天估算</p>
+          <div class="stat"><b>73<span>%</span></b><small data-i18n="m.stat">的时间，门店没人接咨询。前台一周只在岗约 45 小时，晚上和周末正是车主有空问的时候。</small></div>
           <table class="cmp">
             <thead>
               <tr><th scope="col" style="width:34%"><span class="sr" data-i18n="m.th0">项目</span></th><th scope="col" style="width:33%" data-i18n="m.th1">真人前台</th><th scope="col" class="ai" style="width:33%" data-i18n="m.th2">AI 服务顾问</th></tr>
@@ -609,14 +608,11 @@
               <tr><th scope="row" data-i18n="m.r4">语言</th><td data-i18n="m.r4h">看前台会说什么</td><td class="ai" data-i18n="m.r4ai">中英随时切换</td></tr>
             </tbody>
           </table>
-          <div class="duo">
-            <div><strong data-i18n="m.d1t">上班时，帮前台分担</strong><span data-i18n="m.d1p">前台忙着接待到店、接电话，线上咨询由 AI 秒回。</span></div>
-            <div><strong data-i18n="m.d2t">下班后，替你守店</strong><span data-i18n="m.d2p">晚上和周末的咨询照样接住，约进店。</span></div>
-          </div>
+          <p class="panel-note" data-i18n="m.note">* 前台按年薪 $40,000–60,000、周一至周五 9:00–18:00 在岗估算。</p>
         </div>
         <div class="panel">
           <h3 data-i18n="m.t2">你的门店，每月漏掉多少钱？</h3>
-          <p class="sub" data-i18n="m.s2">填你自己门店的数字，自己算一遍</p>
+          <p class="sub" data-i18n="m.s2">填你自己门店的数字</p>
           <div class="roi">
             <label><span data-i18n="roi.l1">每月咨询/来电量（约）</span><input type="number" id="roiVolume" value="200" min="0" inputmode="numeric" oninput="calcROI()"></label>
             <label><span data-i18n="roi.l2">来不及回复的比例（%）</span><input type="number" id="roiMissRate" value="20" min="0" max="100" inputmode="numeric" oninput="calcROI()"></label>
@@ -628,44 +624,60 @@
               <small data-i18n="roi.o2">对比 AI 服务顾问 $199/月起</small>
             </div>
           </div>
-          <p class="panel-note" data-i18n="roi.note">* 简化估算工具，不代表实际转化率或收入承诺。</p>
+          <p class="panel-note" data-i18n="roi.note">* 简化估算，不代表实际转化率或收入承诺。</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CASE -->
-  <section class="s alt" id="case">
+  <section class="s alt" id="try">
     <div class="wrap">
-      <div class="head c">
-        <p class="kicker" data-i18n="case.kicker">首个签约门店</p>
-        <h2 data-i18n="case.h2">从 Markham 的一家德系车专修店开始</h2>
-      </div>
-      <div class="case">
-        <div class="case-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></div>
+      <div class="try">
         <div>
-          <h3 data-i18n="case.name">Markham 德系车专修店</h3>
-          <p class="meta" data-i18n="case.meta">奥迪 / 宝马 / 奔驰专修 · 店名经门店同意后公开</p>
-          <div class="case-facts">
-            <span data-i18n="case.f1">嵌入门店官网</span>
-            <span data-i18n="case.f2">中英双语 24 小时接待</span>
-            <span data-i18n="case.f3">门店专属服务与价格区间</span>
-            <span data-i18n="case.f4">看图识别警告灯 / 零件</span>
-          </div>
+          <p class="kicker" style="color:#F5A623" data-i18n="try.kicker">现在就能试</p>
+          <h2 data-i18n="try.h2">换你来当一回车主</h2>
+          <p class="lead" data-i18n="try.lead">这就是你的客户会看到的 AI 服务顾问。点一个问题，或拍张仪表盘照片发过去试试。上线后，为企业定制专属方案，包括 logo、特色服务和价格等。</p>
+          <p class="try-note" data-i18n="try.note">演示版 · 不会真的预约 · 对话会被记录用于改进服务</p>
         </div>
-        <span class="case-tag" data-i18n="case.tag">首个签约门店</span>
-        <p class="case-note" data-i18n="case.note">运营数据（咨询量、预约转化）积累满一个完整周期后，会在这里公开更新。</p>
+        <div id="chat-window" role="region" aria-label="AI 服务顾问 AI Service Advisor">
+          <div class="cw-header">
+            <span class="av cw-hav" aria-hidden="true"></span>
+            <div>
+              <div class="cw-name" data-i18n="cw.name">**门店 · AI 服务顾问</div>
+              <div class="cw-status"><i aria-hidden="true"></i><span data-i18n="cw.status">在线 · 通常几秒内回复</span></div>
+            </div>
+            <span class="cw-tag" data-i18n="cw.tag">演示版</span>
+          </div>
+          <div class="cw-messages" id="cw-messages" aria-live="polite"></div>
+          <div class="cw-preview-row" id="cw-preview-row" style="display:none;">
+            <div class="cw-preview-chip">
+              <img id="cw-preview-img" src="" alt="预览 Preview">
+              <button class="cw-preview-remove" onclick="cwRemoveImage()" aria-label="移除图片 Remove image">×</button>
+            </div>
+          </div>
+          <div class="cw-input-area">
+            <input type="file" id="cw-file-input" accept="image/*" style="display:none" onchange="cwFileSelected(event)">
+            <button class="cw-icon-btn cw-attach" onclick="document.getElementById('cw-file-input').click()" aria-label="上传图片 Upload photo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </button>
+            <label class="sr" for="cw-input">Message</label>
+            <input class="cw-input" id="cw-input" data-i18n-ph="cw.ph" placeholder="发照片、问报价、约时间…" onkeydown="cwHandleKey(event)">
+            <button class="cw-icon-btn cw-send" id="cw-send" onclick="cwSend()" aria-label="发送 Send">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+          <div class="cw-privacy"><span data-i18n="cw.privacy">对话会被记录用于改进服务，请勿发送证件、银行卡等敏感信息 ·</span> <a href="/privacy.html" target="_blank" data-i18n="ft.privacy">隐私政策</a></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- PRICING -->
   <section class="s pricing" id="pricing">
     <div class="wrap">
       <div class="head">
         <p class="kicker" style="color:#F5A623" data-i18n="pr.kicker">定价与上线</p>
-        <h2 data-i18n="pr.h2">首月 $29，先用起来再说</h2>
-        <p class="lead" data-i18n="pr.lead">按月订阅，不需要任何技术背景，3 个工作日上线。</p>
+        <h2 data-i18n="pr.h2">首月 $49，先用起来再说</h2>
+        <p class="lead" data-i18n="pr.lead">不用懂技术，有没有官网都能 3 个工作日上线。</p>
       </div>
       <div class="price-box">
         <div class="price-card">
@@ -673,26 +685,24 @@
           <p class="price">$199<small data-i18n="pr.unit"> CAD / 月起</small></p>
           <p class="from" data-i18n="pr.from">具体费用依门店情况浮动</p>
           <ul class="incl">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pr.i1">24 小时中英双语接待</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pr.i2">门店专属服务项目与价格区间</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pr.i3">引导预约，车况同步给门店</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pr.i4">每月持续更新知识库</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pr.i5">首月 $29 试用，期内随时取消不再续费</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pr.i1">24 小时中英双语接待，按你的价格区间回答</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pr.i2">引导预约，车况同步给门店</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pr.i3">没有官网？送托管页面，接上 Google 地图</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pr.i4">可加配<span class="term" tabindex="0" role="button" aria-label="智能保养贴：查看解释">智能保养贴</span>，服务顾问随车走</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pr.i5">首月 $49，期内随时取消不再续费</span></li>
           </ul>
-          <a href="/onboard.html" data-book class="btn btn-gold" data-i18n="pr.cta">预约免费演示</a>
-          <p class="fine" data-i18n="pr.fine">试用从正式上线当天算起，满一个月后按 $199/月起自动续订，可随时在线取消。</p>
+          <a href="#pricing" data-pay class="btn btn-gold" data-i18n="pr.cta">首月 $49，马上开通</a>
+          <p class="fine" data-i18n="pr.fine">试用从上线当天算起，满一个月后按 $199/月起自动续订，可随时在线取消。</p>
         </div>
         <div class="steps">
-          <div class="step"><span class="num">1</span><div><h3 data-i18n="st1.t">填写门店信息表</h3><p data-i18n="st1.p">约 15 分钟：服务项目、价格区间、营业时间、门店风格。</p></div></div>
-          <div class="step"><span class="num">2</span><div><h3 data-i18n="st2.t">3 个工作日完成定制</h3><p data-i18n="st2.p">我们定制 AI 的知识库和说话方式，让它代表你的门店说话。</p></div></div>
-          <div class="step"><span class="num">3</span><div><h3 data-i18n="st3.t">测试确认，开始试用</h3><p data-i18n="st3.p">老板用测试链接亲自问几句，满意后绑卡开通，首月 $29 试用从上线当天算起。</p></div></div>
-          <div class="step"><span class="num">4</span><div><h3 data-i18n="st4.t">一行代码嵌入官网</h3><p data-i18n="st4.p">交给你的网站维护方放进一行代码即可上线，之后每月持续优化。</p></div></div>
+          <div class="step"><span class="num">1</span><div><h3 data-i18n="st1.t">付 $49 开通</h3><p data-i18n="st1.p">在线绑卡，首月 $49，随时可以取消。</p></div></div>
+          <div class="step"><span class="num">2</span><div><h3 data-i18n="st2.t">填一张门店信息表</h3><p data-i18n="st2.p">15 分钟：服务项目、价格区间、营业时间。</p></div></div>
+          <div class="step"><span class="num">3</span><div><h3 data-i18n="st3.t">3 个工作日上线</h3><p data-i18n="st3.p">先发测试链接给你确认，再放到官网或托管页面、Google 地图和<span class="term" tabindex="0" role="button" aria-label="智能保养贴：查看解释">智能保养贴</span>上。</p></div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
   <section class="s" id="faq">
     <div class="wrap">
       <div class="head c">
@@ -700,23 +710,21 @@
         <h2 data-i18n="faq.h2">老板们最常问的</h2>
       </div>
       <div class="faq">
-        <details><summary data-i18n="fq1">AI 会不会替我的门店乱报价、乱承诺？</summary><p class="a" data-i18n="fa1">不会。AI 只给你设定的参考价格区间，不承诺具体报价或维修时长，不处理投诉纠纷。拿不准的问题，会引导客户直接联系门店，最终决定权始终在你手上。</p></details>
-        <details><summary data-i18n="fq2">我不懂技术，上线麻烦吗？</summary><p class="a" data-i18n="fa2">不麻烦。你只需要填一张约 15 分钟的门店信息表，剩下的我们来做。3 个工作日后你拿到测试链接，满意了再把一行代码交给你的网站维护方放上去。</p></details>
-        <details><summary data-i18n="fq3">多少钱？试用期怎么算？</summary><p class="a" data-i18n="fa3">月度订阅，$199 CAD/月起，具体费用依门店情况浮动。新门店首月 $29 试用：AI 配置好、你确认效果后再绑卡开通，试用从正式上线当天算起；试用期内随时取消，不再续费，满一个月后按月自动续订。</p></details>
-        <details><summary data-i18n="fq4">AI 说话能不能像我本人，不要机器人腔调？</summary><p class="a" data-i18n="fa4">可以。这是进阶的深度语气定制：我们根据你真实的说话方式（聊天记录或简短访谈）提炼习惯用语，打招呼、解释价格、安抚客户都更像你本人。一般建议稳定运营一段时间后再启动。</p></details>
-        <details><summary data-i18n="fq5">AI 能回答哪些问题？</summary><p class="a" data-i18n="fa5">故障症状解读、保养周期、你门店的服务和价格区间、营业时间与预约；也能陪客户聊买车成本、保险、停车这些用车问题，让客户平时就愿意来问你的店。</p></details>
-        <details><summary data-i18n="fq6">客户的对话记录安全吗？</summary><p class="a"><span data-i18n="fa6">每家门店的对话记录严格隔离，仅本门店可见，不与其他门店共享，数据处理遵循加拿大隐私法 PIPEDA。</span> <a href="/privacy.html" data-i18n="fa6l">隐私政策</a></p></details>
+        <details><summary data-i18n="fq1">我的店没有官网，能用吗？</summary><p class="a" data-i18n="fa1">能。我们给你一个托管页面，打开就是 AI 服务顾问的对话框。把链接填进 Google 商家资料的“网站”一栏，再配上前台二维码和<span class="term" tabindex="0" role="button" aria-label="智能保养贴：查看解释">智能保养贴</span>就行。</p></details>
+        <details><summary data-i18n="fq2"><span class="term" tabindex="0" role="button" aria-label="智能保养贴：查看解释">智能保养贴</span>是什么？客人要下载 App 吗？</summary><p class="a" data-i18n="fa2">不用下载 App。<span class="term" tabindex="0" role="button" aria-label="智能保养贴：查看解释">智能保养贴</span>交车时贴在挡风玻璃角落（就是平时贴换机油提醒的位置），里面有 NFC 芯片和二维码，客人手机碰一下或扫一下，就直接和你门店的 AI 服务顾问对话。</p></details>
+        <details><summary data-i18n="fq3">AI 会不会替我乱报价、乱承诺？</summary><p class="a" data-i18n="fa3">不会。AI 只给你设定的参考价格区间，不承诺具体报价或维修时长，不处理投诉。拿不准的问题，会让客人直接联系门店。</p></details>
+        <details><summary data-i18n="fq4">AI 说话能不能像我本人？</summary><p class="a" data-i18n="fa4">可以。进阶服务会根据你真实的说话方式（聊天记录或简短访谈）定制语气，打招呼、解释价格、安抚客户都更像你本人。</p></details>
+        <details><summary data-i18n="fq5">客户的对话记录安全吗？</summary><p class="a"><span data-i18n="fa5">每家门店的对话记录严格隔离，仅本门店可见，数据处理遵循加拿大隐私法 PIPEDA。</span> <a href="/privacy.html" data-i18n="fa5l">隐私政策</a></p></details>
       </div>
     </div>
   </section>
 
-  <!-- FINAL CTA -->
   <section class="s alt final">
     <div class="wrap">
-      <h2 data-i18n="fin.h2">今晚的咨询，让 AI 先接住</h2>
-      <p class="lead" data-i18n="fin.lead">15 分钟现场演示，用你门店的真实问题试一试。演示免费，上线首月只要 $29。</p>
+      <h2 data-i18n="fin.h2">让你的服务顾问，跟着每辆车出发</h2>
+      <p class="lead" data-i18n="fin.lead">首月只要 $49，随时可以取消。想先聊聊？打电话或 WhatsApp 都行。</p>
       <div class="final-ctas">
-        <a href="/onboard.html" data-book class="btn btn-navy" data-i18n="fin.cta1">预约免费演示</a>
+        <a href="#pricing" data-pay class="btn btn-navy" data-i18n="fin.cta1">首月 $49，马上体验</a>
         <a href="tel:+16476192775" class="btn btn-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>647-619-2775</a>
         <a href="https://wa.me/16476192775" class="btn btn-line">WhatsApp</a>
       </div>
@@ -737,7 +745,6 @@
     </div>
   </footer>
 
-  <!-- BOOKING MODAL -->
   <div id="book-modal" role="dialog" aria-modal="true" aria-labelledby="book-title" onclick="if(event.target===this)closeBooking()">
     <div class="book-box">
       <button class="book-close" onclick="closeBooking()" aria-label="关闭 Close">×</button>
@@ -775,130 +782,81 @@
     </div>
   </div>
 
-  <!-- CHAT FAB -->
+  <div id="term-pop" role="tooltip" hidden>
+    <div class="tp-h"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8.5a5 5 0 0 1 0 7"/><path d="M10 6a9 9 0 0 1 0 12"/><path d="M14 3.5a13 13 0 0 1 0 17"/></svg><b data-i18n="term.t">智能保养贴</b></div>
+    <p data-i18n="term.p">交车时贴在挡风玻璃角落，就是平时贴换机油提醒的位置。里面有 NFC 芯片和二维码，客人用手机碰一下或扫一下，就直接打开和你门店 AI 服务顾问的对话，不用下载 App。</p>
+  </div>
+
   <button id="chat-fab" onclick="toggleChat()" aria-label="打开 AI 服务顾问 Open chat" aria-expanded="false">
     <svg id="fab-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
     <svg id="fab-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="display:none"><path d="M18 6 6 18M6 6l12 12"/></svg>
   </button>
 
-  <!-- CHAT WINDOW -->
-  <div id="chat-window" role="dialog" aria-label="AI 服务顾问 AI Service Advisor">
-    <div class="cw-header">
-      <div class="ph-av" aria-hidden="true">AI</div>
-      <div>
-        <div class="cw-name" data-i18n="cw.name">演示门店 · AI 服务顾问</div>
-        <div class="cw-status"><i aria-hidden="true"></i><span data-i18n="ph.status">在线 · 中英文均可</span></div>
-      </div>
-      <span class="cw-tag" data-i18n="cw.tag">演示版</span>
-    </div>
-    <div class="cw-messages" id="cw-messages" aria-live="polite"></div>
-    <div class="cw-preview-row" id="cw-preview-row" style="display:none;">
-      <div class="cw-preview-chip">
-        <img id="cw-preview-img" src="" alt="预览 Preview">
-        <button class="cw-preview-remove" onclick="cwRemoveImage()" aria-label="移除图片 Remove image">×</button>
-      </div>
-    </div>
-    <div class="cw-input-area">
-      <input type="file" id="cw-file-input" accept="image/*" style="display:none" onchange="cwFileSelected(event)">
-      <button class="cw-icon-btn cw-attach" onclick="document.getElementById('cw-file-input').click()" aria-label="上传图片 Upload photo">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-      </button>
-      <label class="sr" for="cw-input">Message</label>
-      <input class="cw-input" id="cw-input" data-i18n-ph="cw.ph" placeholder="假装你是车主，问问看……" onkeydown="cwHandleKey(event)">
-      <button class="cw-icon-btn cw-send" id="cw-send" onclick="cwSend()" aria-label="发送 Send">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-      </button>
-    </div>
-    <div class="cw-privacy"><span data-i18n="cw.privacy">对话会被记录用于改进服务，请勿发送证件、银行卡等敏感信息 ·</span> <a href="/privacy.html" target="_blank" data-i18n="ft.privacy">隐私政策</a></div>
-  </div>
 
   <script>
     // ---------- i18n ----------
     const EN = {
       'inapp.t': 'Open in your browser for the best experience',
       'inapp.p': 'Tap ⋯ at the top right → "Open in browser"',
-      'nav.problem': 'Why', 'nav.try': 'Try it', 'nav.money': 'The math', 'nav.pricing': 'Pricing', 'nav.faq': 'FAQ', 'nav.cta': 'Book a demo',
-      'dm.p': 'Welcome, shop owner! Two minutes: try the AI as a customer, then book a 15-minute demo if you like it.',
+      'nav.what': 'What we do', 'nav.money': 'The math', 'nav.try': 'Try it', 'nav.pricing': 'Pricing', 'nav.faq': 'FAQ', 'nav.cta': 'Start for $49',
+      'dm.p': 'Welcome, shop owner! Try the AI as a customer, then book a 15-minute demo if you like it.',
       'dm.try': 'Try the AI', 'dm.book': 'Book a demo',
       'hero.eyebrow': 'AI service advisor for GTA auto shops',
-      'hero.h1': 'Your shop closes.<span>Customers don’t.</span>',
-      'hero.sub': 'Evenings, weekends, customers who’d rather ask in Chinese — those questions go unanswered, and the job goes elsewhere. AutocareAI gives your shop a 24/7, bilingual AI service advisor that explains the problem like a seasoned tech and books the visit.',
-      'hero.cta1': 'Book a free demo', 'hero.cta2': 'Try it as a customer',
-      'hero.f1': 'From $199/month', 'hero.f2': 'First month $29', 'hero.f3': 'Live in 3 business days',
-      'hero.contact': 'Rather talk? Call',
-      'ph.name': 'Your shop · AI Service Advisor', 'ph.status': 'Online · English & Chinese',
-      'ph.time': 'Wed 11:47 PM · <b>Shop closed</b>',
-      'ph.m1': 'Hi, my steering wheel shakes when I brake. Is it safe to drive?',
-      'ph.m2': 'No need to panic. Shaking under braking usually means warped or unevenly worn rotors. Short, gentle trips are OK, but don’t wait too long — it can turn into a full pads-and-rotors job. How many km on the car?',
-      'ph.m3': 'About 80,000',
-      'ph.m4': 'Right on time for an inspection. We open at 9 tomorrow — want me to book you a 10-minute check?',
-      'ph.m5': 'Yes please',
-      'ph.m6': 'Booked: Thursday 10:00 AM. Your notes are already with the technician.',
-      'p.kicker': '168 hours a week', 'p.label': 'of the week, nobody answers',
-      'p.note': 'A front desk working weekdays, 9 hours a day, covers about 45 hours a week. The rest — evenings and weekends — is exactly when drivers have time to look things up and ask.',
-      'p.l1': 'Front desk on duty · ~45 h', 'p.l2': 'Nobody answering · ~123 h',
-      'p.wnote': '* Example: staffed Mon–Fri 9:00–18:00. Your hours may differ.',
-      'c1.t': 'Customers can’t explain, shops can’t follow',
-      'c1.p': 'The GTA is home to nearly 700,000 Chinese-speaking residents (2021 Census). If “my car makes a noise” is hard to explain, they’ll find a shop that understands them.',
-      'c2.t': 'You don’t lose customers on price',
-      'c2.p': 'Drivers who can’t read a quote stay skeptical. Trust comes from explaining the cause and the urgency clearly — not from a lower price.',
-      'c3.t': 'Customers now “ask AI first”',
-      'c3.p': 'People are moving from search engines to asking AI. If your shop isn’t there at that moment, great service never gets its chance.',
-      'sol.kicker': 'The solution', 'sol.h2': 'Not a generic bot. Your shop’s own service advisor.',
-      'sol.lead': 'It learns your services, price ranges and hours, and speaks for your shop.',
-      'pl1.t': 'Knows cars', 'pl1.vs': 'Asked any time, <s>not just at oil-change time</s>',
-      'pl1.p': 'Symptoms, maintenance schedules, buying costs, insurance, parking — customers come to you with every car question, so your shop stays top of mind.',
-      'pl2.t': 'Speaks their language', 'pl2.vs': 'Explains clearly, <s>not just greetings and prices</s>',
-      'pl2.p': 'Switches between English and Chinese. When a customer asks “is it serious?”, it explains the cause and urgency like a seasoned tech.',
-      'pl3.t': 'Sounds like you', 'pl3.vs': 'Your voice, <s>not call-center speak</s>',
-      'pl3.p': 'With our advanced option, it learns how you talk — how you greet, explain prices and calm upset customers.',
-      'chip1': '24/7 front desk', 'chip2': 'English & Chinese', 'chip3': 'Reads warning-light photos', 'chip4': 'Your price ranges', 'chip5': 'Books visits', 'chip6': 'One line of code',
+      'hero.h1': 'Send your service advisor<span>out with every car.</span>',
+      'hero.sub': 'A bilingual AI service advisor: minding your shop 24/7, and riding along with every car after pickup. Next time something comes up, they come back to you.',
+      'hero.cta1': 'Start your first month for $49', 'hero.cta2': 'Try it as a customer',
+      'hero.f1': 'Cancel anytime', 'hero.f2': 'Live in 3 business days', 'hero.f3': 'No website needed',
+      'hero.trust': 'First partner shop: <b>a European-car specialist in Markham</b>',
+      'p1.not': 'We don’t <s>build you a website</s>', 'p1.t': 'We put your service advisor <em>in every customer’s car</em>.',
+      'p2.not': 'We don’t <s>replace Google</s>', 'p2.t': 'We keep the customers Google sends you <em>in your shop</em>.',
+      'p3.not': 'We don’t <s>make you work overtime</s>', 'p3.t': 'Whenever customers ask, <em>your advisor answers</em>.',
+      'sub.p': 'You’re in — welcome! Next: a 15-minute shop profile, and we go live within 3 business days.', 'sub.cta': 'Fill in shop profile',
+      'term.t': 'Smart Service Tag', 'term.p': 'A small tag placed at pickup where the oil-change reminder usually goes, in a corner of the windshield. It has an NFC chip and a QR code: customers tap or scan with their phone and go straight to your shop’s AI service advisor. No app needed.',
+      's.shop': '** Auto', 's.on': 'AI advisor · Online', 's3.on': 'Online 24/7',
+      's1.p': 'At 11:40 PM a customer hears squealing brakes. Your AI service advisor replies on the spot, asks about the car, and books the first slot tomorrow.',
+      's1.sign': '** Auto', 's1.closed': 'CLOSED', 's1.m1': 'My brakes squeal when I stop. Can you fix it tomorrow?', 's1.m2': 'Sounds like worn brake pads — best to replace them soon. What car do you drive?', 's1.m3': '2018 Camry', 's1.m4': 'Booked you for 8:30 AM tomorrow, first in line.',
+      's2.p': 'At pickup, add a <span class="term" tabindex="0" role="button" aria-label="Smart Service Tag: what is it?">Smart Service Tag</span>. Check-engine light, time for winter tires — customers tap their phone to ask. No app to download.',
+      's2.stk': 'Tap<br>to ask', 's2.stkf': 'Tap the back of your phone here', 's2.ntf': 'Tap to start chatting', 's2.m1': 'What’s going on with your car? Send me a photo.', 's2.m2': 'I need winter tires next week. Any time Saturday?', 's2.m3': 'Saturday 10 AM is open. Shall I book it?',
+      's4.p': 'Customers from Google ask three to five shops at once. Whoever answers first wins.',
+      'f1.t': 'Found on Google Maps', 'f1.p': 'Tap “Website” and the chat opens', 'f2.t': 'Instant reply, 24/7', 'f2.p': 'Others go to voicemail; you’re already asking about the car', 'f3.t': 'In their language', 'f3.p': 'Clear questions, clear answers', 'f4.t': 'Booked in one conversation', 'f4.p': 'Photos, price ranges, an appointment', 'f5.t': '<span class="term" tabindex="0" role="button" aria-label="Smart Service Tag: what is it?">Smart Service Tag</span> at pickup', 'f5.p': 'Next time they just tap — no need to Google',
+      'm.kicker': 'The math', 'm.h2': 'Under 6% of a front desk. Online 168 hours a week.',
+      'm.stat': 'of the week, nobody answers. A front desk covers about 45 hours a week — evenings and weekends are when drivers have time to ask.',
+      'm.th0': 'Item', 'm.th1': 'Front desk', 'm.th2': 'AI advisor',
+      'm.r1': 'Monthly cost', 'm.r1ai': 'From $199', 'm.r2': 'Hours / week', 'm.r2h': '40–48 h', 'm.r2ai': '168 h',
+      'm.r3': 'At the same time', 'm.r3h': 'One customer', 'm.r3ai': 'No limit', 'm.r4': 'Languages', 'm.r4h': 'Depends on staff', 'm.r4ai': 'English & Chinese',
+      'm.note': '* Front desk at $40,000–60,000/year, staffed Mon–Fri 9:00–18:00.',
+      'm.t2': 'How much is your shop missing each month?', 'm.s2': 'Use your own numbers',
+      'roi.l1': 'Inquiries / calls per month (approx.)', 'roi.l2': 'Share you can’t answer in time (%)', 'roi.l3': 'Share that books once you reach them (%)', 'roi.l4': 'Average ticket ($)',
+      'roi.o1': 'With these numbers, you may be missing', 'roi.o2': 'vs. the AI service advisor from $199/month',
+      'roi.note': '* A simplified estimate, not a promise of conversion or revenue.',
       'try.kicker': 'Try it now', 'try.h2': 'Be the customer for a minute',
-      'try.lead': 'This is a demo shop’s AI service advisor. Tap a question or send a dashboard photo — this is what your customers will see, with your shop’s services and prices.',
+      'try.lead': 'This is the AI service advisor your customers will see. Tap a question or send a dashboard photo. Once live, we build a plan just for your business: your logo, signature services, prices and more.',
       'try.note': 'Demo only · no real bookings · chats are logged to improve the service',
       'q1': 'My steering wheel shakes when I brake. Is it serious?',
       'q2': 'A yellow light came on my dashboard. Can I still drive?',
       'q3': 'How much is an oil change? Can you do Saturday?',
       'q4': '我的发动机故障灯亮了，还能开吗？',
-      'm.kicker': 'The math', 'm.h2': 'Under 6% of a front desk. Open 24/7.',
-      'm.lead': 'It doesn’t replace your front desk: it handles online questions during the day and covers the shop after hours.',
-      'm.t1': 'Front desk vs AI service advisor', 'm.s1': 'Based on $40,000–60,000/year, open 5–6 days a week',
-      'm.th0': 'Item', 'm.th1': 'Front desk', 'm.th2': 'AI advisor',
-      'm.r1': 'Monthly cost', 'm.r1ai': 'From $199', 'm.r2': 'Hours / week', 'm.r2h': '40–48 h', 'm.r2ai': '168 h',
-      'm.r3': 'At the same time', 'm.r3h': 'One customer', 'm.r3ai': 'No limit', 'm.r4': 'Languages', 'm.r4h': 'Depends on staff', 'm.r4ai': 'English & Chinese',
-      'm.t2': 'How much is your shop missing each month?', 'm.s2': 'Use your own numbers',
-      'roi.l1': 'Inquiries / calls per month (approx.)', 'roi.l2': 'Share you can’t answer in time (%)', 'roi.l3': 'Share that books once you reach them (%)', 'roi.l4': 'Average ticket ($)',
-      'roi.o1': 'With these numbers, you may be missing', 'roi.o2': 'vs. the AI service advisor from $199/month',
-      'roi.note': '* A simplified estimate, not a promise of conversion or revenue.',
-      'case.kicker': 'First partner shop', 'case.h2': 'Starting with a European-car specialist in Markham',
-      'case.name': 'European-car specialist, Markham', 'case.meta': 'Audi / BMW / Mercedes · Name shared with the shop’s permission',
-      'case.f1': 'Embedded on the shop’s website', 'case.f2': '24/7 in English & Chinese', 'case.f3': 'Shop-specific services & price ranges', 'case.f4': 'Reads warning-light & part photos',
-      'case.tag': 'First partner shop', 'case.note': 'Results (inquiries, bookings) will be published here after a full operating cycle.',
-      'pr.kicker': 'Pricing & setup', 'pr.h2': 'First month just $29. See it work for yourself.', 'pr.lead': 'Monthly subscription, no tech skills needed, live in 3 business days.',
+      'pr.kicker': 'Pricing & setup', 'pr.h2': 'First month just $49. See it work for yourself.', 'pr.lead': 'No tech skills needed. Live in 3 business days, with or without a website.',
       'pr.tag': 'AI Service Advisor', 'pr.unit': ' CAD / month', 'pr.from': 'Starting price; final pricing depends on your shop',
-      'pr.i1': '24/7 bilingual front desk', 'pr.i2': 'Your services and price ranges', 'pr.i3': 'Books visits and passes notes to your shop', 'pr.i4': 'Knowledge base updated every month', 'pr.i5': 'First month $29 \u2014 cancel anytime, no renewal',
-      'pr.cta': 'Book a free demo', 'pr.fine': 'Your first month starts on go-live day, then renews at $199+/month. Cancel online anytime.',
-      'st1.t': 'Fill in a shop profile', 'st1.p': 'About 15 minutes: services, price ranges, hours and style.',
-      'st2.t': 'Built in 3 business days', 'st2.p': 'We tailor the AI’s knowledge and voice so it speaks for your shop.',
-      'st3.t': 'Test it, then start the trial', 'st3.p': 'Ask it a few questions yourself. Happy? Add a card and your $29 first month starts on go-live day.',
-      'st4.t': 'One line of code', 'st4.p': 'Your web person adds one line to your site, and we keep improving it every month.',
+      'pr.i1': '24/7 in English & Chinese, quoting your price ranges', 'pr.i2': 'Books visits and passes notes to your shop', 'pr.i3': 'No website? We host a page and link it to Google Maps', 'pr.i4': 'Optional <span class="term" tabindex="0" role="button" aria-label="Smart Service Tag: what is it?">Smart Service Tags</span>: your advisor rides along', 'pr.i5': 'First month $49 — cancel anytime, no renewal',
+      'pr.cta': 'Start now for $49', 'pr.fine': 'Your first month starts on go-live day, then renews at $199+/month. Cancel online anytime.',
+      'st1.t': 'Sign up for $49', 'st1.p': 'Add a card online. First month $49, cancel anytime.',
+      'st2.t': 'Fill in a shop profile', 'st2.p': '15 minutes: services, price ranges, hours.',
+      'st3.t': 'Live in 3 business days', 'st3.p': 'We send you a test link first, then put it on your site or hosted page, Google Maps and <span class="term" tabindex="0" role="button" aria-label="Smart Service Tag: what is it?">Smart Service Tags</span>.',
       'faq.kicker': 'FAQ', 'faq.h2': 'What shop owners ask most',
-      'fq1': 'Will the AI make up prices or promises for my shop?', 'fa1': 'No. It only quotes the price ranges you set, never promises an exact price or repair time, and doesn’t handle disputes. When unsure, it sends the customer to your shop — you always have the final say.',
-      'fq2': 'I’m not technical. Is setup hard?', 'fa2': 'Not at all. Fill in a 15-minute shop profile and we do the rest. In 3 business days you get a test link; when you’re happy, your web person adds one line of code.',
-      'fq3': 'How much is it, and how does the trial work?', 'fa3': 'Monthly subscription from $199 CAD, depending on your shop. New shops pay just $29 for the first month: once the AI is set up and you approve it, add a card. The first month starts on go-live day; cancel anytime and it won\u2019t renew. After that it renews monthly.',
-      'fq4': 'Can it sound like me, not a robot?', 'fa4': 'Yes. Our advanced voice tuning learns your real way of talking (from chat history or a short interview) so greetings, price explanations and reassurance sound like you. We usually start this once things are running smoothly.',
-      'fq5': 'What can the AI answer?', 'fa5': 'Symptoms, maintenance schedules, your services and price ranges, hours and booking — plus everyday car questions like buying costs, insurance and parking, so customers think of your shop first.',
-      'fq6': 'Are customer conversations secure?', 'fa6': 'Each shop’s conversations are kept separate, visible only to that shop, never shared, and handled in line with Canada’s PIPEDA.', 'fa6l': 'Privacy policy',
-      'fin.h2': 'Tonight’s questions, answered.', 'fin.lead': 'A 15-minute demo with your shop’s real questions. The demo is free, and your first month live is just $29.',
-      'm.d1t': 'During the day, it helps your front desk', 'm.d1p': 'While staff handle walk-ins and calls, the AI answers online questions instantly.',
-      'm.d2t': 'After hours, it minds the shop', 'm.d2p': 'Evening and weekend questions still get answered and booked.', 'fin.cta1': 'Book a free demo',
+      'fq1': 'My shop doesn’t have a website. Can I still use it?', 'fa1': 'Yes. We give you a hosted page that opens straight into the AI service advisor. Put the link in your Google Business Profile’s “Website” field, add a counter QR code and <span class="term" tabindex="0" role="button" aria-label="Smart Service Tag: what is it?">Smart Service Tags</span>, and you’re set.',
+      'fq2': 'What is the <span class="term" tabindex="0" role="button" aria-label="Smart Service Tag: what is it?">Smart Service Tag</span>? Do customers need an app?', 'fa2': 'No app. The tag goes where your oil-change reminder usually sits, in a corner of the windshield at pickup. It has an NFC chip and a QR code: customers tap or scan to chat with your shop’s AI service advisor.',
+      'fq3': 'Will the AI make up prices or promises?', 'fa3': 'No. It only quotes the price ranges you set, never promises an exact price or repair time, and doesn’t handle disputes. When unsure, it sends the customer to your shop.',
+      'fq4': 'Can it sound like me?', 'fa4': 'Yes. Our advanced voice tuning learns how you really talk (from chat history or a short interview), so greetings, price explanations and reassurance sound like you.',
+      'fq5': 'Are customer conversations secure?', 'fa5': 'Each shop’s conversations are kept separate, visible only to that shop, and handled in line with Canada’s PIPEDA.', 'fa5l': 'Privacy policy',
+      'fin.h2': 'Send your service advisor out with every car.', 'fin.lead': 'Your first month is just $49, cancel anytime. Rather talk first? Call or WhatsApp us.', 'fin.cta1': 'Start your first month for $49',
       'ft.addr': 'Toronto, Canada · daniel@autocareai.ca', 'ft.privacy': 'Privacy policy', 'ft.book': 'Book a demo', 'ft.try': 'Try the AI', 'ft.contact': 'Contact',
       'bk.t': 'Book a free demo', 'bk.intro': 'Leave your details and we’ll reach out within 1 business day for a 15-minute demo.',
       'bk.name': 'Your name', 'bk.nameph': 'e.g. John', 'bk.shop': 'Shop name', 'bk.shopph': 'e.g. ABC Auto · Markham', 'bk.contact': 'Phone or WeChat', 'bk.contactph': 'Best way to reach you',
       'bk.time': 'Best time to reach you', 'bk.o1': 'Any time', 'bk.o2': 'Weekday morning', 'bk.o3': 'Weekday afternoon', 'bk.o4': 'Weekday evening', 'bk.o5': 'Weekend',
       'bk.submit': 'Send', 'bk.err': 'That didn’t go through. Please retry or call 647-619-2775.', 'bk.note': 'Rather talk? Call', 'bk.privacy': 'Used only to contact you. See our',
       'bk.doneT': 'Got it!', 'bk.doneP': 'We’ll reach out within 1 business day. In a hurry? Call 647-619-2775.',
-      'cw.name': 'Demo shop · AI Service Advisor', 'cw.tag': 'Demo', 'cw.ph': 'Ask like a customer would…',
+      'cw.name': '** Auto · AI Service Advisor', 'cw.status': 'Online · usually replies in seconds', 'cw.tag': 'Demo', 'cw.ph': 'Send a photo, ask a price, book a time…',
       'cw.privacy': 'Chats are logged to improve the service. Please don’t share IDs or card numbers ·'
     };
     const ZH = {};
@@ -923,7 +881,10 @@
       document.getElementById('book-lang').value = lang;
       try { localStorage.setItem('acai_lang', lang); } catch (e) {}
     }
-    function toggleLang() { applyLang(LANG === 'en' ? 'zh' : 'en'); }
+    function toggleLang() {
+      applyLang(LANG === 'en' ? 'zh' : 'en');
+      if (typeof history !== 'undefined' && history.length === 0) { document.getElementById('cw-messages').innerHTML = ''; inited = false; cwInit(); }
+    }
     function t(zh, en) { return LANG === 'en' ? en : zh; }
 
     (function initLang() {
@@ -931,7 +892,7 @@
       let saved = null; try { saved = localStorage.getItem('acai_lang'); } catch (e) {}
       const nav = (navigator.language || '').toLowerCase();
       const lang = (p === 'en' || p === 'zh') ? p : (saved || (nav.startsWith('zh') ? 'zh' : 'en'));
-      if (lang === 'en') applyLang('en'); else { applyLang('zh'); }
+      applyLang(lang === 'en' ? 'en' : 'zh');
     })();
 
     // ---------- DM / source tracking ----------
@@ -946,29 +907,6 @@
         try { const s = sessionStorage.getItem('acai_src'); if (s) document.getElementById('book-source').value = s; } catch (e) {}
       }
       if (src === 'dm') document.getElementById('dm-bar').classList.add('show');
-    })();
-
-    // ---------- 168-hour grid ----------
-    (function buildWeek() {
-      const g = document.getElementById('week-grid');
-      const daysZh = ['一','二','三','四','五','六','日'];
-      const daysEn = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-      for (let d = 0; d < 7; d++) {
-        const lab = document.createElement('span');
-        lab.className = 'd'; lab.dataset.day = d;
-        lab.textContent = LANG === 'en' ? daysEn[d] : '周' + daysZh[d];
-        g.appendChild(lab);
-        for (let h = 0; h < 24; h++) {
-          const c = document.createElement('span');
-          c.className = 'c' + (d < 5 && h >= 9 && h < 18 ? ' on' : '');
-          g.appendChild(c);
-        }
-      }
-      const orig = applyLang;
-      window.applyLang = function (lang) {
-        orig(lang);
-        g.querySelectorAll('.d').forEach(l => { const d = +l.dataset.day; l.textContent = lang === 'en' ? daysEn[d] : '周' + daysZh[d]; });
-      };
     })();
 
     // ---------- ROI ----------
@@ -989,42 +927,34 @@
     function stripMarkdown(s) { return s.replace(/\*\*(.*?)\*\*/g, '$1').replace(/`([^`]*)`/g, '$1').replace(/(^|\n)\s{0,3}#{1,6}\s*/g, '$1').replace(/(^|\n)\s{0,3}[-*]\s+/g, '$1• '); }
     function renderText(s) { return escapeHtml(stripMarkdown(s || '')).replace(/\n/g, '<br>'); }
 
-    function setFab(open) {
-      document.getElementById('fab-open').style.display = open ? 'none' : '';
-      document.getElementById('fab-close').style.display = open ? '' : 'none';
-      document.getElementById('chat-fab').setAttribute('aria-expanded', open ? 'true' : 'false');
-    }
     function openChat() {
-      document.getElementById('chat-window').classList.add('open');
-      setFab(true);
-      if (!inited) { inited = true; cwInit(); }
-      setTimeout(() => document.getElementById('cw-input').focus(), 250);
+      document.getElementById('try').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => document.getElementById('cw-input').focus({ preventScroll: true }), 600);
     }
-    function toggleChat() {
-      const open = document.getElementById('chat-window').classList.toggle('open');
-      setFab(open);
-      if (open && !inited) { inited = true; cwInit(); }
-      if (open) setTimeout(() => document.getElementById('cw-input').focus(), 250);
-    }
+    function toggleChat() { openChat(); }
     function cwInit() {
-      cwAddBot(t('老板您好！这是一家演示门店的 AI 服务顾问，您的客户以后看到的就是这样。\n\n请把自己当成车主来问：车有异响、亮了警告灯、问保养价格，或者直接拍张仪表盘照片发过来。',
-                 'Hi! This is a demo shop’s AI service advisor — exactly what your customers would see.\n\nAsk like a driver would: a strange noise, a warning light, a maintenance price, or send a photo of your dashboard.'));
-      cwAddBot(t('朋友你好！我是咱们店的 AI 服务顾问，车有什么问题随时问我，需要的话直接帮你约检测时间。',
-                 'Hi there! I’m the shop’s AI service advisor. Ask me anything about your car, and I can book an inspection for you.'),
+      if (inited) return; inited = true;
+      cwAddBot(t('朋友你好！我是这家店的 AI 服务顾问，24 小时在线。车出什么问题了？拍张照片发我看看，或者直接说。',
+                 'Hi there! I’m this shop’s AI service advisor, here 24/7. What’s going on with your car? Send me a photo or just tell me.'),
         LANG === 'en'
-          ? ['My steering wheel shakes when I brake. Is it serious?', 'A yellow light came on. Can I still drive?', 'How much is an oil change? Saturday OK?', '我是新移民，第一次买车保险怎么选？']
-          : ['刹车的时候方向盘抖，严重吗？', '仪表盘亮了个黄灯，还能开吗？', '换机油大概多少钱？周六能做吗？', 'Do you guys speak English? My brakes squeak.']);
+          ? ['📷', 'My steering wheel shakes when I brake. Is it serious?', 'A yellow light came on. Can I still drive?', 'How much is an oil change? Saturday OK?', '我的发动机故障灯亮了，还能开吗？']
+          : ['📷', '刹车的时候方向盘抖，严重吗？', '仪表盘亮了个黄灯，还能开吗？', '换机油大概多少钱？周六能做吗？', 'My check engine light is on. Is it safe to drive?']);
     }
     function cwAddBot(text, qrs) {
       const msgs = document.getElementById('cw-messages');
       const d = document.createElement('div');
       d.className = 'cw-msg cw-bot';
-      d.innerHTML = '<div class="cw-bubble">' + renderText(text) + '</div>';
+      d.innerHTML = '<span class="av cw-av" aria-hidden="true"></span><div class="cw-bubble">' + renderText(text) + '</div>';
       msgs.appendChild(d);
       if (qrs && qrs.length) {
-        const qd = document.createElement('div'); qd.className = 'cw-msg cw-bot';
+        const qd = document.createElement('div'); qd.className = 'cw-msg cw-quick-wrap';
         const qc = document.createElement('div'); qc.className = 'cw-quick';
-        qrs.forEach(q => { const b = document.createElement('button'); b.className = 'cw-qr'; b.type = 'button'; b.textContent = q; b.onclick = () => { qd.remove(); cwHandleMsg(q); }; qc.appendChild(b); });
+        qrs.forEach(q => {
+          const b = document.createElement('button'); b.className = 'cw-qr'; b.type = 'button';
+          if (q === '📷') { b.className += ' cw-photo'; b.textContent = t('拍照发给你看', 'Send a photo'); b.onclick = () => document.getElementById('cw-file-input').click(); }
+          else { b.textContent = q; b.onclick = () => { qd.remove(); cwHandleMsg(q); }; }
+          qc.appendChild(b);
+        });
         qd.appendChild(qc); msgs.appendChild(qd);
       }
       msgs.scrollTop = msgs.scrollHeight;
@@ -1092,7 +1022,7 @@
         cwAddBot(t('不好意思，网络暂时有点问题，稍后再试试！', 'Sorry, a network hiccup — please try again.'));
       }
       typing = false; document.getElementById('cw-send').disabled = false;
-      document.getElementById('cw-input').focus();
+      document.getElementById('cw-input').focus({ preventScroll: true });
     }
     async function cwSend() {
       const input = document.getElementById('cw-input');
@@ -1105,12 +1035,7 @@
     }
     function cwHandleKey(e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); cwSend(); } }
 
-    // "Try it" prompt buttons: open chat and ask
-    document.querySelectorAll('.prompt[data-ask]').forEach(b => b.addEventListener('click', () => {
-      const q = b.querySelector('span').textContent;
-      openChat();
-      setTimeout(() => cwHandleMsg(q), 350);
-    }));
+    cwInit();
 
     // ---------- Booking modal ----------
     function openBooking(e) {
@@ -1121,6 +1046,15 @@
     function closeBooking() { document.getElementById('book-modal').classList.remove('open'); }
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBooking(); });
     document.querySelectorAll('a[data-book]').forEach(a => a.addEventListener('click', openBooking));
+
+    // ---------- Payment link (Stripe) ----------
+    // 把下面换成 Stripe 后台复制的付款链接（Payment Links → 标准版 · 首月 $49）。留空时，按钮退回到预约表单。
+    const STRIPE_LINK = '';
+    document.querySelectorAll('a[data-pay]').forEach(a => {
+      if (STRIPE_LINK) { a.href = STRIPE_LINK; a.rel = 'noopener'; }
+      else a.addEventListener('click', openBooking);
+    });
+    if (new URLSearchParams(location.search).get('subscribed') === '1') document.getElementById('sub-bar').classList.add('show');
     document.getElementById('book-form').addEventListener('submit', async e => {
       e.preventDefault();
       const form = e.target, btn = document.getElementById('book-submit'), err = document.getElementById('book-err');
@@ -1136,6 +1070,36 @@
       }
     });
 
+
+    // ---------- 智能保养贴 explainer ----------
+    (function () {
+      const pop = document.getElementById('term-pop');
+      let pinned = null, hideT = null;
+      function show(el) {
+        clearTimeout(hideT);
+        pop.hidden = false;
+        const r = el.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+        let left = r.left + window.scrollX + r.width / 2 - pw / 2;
+        left = Math.max(12 + window.scrollX, Math.min(left, window.scrollX + document.documentElement.clientWidth - pw - 12));
+        let top = r.bottom + window.scrollY + 10;
+        if (r.bottom + ph + 20 > window.innerHeight && r.top > ph + 20) top = r.top + window.scrollY - ph - 10;
+        pop.style.left = left + 'px'; pop.style.top = top + 'px';
+      }
+      function hide() { pop.hidden = true; pinned = null; }
+      document.addEventListener('mouseover', e => { const el = e.target.closest('.term'); if (el && !pinned) show(el); });
+      document.addEventListener('mouseout', e => { const el = e.target.closest('.term'); if (el && !pinned) hideT = setTimeout(hide, 150); });
+      document.addEventListener('click', e => {
+        const el = e.target.closest('.term');
+        if (el) { e.preventDefault(); e.stopPropagation(); if (pinned === el) hide(); else { pinned = el; show(el); } return; }
+        if (!e.target.closest('#term-pop')) hide();
+      }, true);
+      document.addEventListener('keydown', e => {
+        const el = document.activeElement;
+        if ((e.key === 'Enter' || e.key === ' ') && el && el.classList && el.classList.contains('term')) { e.preventDefault(); pinned = el; show(el); }
+        if (e.key === 'Escape') hide();
+      });
+      window.addEventListener('scroll', () => { if (!pop.hidden && !pinned) hide(); }, { passive: true });
+    })();
     // ---------- In-app browser hint ----------
     (function () {
       const ua = navigator.userAgent || '';
