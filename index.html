@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- AutocareAI 官网 v4.0 · 2026-12-10 · 语言自动适配：浏览器语言列表里有中文就默认中文。v3.9：上线时间口径统一为“每月限量开通，按付款顺序排期上线；付款后排期，3 个工作日完成配置”（首屏、开通提示条、定价说明、第 3 步，中英同步）；首屏“首个签约门店”改为限量排期说明。v3.8：体验区说明改为“上线后，为企业定制专属方案，包括 logo、特色服务和价格等”；第二句改为“而是客户随时有求，服务顾问必应”；场景顺序：车上 → 有求必应 → Google；“你的门店”改为“**门店”；“智能保养贴”加粗+虚线，悬停/点击弹出解释；主按钮“首月 $49 体验”直连 Stripe 付款；首尾主题“让你的服务顾问，跟着每辆车出发” -->
+<!-- AutocareAI 官网 v4.2 · 2026-12-13 · 能力区块新增 3 张“陆续上线”卡片（深色底 + 金色角标）：需求分析和管理、主动唤回、漏接电话回短信；第二场景标题改为“而是车主随时有需求，服务顾问必响应”。v4.1 · 2026-12-13 · 新增“AI 服务顾问能做什么”六项能力区块（#cap，场景之后、算账之前），每项配一句客人常见问法；导航加“能做什么”；中英同步。v4.0 · 2026-12-10 · 语言自动适配：浏览器语言列表里有中文就默认中文。v3.9：上线时间口径统一为“每月限量开通，按付款顺序排期上线；付款后排期，3 个工作日完成配置”（首屏、开通提示条、定价说明、第 3 步，中英同步）；首屏“首个签约门店”改为限量排期说明。v3.8：体验区说明改为“上线后，为企业定制专属方案，包括 logo、特色服务和价格等”；场景顺序：车上 → 有求必应 → Google；“你的门店”改为“**门店”；“智能保养贴”加粗+虚线，悬停/点击弹出解释；主按钮“首月 $49 体验”直连 Stripe 付款；首尾主题“让你的服务顾问，跟着每辆车出发” -->
 <html lang="zh-Hans">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="v4.0 2026-12-10">
+  <meta name="version" content="v4.2 2026-12-13">
   <title>AutocareAI — 让你的服务顾问，跟着每辆车出发 | GTA汽修门店AI服务顾问</title>
   <meta name="description" content="为多伦多/GTA汽修门店定制的中英双语AI服务顾问：下班替你接咨询，交车后跟着客户的车走，把Google来的客人留在你店里。没有官网也能用。$199/月起，首月 $49。">
   <link rel="canonical" href="https://autocareai.ca/">
@@ -210,6 +210,29 @@
     .fs.last { background: var(--gold); border-color: var(--gold); color: var(--navy); }
     .fs.last i { background: var(--navy); color: var(--gold); }
     .fs.last small { color: #3a2a08; }
+
+    /* CAPABILITIES */
+    .caps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .cap { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; transition: border-color .15s, transform .15s; }
+    .cap:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .cap-ic { width: 48px; height: 48px; border-radius: 12px; background: var(--navy); color: var(--gold); display: grid; place-items: center; margin-bottom: 16px; }
+    .cap-ic svg { width: 24px; height: 24px; }
+    .cap h3 { font-size: 18px; color: var(--navy); margin-bottom: 8px; line-height: 1.35; }
+    .cap p { font-size: 15px; color: var(--muted); line-height: 1.7; text-wrap: pretty; }
+    .cap .cap-q { margin-top: auto; padding-top: 16px; }
+    .cap .cap-q span { display: inline-block; background: var(--gold-soft); color: var(--navy); font-size: 13.5px; font-weight: 600; line-height: 1.5; padding: 6px 12px; border-radius: 14px 14px 14px 4px; }
+    .cap.soon { position: relative; background: var(--navy); border-color: var(--navy); }
+    .cap.soon:hover { border-color: var(--gold); }
+    .cap.soon .cap-ic { background: var(--gold); color: var(--navy); }
+    .cap.soon h3 { color: var(--white); padding-right: 76px; }
+    .cap.soon p { color: #B9C2D3; }
+    .cap.soon .cap-q span { background: rgba(245,166,35,.14); color: var(--gold); border: 1px solid rgba(245,166,35,.35); }
+    .soon-tag { position: absolute; top: 22px; right: 22px; background: var(--gold); color: var(--navy); font-size: 12px; font-weight: 800; letter-spacing: .5px; padding: 4px 10px; border-radius: 999px; }
+    .cap-foot { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: center; text-align: center; }
+    .cap-foot p { font-size: 15px; color: var(--muted); }
+    .cap-foot .btn { padding: 12px 22px; font-size: 15px; }
+    @media (max-width: 960px) { .caps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .caps { grid-template-columns: 1fr; } .cap { padding: 22px; } }
 
     /* SECTIONS */
     section.s { padding: 88px 0; }
@@ -454,6 +477,7 @@
       </a>
       <div class="nav-links">
         <a href="#scenes" data-i18n="nav.what">我们做什么</a>
+        <a href="#cap" data-i18n="nav.cap">能做什么</a>
         <a href="#money" data-i18n="nav.money">算一笔账</a>
         <a href="#try" data-i18n="nav.try">立即体验</a>
         <a href="#pricing" data-i18n="nav.pricing">定价</a>
@@ -549,7 +573,7 @@
       <div class="sc-row rev">
         <div class="sc-text">
           <span class="n" data-i18n="p3.not">我们不是<s>叫你加班</s></span>
-          <h2 data-i18n="p3.t">而是客户随时有求，<br><em>服务顾问必应</em>。</h2>
+          <h2 data-i18n="p3.t">而是车主随时有需求，<br><em>服务顾问必响应</em>。</h2>
           <p data-i18n="s1.p">晚上 11 点 40 分，客人发现刹车有异响。AI 服务顾问当场回复、问清车况，约好明早第一个修。</p>
         </div>
         <div class="sc-vis v-night" role="img" aria-label="深夜，汽修店已打烊，客人在手机上和 AI 服务顾问约好第二天维修">
@@ -585,6 +609,79 @@
         </div>
       </div>
 
+    </div>
+  </section>
+
+  <section class="s alt" id="cap">
+    <div class="wrap">
+      <div class="head c">
+        <p class="kicker" data-i18n="cap.kicker">AI 服务顾问能做什么</p>
+        <h2 data-i18n="cap.h2">一个懂车的服务顾问，24 小时替你接待每位客人</h2>
+        <p class="lead" data-i18n="cap.lead">上线前按你的门店配置：店名、服务项目、价格区间、营业时间。客人问的是你的店，AI 答的也是你的店。</p>
+      </div>
+      <div class="caps">
+        <article class="cap">
+          <span class="cap-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+          <h3 data-i18n="c1.t">看照片，读懂车况</h3>
+          <p data-i18n="c1.p">客人拍下仪表盘亮灯、漏油、轮胎磨损，AI 看图说清可能是什么问题、还能不能继续开。</p>
+          <p class="cap-q"><span data-i18n="c1.q">“仪表盘亮了个黄灯，要紧吗？”</span></p>
+        </article>
+        <article class="cap">
+          <span class="cap-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+          <h3 data-i18n="c2.t">像老师傅一样问诊</h3>
+          <p data-i18n="c2.p">先问清症状、车型、里程，再讲可能原因、紧急程度和拖下去的后果。不吓唬人，也不轻描淡写。</p>
+          <p class="cap-q"><span data-i18n="c2.q">“刹车时方向盘抖，怎么回事？”</span></p>
+        </article>
+        <article class="cap">
+          <span class="cap-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg></span>
+          <h3 data-i18n="c3.t">按你的价格回答</h3>
+          <p data-i18n="c3.p">常见项目按你设定的价格区间回答，客人心里有数再进店。不报死价，不替你乱承诺。</p>
+          <p class="cap-q"><span data-i18n="c3.q">“换前刹车片大概多少钱？”</span></p>
+        </article>
+        <article class="cap">
+          <span class="cap-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></span>
+          <h3 data-i18n="c4.t">一次对话约上时间</h3>
+          <p data-i18n="c4.p">问清车型、问题和方便的时间，引导客人预约。车况整理好同步给门店，客人到店不用从头再讲。</p>
+          <p class="cap-q"><span data-i18n="c4.q">“周六上午能过来吗？”</span></p>
+        </article>
+        <article class="cap">
+          <span class="cap-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+          <h3 data-i18n="c5.t">中英双语，自动切换</h3>
+          <p data-i18n="c5.p">客人用中文问就中文答，用英文问就英文答。新移民和本地客人，一个服务顾问都接得住。</p>
+          <p class="cap-q"><span data-i18n="c5.q">“Is it safe to drive with this light on?”</span></p>
+        </article>
+        <article class="cap">
+          <span class="cap-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 11l2 2 4-4"/></svg></span>
+          <h3 data-i18n="c6.t">拿不准，交给你</h3>
+          <p data-i18n="c6.p">投诉、确切报价、复杂故障，AI 不硬答，直接引导客人联系门店。对话记录只对你的门店开放。</p>
+          <p class="cap-q"><span data-i18n="c6.q">“上次修完又响了，怎么办？”</span></p>
+        </article>
+        <article class="cap soon">
+          <span class="soon-tag" data-i18n="soon">陆续上线</span>
+          <span class="cap-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg></span>
+          <h3 data-i18n="c7.t">需求分析和管理</h3>
+          <p data-i18n="c7.p">每位客人、每辆车的需求自动整理成档案：问过什么、修过什么、下次该做什么，老板一眼看清。可导入门店现有的客户和车辆资料。</p>
+          <p class="cap-q"><span data-i18n="c7.q">凯美瑞 · 刹车异响 · 待复查</span></p>
+        </article>
+        <article class="cap soon">
+          <span class="soon-tag" data-i18n="soon">陆续上线</span>
+          <span class="cap-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+          <h3 data-i18n="c8.t">主动唤回老客人</h3>
+          <p data-i18n="c8.p">按保养周期和到店记录，提醒该换机油、该换季换胎的老客人，不用等客人想起来，主动把生意请回店。</p>
+          <p class="cap-q"><span data-i18n="c8.q">“王先生，您的车快到换机油的时间了”</span></p>
+        </article>
+        <article class="cap soon">
+          <span class="soon-tag" data-i18n="soon">陆续上线</span>
+          <span class="cap-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/><path d="M23 1l-6 6M17 1l6 6"/></svg></span>
+          <h3 data-i18n="c9.t">漏接电话，自动回短信</h3>
+          <p data-i18n="c9.p">店里忙没接到电话，客人马上收到一条短信，点链接就能接着跟 AI 服务顾问聊；老板同时收到漏接提醒。号码不用换。</p>
+          <p class="cap-q"><span data-i18n="c9.q">“刚才没接到您的电话，点这里先说说车况”</span></p>
+        </article>
+      </div>
+      <div class="cap-foot">
+        <p data-i18n="cap.foot">进阶服务：按你本人的说话方式定制语气，客人听着就像在跟你聊。</p>
+        <button type="button" class="btn btn-navy" onclick="openChat()" data-i18n="cap.cta">当一回车主，亲自试试</button>
+      </div>
     </div>
   </section>
 
@@ -809,7 +906,7 @@
       'hero.trust': 'Limited spots each month, <b>scheduled in order of sign-up</b>.',
       'p1.not': 'We don’t <s>build you a website</s>', 'p1.t': 'We put your service advisor <em>in every customer’s car</em>.',
       'p2.not': 'We don’t <s>replace Google</s>', 'p2.t': 'We keep the customers Google sends you <em>in your shop</em>.',
-      'p3.not': 'We don’t <s>make you work overtime</s>', 'p3.t': 'Whenever customers ask, <em>your advisor answers</em>.',
+      'p3.not': 'We don’t <s>make you work overtime</s>', 'p3.t': 'Whenever drivers need something, <em>your advisor responds</em>.',
       'sub.p': 'You’re in — welcome! Next: a 15-minute shop profile. We schedule shops in order of sign-up, and set yours up within 3 business days once it’s your turn.', 'sub.cta': 'Fill in shop profile',
       'term.t': 'Smart Service Tag', 'term.p': 'A small tag placed at pickup where the oil-change reminder usually goes, in a corner of the windshield. It has an NFC chip and a QR code: customers tap or scan with their phone and go straight to your shop’s AI service advisor. No app needed.',
       's.shop': '** Auto', 's.on': 'AI advisor · Online', 's3.on': 'Online 24/7',
@@ -819,6 +916,20 @@
       's2.stk': 'Tap<br>to ask', 's2.stkf': 'Tap the back of your phone here', 's2.ntf': 'Tap to start chatting', 's2.m1': 'What’s going on with your car? Send me a photo.', 's2.m2': 'I need winter tires next week. Any time Saturday?', 's2.m3': 'Saturday 10 AM is open. Shall I book it?',
       's4.p': 'Customers from Google ask three to five shops at once. Whoever answers first wins.',
       'f1.t': 'Found on Google Maps', 'f1.p': 'Tap “Website” and the chat opens', 'f2.t': 'Instant reply, 24/7', 'f2.p': 'Others go to voicemail; you’re already asking about the car', 'f3.t': 'In their language', 'f3.p': 'Clear questions, clear answers', 'f4.t': 'Booked in one conversation', 'f4.p': 'Photos, price ranges, an appointment', 'f5.t': '<span class="term" tabindex="0" role="button" aria-label="Smart Service Tag: what is it?">Smart Service Tag</span> at pickup', 'f5.p': 'Next time they just tap — no need to Google',
+      'nav.cap': 'Capabilities',
+      'cap.kicker': 'What the AI service advisor does', 'cap.h2': 'A service advisor who knows cars, greeting every customer 24/7',
+      'cap.lead': 'Set up with your shop’s details before launch: name, services, price ranges, hours. Customers ask about your shop, and the AI answers as your shop.',
+      'c1.t': 'Reads the car from a photo', 'c1.p': 'Customers snap a dashboard light, a leak or a worn tire. The AI explains what it likely is and whether it’s OK to keep driving.', 'c1.q': '“A yellow light came on. Is it serious?”',
+      'c2.t': 'Asks like a seasoned tech', 'c2.p': 'It asks about symptoms, model and mileage first, then explains likely causes, urgency and what happens if they wait. No scare tactics, no brushing it off.', 'c2.q': '“My steering wheel shakes when I brake. Why?”',
+      'c3.t': 'Answers with your prices', 'c3.p': 'Common jobs are quoted within the price ranges you set, so customers arrive with clear expectations. No fixed quotes, no promises made for you.', 'c3.q': '“Roughly how much for front brake pads?”',
+      'c4.t': 'Books in one conversation', 'c4.p': 'It gets the car, the problem and a good time, then guides the customer to book. Notes go to your shop, so nobody has to explain twice.', 'c4.q': '“Can I come in Saturday morning?”',
+      'c5.t': 'English & Chinese, automatically', 'c5.p': 'Ask in Chinese, get Chinese. Ask in English, get English. Newcomers and locals alike, one advisor handles both.', 'c5.q': '“我的发动机故障灯亮了，还能开吗？”',
+      'c6.t': 'Hands off when unsure', 'c6.p': 'Complaints, exact quotes, complex faults: the AI doesn’t guess, it sends the customer straight to your shop. Conversations are visible only to your shop.', 'c6.q': '“It’s making noise again since the repair. What now?”',
+      'soon': 'Coming soon',
+      'c7.t': 'Customer needs, organized', 'c7.p': 'Every customer’s and every car’s needs are filed automatically: what they asked, what was fixed, what’s due next. Import your existing customer and vehicle records too.', 'c7.q': 'Camry · brake noise · follow-up due',
+      'c8.t': 'Win back past customers', 'c8.p': 'Based on service intervals and visit history, it reminds customers when an oil change or seasonal tire swap is due, bringing business back without waiting for them to remember.', 'c8.q': '“Mr. Wang, your car is almost due for an oil change”',
+      'c9.t': 'Missed call? Auto text-back', 'c9.p': 'When you can’t pick up, the caller gets a text right away with a link to keep chatting with your AI advisor, and you get a missed-call alert. Keep your number.', 'c9.q': '“Sorry we missed your call. Tap here to tell us about your car”',
+      'cap.foot': 'Advanced: we tune the AI to how you actually talk, so customers feel like they’re chatting with you.', 'cap.cta': 'Try it as a customer',
       'm.kicker': 'The math', 'm.h2': 'Under 6% of a front desk. Online 168 hours a week.',
       'm.stat': 'of the week, nobody answers. A front desk covers about 45 hours a week — evenings and weekends are when drivers have time to ask.',
       'm.th0': 'Item', 'm.th1': 'Front desk', 'm.th2': 'AI advisor',
