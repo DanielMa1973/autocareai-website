@@ -33,82 +33,125 @@ input[type=text],textarea{width:100%;border:1.5px solid #9AA8A3;border-radius:10
   <div><div style="font-size:13px;color:var(--mut)" id="shopname">技师端</div><div style="font-size:20px;font-weight:700">店内检查</div></div>
   <div id="nokey" class="card" hidden style="border-color:#B3261E">没有门店密钥。请用店主给你的完整链接打开（链接末尾带 #key=…）。</div>
 
-  <div id="main" hidden style="display:none;flex-direction:column;gap:16px">
-    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+  <div id="main" style="display:none;flex-direction:column;gap:16px">
+    <div id="steps" style="font-size:13px;color:var(--mut)"></div>
+
+    <!-- 第 1 步：车辆 -->
+    <section id="v1" class="card" style="display:none;flex-direction:column;gap:12px">
+      <b style="font-size:17px">这是哪台车？</b>
       <label class="f">车牌<input type="text" id="plate" placeholder="例如 CMKP 482" autocapitalize="characters"></label>
       <label class="f">车型<input type="text" id="car" placeholder="例如 2013 BMW X3"></label>
       <label class="f">车主称呼<input type="text" id="owner" placeholder="例如 陈先生"></label>
+      <button class="btn" id="start">开始检查</button>
+      <div id="warn1" style="font-size:13px;color:#B3261E;min-height:18px"></div>
+    </section>
+
+    <!-- 车辆摘要（第 2、3 步显示） -->
+    <div id="vsum" class="card" style="display:none;align-items:center;gap:12px;justify-content:space-between">
+      <div><b id="vsum1" style="font-size:16px"></b><div id="vsum2" style="font-size:13px;color:var(--mut)"></div></div>
+      <button class="chip" id="editcar" type="button">改</button>
     </div>
 
-    <div id="items" style="display:flex;flex-direction:column;gap:10px"></div>
-
-    <div class="card" style="display:flex;flex-direction:column;gap:14px">
-      <b style="font-size:16px">添加一项发现</b>
+    <!-- 第 2 步：填一项发现 -->
+    <section id="v2" class="card" style="display:none;flex-direction:column;gap:14px">
+      <b style="font-size:17px" id="v2title">第 1 项发现</b>
       <div><div style="font-size:13px;color:var(--mut);margin-bottom:8px">1 · 哪个部位</div><div class="row" id="parts"></div></div>
       <div><div style="font-size:13px;color:var(--mut);margin-bottom:8px">2 · 多紧急</div><div id="tiers" style="display:flex;flex-direction:column;gap:8px"></div></div>
       <div><div style="font-size:13px;color:var(--mut);margin-bottom:8px">3 · 跟车主说了吗，车主怎么决定</div><div id="outs" style="display:flex;flex-direction:column;gap:8px"></div></div>
       <label class="f">4 · 说一句话（可用手机键盘的语音输入）<textarea id="note" rows="3" placeholder="例如：前刹车片剩 3.5 mm"></textarea></label>
-      <button class="btn" id="add">添加这一项</button>
-      <div id="warn" style="font-size:13px;color:#B3261E;min-height:18px"></div>
-    </div>
+      <button class="btn" id="save">保存这一项</button>
+      <button class="btn alt" id="cancel2" hidden style="display:none">取消，回到清单</button>
+      <div id="warn2" style="font-size:13px;color:#B3261E;min-height:18px"></div>
+    </section>
 
-    <button class="btn" id="submit" style="background:#14211F">完成检查，提交给店主</button>
-    <div id="result" class="msg"></div>
-    <div id="sent" style="display:flex;flex-direction:column;gap:10px"></div>
-    <a id="toboard" class="btn alt" hidden style="display:none;align-items:center;justify-content:center;text-decoration:none" href="board.html">去店主看板查看</a>
+    <!-- 第 3 步：清单，二选一 -->
+    <section id="v3" style="display:none;flex-direction:column;gap:12px">
+      <b style="font-size:17px" id="v3title"></b>
+      <div id="items" style="display:flex;flex-direction:column;gap:10px"></div>
+      <button class="btn alt" id="more">再添加一项发现</button>
+      <button class="btn" id="submit" style="background:#14211F">提交报告</button>
+      <div id="result" class="msg"></div>
+    </section>
+
+    <!-- 第 4 步：已提交 -->
+    <section id="v4" style="display:none;flex-direction:column;gap:12px">
+      <div class="card" style="border-color:var(--pri);background:#E2F1EE;display:flex;flex-direction:column;gap:6px">
+        <b style="font-size:18px;color:var(--pri)">报告已提交</b>
+        <div id="v4text" style="font-size:14px;line-height:1.7"></div>
+      </div>
+      <div id="sentitems" style="display:flex;flex-direction:column;gap:10px"></div>
+      <a class="btn alt" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="board.html">去店主看板查看</a>
+      <button class="btn" id="next">检查下一台车</button>
+    </section>
   </div>
 </div>
 <script>
 const API = 'https://autocareai-api.dalinma49.workers.dev';
 const SHOP = new URLSearchParams(location.search).get('shop') || 'demo';
-// 密钥：从链接 #key=... 读取，存在本机，不写进页面代码
 let KEY = new URLSearchParams(location.hash.slice(1)).get('key');
 try { if (KEY) localStorage.setItem('acai_key_' + SHOP, KEY); else KEY = localStorage.getItem('acai_key_' + SHOP); } catch (e) {}
 if (KEY) history.replaceState(null, '', location.pathname + location.search);
 const PARTS = ['转向','刹车','轮胎','悬挂','漏油','电瓶','底盘防锈','其他'];
 const TIERS = {now:['立即处理','影响行车安全，48 小时内联系车主'],month:['本月内','磨损接近极限，到期前处理'],quarter:['三个月内','不急，但会越拖越重'],watch:['观察中','目前正常，下次到店复查']};
 const OUTS = {fixed:['车主同意，当场修','直接转成工单，不进提醒'],later:['车主说下次再修','记为“建议未做”，之后提醒'],unsaid:['还没来得及说','由店主决定要不要联系车主']};
-const S = {part:'',tier:'',outcome:'',items:[],sent:[]};
+const S = {step:1,part:'',tier:'',outcome:'',items:[],car:{plate:'',car:'',owner:''}};
 const $ = id => document.getElementById(id);
+const show = (id, on, disp) => { $(id).style.display = on ? (disp || 'flex') : 'none'; };
 function el(tag, props, kids){const e=document.createElement(tag);Object.assign(e,props||{});(kids||[]).forEach(k=>e.append(k));return e}
-function pick(group, key, val){S[key]=val;render()}
-function renderSent(){
-  $('sent').replaceChildren(...(S.sent.length?[el('b',{textContent:'本次已提交的检查',style:'font-size:15px'})]:[]),...S.sent.map(c=>el('div',{className:'card',style:'display:flex;flex-direction:column;gap:8px'},[
-    el('div',{textContent:c.at+' · '+c.plate+' · '+(c.car||'')+' · '+(c.owner||''),style:'font-size:13px;color:var(--mut)'}),
-    ...c.items.map(i=>el('div',{className:'item t-'+i.tier},[el('div',{style:'display:flex;justify-content:space-between;gap:8px'},[el('b',{textContent:i.part}),el('span',{className:'tag',textContent:TIERS[i.tier][0]})]),el('div',{textContent:i.note,style:'font-size:14px;color:var(--mut)'}),el('div',{textContent:OUTS[i.outcome][0]+(i.outcome==='fixed'?'（已转工单，不进提醒）':''),style:'font-size:12px;color:var(--mut)'})]))])));
-  const a=$('toboard');a.hidden=!S.sent.length;a.style.display=S.sent.length?'flex':'none';
-}
+function itemCard(i){return el('div',{className:'item t-'+i.tier},[
+  el('div',{style:'display:flex;justify-content:space-between;gap:8px'},[el('b',{textContent:i.part}),el('span',{className:'tag',textContent:TIERS[i.tier][0]})]),
+  el('div',{textContent:i.note,style:'font-size:14px;color:var(--mut);line-height:1.6'}),
+  el('div',{textContent:OUTS[i.outcome][0]+(i.outcome==='fixed'?'（转工单，不进提醒）':''),style:'font-size:12px;color:var(--mut)'})])}
+function go(n){S.step=n;render()}
 function render(){
-  renderSent();
-  $('parts').replaceChildren(...PARTS.map(p=>{const b=el('button',{className:'chip',textContent:p,type:'button'});b.setAttribute('aria-pressed',S.part===p);b.onclick=()=>pick('parts','part',p);return b}));
-  $('tiers').replaceChildren(...Object.keys(TIERS).map(k=>{const b=el('button',{className:'opt t-'+k,type:'button'},[el('b',{textContent:TIERS[k][0]}),el('span',{textContent:TIERS[k][1]})]);b.setAttribute('aria-pressed',S.tier===k);b.onclick=()=>pick('tiers','tier',k);return b}));
-  $('outs').replaceChildren(...Object.keys(OUTS).map(k=>{const b=el('button',{className:'opt',type:'button'},[el('b',{textContent:OUTS[k][0]}),el('span',{textContent:OUTS[k][1]})]);b.setAttribute('aria-pressed',S.outcome===k);b.onclick=()=>pick('outs','outcome',k);return b}));
-  $('items').replaceChildren(...(S.items.length?[el('b',{textContent:'已记录 '+S.items.length+' 项',style:'font-size:15px'})]:[]),...S.items.map(i=>el('div',{className:'item t-'+i.tier},[
-    el('div',{style:'display:flex;justify-content:space-between;gap:8px'},[el('b',{textContent:i.part}),el('span',{className:'tag',textContent:TIERS[i.tier][0]})]),
-    el('div',{textContent:i.note,style:'font-size:14px;color:var(--mut);line-height:1.6'}),
-    el('div',{textContent:OUTS[i.outcome][0],style:'font-size:12px;color:var(--mut)'})])));
+  const n=S.step;
+  $('steps').textContent=['','第 1 步 · 选车','第 2 步 · 记录发现','第 3 步 · 确认并提交','已完成'][n];
+  show('v1',n===1);show('v2',n===2);show('v3',n===3);show('v4',n===4);
+  show('vsum',n===2||n===3);
+  $('vsum1').textContent=S.car.plate+(S.car.car?' · '+S.car.car:'');
+  $('vsum2').textContent=S.car.owner||'';
+  if(n===2){
+    $('v2title').textContent='第 '+(S.items.length+1)+' 项发现';
+    $('parts').replaceChildren(...PARTS.map(p=>{const b=el('button',{className:'chip',textContent:p,type:'button'});b.setAttribute('aria-pressed',S.part===p);b.onclick=()=>{S.part=p;render()};return b}));
+    $('tiers').replaceChildren(...Object.keys(TIERS).map(k=>{const b=el('button',{className:'opt t-'+k,type:'button'},[el('b',{textContent:TIERS[k][0]}),el('span',{textContent:TIERS[k][1]})]);b.setAttribute('aria-pressed',S.tier===k);b.onclick=()=>{S.tier=k;render()};return b}));
+    $('outs').replaceChildren(...Object.keys(OUTS).map(k=>{const b=el('button',{className:'opt',type:'button'},[el('b',{textContent:OUTS[k][0]}),el('span',{textContent:OUTS[k][1]})]);b.setAttribute('aria-pressed',S.outcome===k);b.onclick=()=>{S.outcome=k;render()};return b}));
+    $('cancel2').hidden=!S.items.length;show('cancel2',S.items.length>0,'block');
+  }
+  if(n===3){
+    $('v3title').textContent='已记录 '+S.items.length+' 项发现';
+    $('items').replaceChildren(...S.items.map(itemCard));
+  }
 }
-$('add').onclick=()=>{
-  const note=$('note').value.trim();
-  if(!(S.part&&S.tier&&S.outcome&&note)){$('warn').textContent='请先选部位、级别、车主的决定，并写一句话。';return}
-  S.items.push({part:S.part,tier:S.tier,outcome:S.outcome,note});S.part=S.tier=S.outcome='';$('note').value='';$('warn').textContent='';render();
-};
-$('submit').onclick=async()=>{
+$('start').onclick=()=>{
   const plate=$('plate').value.trim();
-  if(!plate){$('result').textContent='请先填车牌。';return}
-  if(!S.items.length){$('result').textContent='至少添加一项发现才能提交。';return}
-  $('submit').disabled=true;$('result').textContent='提交中…';
+  if(!plate){$('warn1').textContent='请先填车牌。';return}
+  S.car={plate,car:$('car').value.trim(),owner:$('owner').value.trim()};$('warn1').textContent='';
+  go(2);
+};
+$('editcar').onclick=()=>{$('plate').value=S.car.plate;$('car').value=S.car.car;$('owner').value=S.car.owner;go(1)};
+$('save').onclick=()=>{
+  const note=$('note').value.trim();
+  if(!(S.part&&S.tier&&S.outcome&&note)){$('warn2').textContent='请先选部位、级别、车主的决定，并写一句话。';return}
+  S.items.push({part:S.part,tier:S.tier,outcome:S.outcome,note});S.part=S.tier=S.outcome='';$('note').value='';$('warn2').textContent='';
+  go(3);
+};
+$('cancel2').onclick=()=>{S.part=S.tier=S.outcome='';$('note').value='';$('warn2').textContent='';go(3)};
+$('more').onclick=()=>go(2);
+$('submit').onclick=async()=>{
+  $('submit').disabled=true;$('more').disabled=true;$('result').style.color='var(--ink)';$('result').textContent='提交中…';
   try{
     const r=await fetch(API+'/api/'+SHOP+'/needs',{method:'POST',headers:{'Content-Type':'application/json','X-Shop-Key':KEY},
-      body:JSON.stringify({plate,car:$('car').value.trim(),owner:$('owner').value.trim(),items:S.items.map(i=>({part:i.part,tier:i.tier,note:i.note,outcome:i.outcome}))})});
+      body:JSON.stringify({plate:S.car.plate,car:S.car.car,owner:S.car.owner,items:S.items.map(i=>({part:i.part,tier:i.tier,note:i.note,outcome:i.outcome}))})});
     const d=await r.json();
     if(!r.ok||!d.ok) throw new Error(d.error||('HTTP '+r.status));
-    $('result').style.color='#0E5F52';$('result').textContent='已提交，共 '+S.items.length+' 项。店主看板刷新后能看到。';
-    S.sent.unshift({plate,car:$('car').value.trim(),owner:$('owner').value.trim(),items:S.items,at:new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})});
-    S.items=[];$('plate').value=$('car').value=$('owner').value='';render();
+    const toRemind=S.items.filter(i=>i.outcome!=='fixed').length;
+    $('v4text').textContent=S.car.plate+' 共 '+S.items.length+' 项发现已提交：'+toRemind+' 项进入店主看板，'+(S.items.length-toRemind)+' 项已转工单。';
+    $('sentitems').replaceChildren(...S.items.map(itemCard));
+    $('result').textContent='';go(4);
   }catch(e){$('result').style.color='#B3261E';$('result').textContent='提交失败，内容还在，请重试。（'+e.message+'）'}
-  $('submit').disabled=false;
+  $('submit').disabled=false;$('more').disabled=false;
 };
-if(!KEY){$('nokey').hidden=false}else{$('main').hidden=false;$('main').style.display='flex'}
+$('next').onclick=()=>{S.items=[];S.car={plate:'',car:'',owner:''};$('plate').value=$('car').value=$('owner').value='';go(1)};
+if(!KEY){$('nokey').hidden=false}else{show('main',true);}
 render();
 </script></body></html>
