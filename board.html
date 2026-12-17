@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>车主需求看板</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14211F;--mut:#4F605C;--line:#D5DCD9;--bg:#EEF1EF;--pri:#0E5F52}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans SC',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #9AA8A3;background:#fff;color:var(--ink);font-size:14px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn{min-height:48px;border-radius:12px;border:none;background:var(--pri);color:#fff;font-size:16px;font-weight:700;padding:0 20px}
+.btn.alt{background:#fff;color:var(--pri);border:1.5px solid var(--pri)}
+.btn:disabled{background:#7C8F8A}
+.tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.t-now{--c:#B3261E;--t:#FBE9E7}.t-month{--c:#8A5300;--t:#FFF1DB}.t-quarter{--c:#1B5A86;--t:#E3F0F8}.t-watch{--c:#4F605C;--t:#E9EDEB}
+
+.wrap{max-width:1280px;margin:0 auto;padding:24px clamp(16px,4vw,48px) 56px;display:flex;flex-direction:column;gap:20px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;align-items:start}
+.col h2{margin:0;font-size:17px;color:var(--c)}.col .hd{border-top:4px solid var(--c);background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}
+.col .hd span{font-size:13px;color:var(--mut)}
+.n{display:flex;flex-direction:column;gap:8px}
+.plate{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500;font-size:13px;border:1.5px solid var(--ink);border-top:5px solid #1B5A86;border-radius:5px;padding:2px 8px;background:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts button{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--pri);background:#fff;color:var(--pri);font-size:14px;font-weight:500}
+.acts button.p{background:var(--pri);color:#fff;font-weight:700}
+.empty{font-size:14px;color:var(--mut);padding:8px 4px}
+</style></head><body>
+<div class="wrap">
+  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+    <div><div style="font-size:13px;color:var(--mut)">AutocareAI · 店主后台</div><h1 style="margin:0;font-size:32px">车主需求管理</h1></div>
+    <div style="display:flex;gap:8px;align-items:center"><span id="stamp" style="font-size:13px;color:var(--mut)"></span><button class="btn alt" id="refresh">刷新</button></div>
+  </div>
+  <div id="nokey" class="card" hidden style="border-color:#B3261E">没有门店密钥。请用完整链接打开（链接末尾带 #key=…）。</div>
+  <div id="err" class="card" hidden style="border-color:#B3261E;color:#B3261E"></div>
+  <div class="cols" id="cols"></div>
+</div>
+<script>
+const API='https://autocareai-api.dalinma49.workers.dev';
+const SHOP=new URLSearchParams(location.search).get('shop')||'demo';
+let KEY=new URLSearchParams(location.hash.slice(1)).get('key');
+try{if(KEY)localStorage.setItem('acai_key_'+SHOP,KEY);else KEY=localStorage.getItem('acai_key_'+SHOP)}catch(e){}
+if(KEY)history.replaceState(null,'',location.pathname+location.search);
+const TIERS=[['now','立即处理','影响行车安全，48 小时内联系车主'],['month','本月内','到期前一周提醒，提前备好零件'],['quarter','三个月内','不急，但会越拖越重'],['watch','观察中','先观察，到期回访确认']];
+const OUT={later:'车主说下次再修',unsaid:'尚未告知车主',fixed:'已当场修'};
+const $=id=>document.getElementById(id);
+function el(t,p,k){const e=document.createElement(t);Object.assign(e,p||{});(k||[]).forEach(x=>e.append(x));return e}
+let needs=[];
+async function api(path,opt){const r=await fetch(API+'/api/'+SHOP+'/needs'+path,Object.assign({headers:{'X-Shop-Key':KEY,'Content-Type':'application/json'}},opt));const d=await r.json();if(!r.ok)throw new Error(d.error||('HTTP '+r.status));return d}
+async function setStatus(id,status){
+  try{await api('/'+id+'/status',{method:'POST',body:JSON.stringify({status})});needs=needs.filter(n=>n.id!==id);draw()}catch(e){showErr('操作失败：'+e.message)}
+}
+function showErr(m){const b=$('err');b.hidden=!m;b.textContent=m||''}
+function draw(){
+  $('cols').replaceChildren(...TIERS.map(([k,title,hint])=>{
+    const list=needs.filter(n=>n.tier===k);
+    return el('section',{className:'col t-'+k,style:'display:flex;flex-direction:column;gap:12px'},[
+      el('div',{className:'hd'},[el('h2',{textContent:title+'  '+list.length}),el('span',{textContent:hint})]),
+      ...(list.length?list.map(n=>el('div',{className:'card n'},[
+        el('div',{style:'display:flex;justify-content:space-between;gap:8px;align-items:center'},[el('span',{className:'plate',textContent:n.plate||'无车牌'}),el('span',{textContent:n.owner||'',style:'font-size:13px;color:var(--mut)'})]),
+        el('b',{textContent:n.car||'',style:'font-size:15px'}),
+        el('div',{textContent:(n.part?n.part+'：':'')+(n.note||''),style:'font-size:15px;line-height:1.5'}),
+        el('div',{textContent:(n.created_at||'').slice(0,16)+' · 技师检查发现 · '+(OUT[n.outcome]||''),style:'font-size:12px;color:var(--mut)'}),
+        el('div',{className:'acts'},[
+          el('button',{className:'p',textContent:'标记已提醒',onclick:()=>setStatus(n.id,'reminded')}),
+          el('button',{textContent:'已预约',onclick:()=>setStatus(n.id,'booked')}),
+          el('button',{textContent:'已处理',onclick:()=>setStatus(n.id,'done')}),
+          el('button',{textContent:'关闭',onclick:()=>setStatus(n.id,'closed')})])
+      ])):[el('div',{className:'empty',textContent:'这一栏现在没有需求。'})])]);
+  }));
+}
+async function load(){
+  if(!KEY){$('nokey').hidden=false;return}
+  try{const d=await api('?status=open');needs=d.needs||[];showErr('');draw();$('stamp').textContent='更新于 '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})}
+  catch(e){showErr('读取失败：'+e.message)}
+}
+$('refresh').onclick=load;load();setInterval(load,30000);
+</script></body></html>
