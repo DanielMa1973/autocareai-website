@@ -54,6 +54,8 @@ input[type=text],textarea{width:100%;border:1.5px solid #9AA8A3;border-radius:10
 
     <button class="btn" id="submit" style="background:#14211F">完成检查，提交给店主</button>
     <div id="result" class="msg"></div>
+    <div id="sent" style="display:flex;flex-direction:column;gap:10px"></div>
+    <a id="toboard" class="btn alt" hidden style="display:none;align-items:center;justify-content:center;text-decoration:none" href="board.html">去店主看板查看</a>
   </div>
 </div>
 <script>
@@ -66,11 +68,18 @@ if (KEY) history.replaceState(null, '', location.pathname + location.search);
 const PARTS = ['转向','刹车','轮胎','悬挂','漏油','电瓶','底盘防锈','其他'];
 const TIERS = {now:['立即处理','影响行车安全，48 小时内联系车主'],month:['本月内','磨损接近极限，到期前处理'],quarter:['三个月内','不急，但会越拖越重'],watch:['观察中','目前正常，下次到店复查']};
 const OUTS = {fixed:['车主同意，当场修','直接转成工单，不进提醒'],later:['车主说下次再修','记为“建议未做”，之后提醒'],unsaid:['还没来得及说','由店主决定要不要联系车主']};
-const S = {part:'',tier:'',outcome:'',items:[]};
+const S = {part:'',tier:'',outcome:'',items:[],sent:[]};
 const $ = id => document.getElementById(id);
 function el(tag, props, kids){const e=document.createElement(tag);Object.assign(e,props||{});(kids||[]).forEach(k=>e.append(k));return e}
 function pick(group, key, val){S[key]=val;render()}
+function renderSent(){
+  $('sent').replaceChildren(...(S.sent.length?[el('b',{textContent:'本次已提交的检查',style:'font-size:15px'})]:[]),...S.sent.map(c=>el('div',{className:'card',style:'display:flex;flex-direction:column;gap:8px'},[
+    el('div',{textContent:c.at+' · '+c.plate+' · '+(c.car||'')+' · '+(c.owner||''),style:'font-size:13px;color:var(--mut)'}),
+    ...c.items.map(i=>el('div',{className:'item t-'+i.tier},[el('div',{style:'display:flex;justify-content:space-between;gap:8px'},[el('b',{textContent:i.part}),el('span',{className:'tag',textContent:TIERS[i.tier][0]})]),el('div',{textContent:i.note,style:'font-size:14px;color:var(--mut)'}),el('div',{textContent:OUTS[i.outcome][0]+(i.outcome==='fixed'?'（已转工单，不进提醒）':''),style:'font-size:12px;color:var(--mut)'})]))])));
+  const a=$('toboard');a.hidden=!S.sent.length;a.style.display=S.sent.length?'flex':'none';
+}
 function render(){
+  renderSent();
   $('parts').replaceChildren(...PARTS.map(p=>{const b=el('button',{className:'chip',textContent:p,type:'button'});b.setAttribute('aria-pressed',S.part===p);b.onclick=()=>pick('parts','part',p);return b}));
   $('tiers').replaceChildren(...Object.keys(TIERS).map(k=>{const b=el('button',{className:'opt t-'+k,type:'button'},[el('b',{textContent:TIERS[k][0]}),el('span',{textContent:TIERS[k][1]})]);b.setAttribute('aria-pressed',S.tier===k);b.onclick=()=>pick('tiers','tier',k);return b}));
   $('outs').replaceChildren(...Object.keys(OUTS).map(k=>{const b=el('button',{className:'opt',type:'button'},[el('b',{textContent:OUTS[k][0]}),el('span',{textContent:OUTS[k][1]})]);b.setAttribute('aria-pressed',S.outcome===k);b.onclick=()=>pick('outs','outcome',k);return b}));
@@ -95,6 +104,7 @@ $('submit').onclick=async()=>{
     const d=await r.json();
     if(!r.ok||!d.ok) throw new Error(d.error||('HTTP '+r.status));
     $('result').style.color='#0E5F52';$('result').textContent='已提交，共 '+S.items.length+' 项。店主看板刷新后能看到。';
+    S.sent.unshift({plate,car:$('car').value.trim(),owner:$('owner').value.trim(),items:S.items,at:new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})});
     S.items=[];$('plate').value=$('car').value=$('owner').value='';render();
   }catch(e){$('result').style.color='#B3261E';$('result').textContent='提交失败，内容还在，请重试。（'+e.message+'）'}
   $('submit').disabled=false;
