@@ -295,7 +295,7 @@
       method: opts.method || 'GET', headers: h, body: opts.body ? JSON.stringify(opts.body) : undefined
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) {
-        if (r.status === 401) { clearCreds(); showGate('登录已失效：账号可能被停用，或在别的设备上重发了邀请。请重新打开邀请链接，或联系老板。'); throw new Error('unauthorized'); }
+        if (r.status === 401) { var usedKey = !c.token && !!c.key; clearCreds(); showGate(usedKey ? '店铺密钥不对，或者不是「' + (SHOP_NAMES[shop] || shop) + '」的密钥。请核对页面左上角的门店名称和密钥。' : '登录已失效：账号可能被停用，或在别的设备上重发了邀请。请重新打开邀请链接，或联系老板。'); throw new Error('unauthorized'); }
         if (!r.ok) { var e = new Error(d.error || 'error'); e.code = d.error; throw e; }
         return d;
       });
