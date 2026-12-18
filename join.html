@@ -51,6 +51,7 @@
   </form>
 
   <div class="hint">邀请码 72 小时内有效，只能用一次。过期或手机换了，请让老板在后台点「重发邀请」。</div>
+  <div class="hint">老板 / 管理员？请到 <a id="ownerLink" href="dashboard.html">门店后台</a> 用店铺密钥登录。</div>
 </main>
 
 <script>
@@ -78,6 +79,7 @@
     return;
   }
   $('shopName').textContent = SHOP_NAMES[shop] || shop;
+  $('ownerLink').href = dashUrl();
   document.title = '加入 ' + (SHOP_NAMES[shop] || shop) + ' · AutocareAI';
 
   // 已经登录过这家店 → 直接进看板（除非链接里带了新邀请码）
