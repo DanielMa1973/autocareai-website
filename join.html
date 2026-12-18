@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>加入门店 · AutocareAI</title>
+<style>
+  :root { --green:#0E5F52; --green-soft:#E2F1EE; --bg:#EEF1EF; --ink:#14211F; --muted:#4F605C; --line:#D5DCD9; --red:#B3261E; --red-soft:#FBE9E7; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;
+         font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif; background:var(--bg); color:var(--ink); }
+  .card { width:100%; max-width:420px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:28px 24px; display:flex; flex-direction:column; gap:16px; }
+  .brand { display:flex; align-items:center; gap:10px; font-size:13px; color:var(--muted); }
+  .logo { width:36px; height:36px; border-radius:10px; background:var(--green); display:flex; align-items:center; justify-content:center; }
+  h1 { margin:0; font-size:22px; line-height:1.3; }
+  p { margin:0; font-size:15px; line-height:1.7; color:var(--muted); }
+  label { font-size:14px; font-weight:500; }
+  input { width:100%; min-height:52px; padding:0 14px; border:1.5px solid #9AA8A3; border-radius:12px; font-size:20px; letter-spacing:0.12em;
+          font-family:ui-monospace,Menlo,monospace; text-transform:uppercase; color:var(--ink); }
+  input:focus-visible, button:focus-visible, a:focus-visible { outline:3px solid var(--green); outline-offset:2px; }
+  button { min-height:52px; border:none; border-radius:12px; background:var(--green); color:#fff; font-size:16px; font-weight:700; cursor:pointer; font-family:inherit; }
+  button[disabled] { background:#7C8F8A; cursor:default; }
+  .msg { font-size:14px; line-height:1.6; border-radius:10px; padding:10px 12px; }
+  .msg.err { background:var(--red-soft); color:var(--red); }
+  .msg.ok { background:var(--green-soft); color:var(--green); }
+  .hint { font-size:13px; color:var(--muted); line-height:1.6; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 6H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2"/><path d="m9 14 2 2 4-4"/></svg>
+    </div>
+    <span>AutocareAI · <span id="shopName">门店后台</span></span>
+  </div>
+
+  <h1 id="title">加入门店后台</h1>
+  <p id="lead">输入老板发给你的 10 位邀请码。验证一次后，这台手机会记住你，以后直接打开就行。</p>
+
+  <div id="msg" class="msg" hidden></div>
+
+  <form id="form">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <label for="code">邀请码</label>
+      <input id="code" name="code" autocomplete="one-time-code" inputmode="text" maxlength="14" placeholder="例如 ABCD-EFGH-JK" required>
+      <button id="btn" type="submit">验证并进入</button>
+    </div>
+  </form>
+
+  <div class="hint">邀请码 72 小时内有效，只能用一次。过期或手机换了，请让老板在后台点「重发邀请」。</div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var API = 'https://autocareai-api.dalinma49.workers.dev';
+  var SHOP_NAMES = { hyperfine: '弘益车行 Hyperfine Autos', demo: '演示门店' };
+
+  var params = new URLSearchParams(location.search);
+  // 本地测试用：?api=http://127.0.0.1:8787（只接受本机地址，线上不会被利用）
+  var apiOverride = params.get('api');
+  if (apiOverride && /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(apiOverride)) API = apiOverride;
+
+  var shop = (params.get('shop') || '').toLowerCase();
+  var codeFromLink = params.get('code') || '';
+  var $ = function (id) { return document.getElementById(id); };
+
+  function show(type, text) { var m = $('msg'); m.className = 'msg ' + type; m.textContent = text; m.hidden = false; }
+  function dashUrl() { var u = 'dashboard.html?shop=' + encodeURIComponent(shop); if (API !== 'https://autocareai-api.dalinma49.workers.dev') u += '&api=' + encodeURIComponent(API); return u; }
+
+  if (!/^[a-z0-9_-]{1,40}$/.test(shop)) {
+    $('title').textContent = '链接不完整';
+    $('lead').textContent = '这个链接缺少门店信息。请直接点老板发给你的完整邀请链接。';
+    $('form').hidden = true;
+    return;
+  }
+  $('shopName').textContent = SHOP_NAMES[shop] || shop;
+  document.title = '加入 ' + (SHOP_NAMES[shop] || shop) + ' · AutocareAI';
+
+  // 已经登录过这家店 → 直接进看板（除非链接里带了新邀请码）
+  var KEY = 'aca_staff_' + shop;
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (saved && saved.token && !codeFromLink) { location.replace(dashUrl()); return; }
+  } catch (e) {}
+
+  function redeem(code) {
+    var clean = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (clean.length !== 10) { show('err', '邀请码是 10 位字母和数字，请再核对一下。'); return; }
+    $('btn').disabled = true; $('btn').textContent = '验证中…'; $('msg').hidden = true;
+    fetch(API + '/api/' + encodeURIComponent(shop) + '/auth/redeem', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: clean })
+    }).then(function (r) { return r.json().then(function (d) { return { status: r.status, d: d }; }); })
+      .then(function (res) {
+        if (res.status === 200 && res.d && res.d.ok && res.d.token) {
+          try { localStorage.setItem(KEY, JSON.stringify({ token: res.d.token, name: res.d.name })); } catch (e) {}
+          // 把邀请码从地址栏去掉，避免截图或转发时泄露
+          history.replaceState(null, '', location.pathname + '?shop=' + encodeURIComponent(shop));
+          show('ok', '欢迎，' + res.d.name + '！正在进入后台…');
+          setTimeout(function () { location.replace(dashUrl()); }, 900);
+        } else {
+          show('err', '邀请码无效、已用过或已过期。请让老板在后台点「重发邀请」。');
+          $('btn').disabled = false; $('btn').textContent = '验证并进入';
+        }
+      })
+      .catch(function () {
+        show('err', '网络连接失败，请检查网络后重试。');
+        $('btn').disabled = false; $('btn').textContent = '验证并进入';
+      });
+  }
+
+  $('form').addEventListener('submit', function (e) { e.preventDefault(); redeem($('code').value); });
+
+  if (codeFromLink) { $('code').value = codeFromLink; redeem(codeFromLink); }
+})();
+</script>
+</body>
+</html>
