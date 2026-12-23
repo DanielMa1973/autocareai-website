@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<!-- 2026-12-23：加“电子保养卡”页；需求看板/录入检查改为模块 B 购买后才显示；支持 back 登录后跳回贴纸 -->
 <title>门店后台 · AutocareAI</title>
 <style>
   :root { --green:#0E5F52; --green-soft:#E2F1EE; --bg:#EEF1EF; --ink:#14211F; --muted:#4F605C; --line:#D5DCD9; --line2:#9AA8A3;
@@ -142,6 +143,18 @@
 
   <nav class="tabs" role="tablist" id="tabs"></nav>
 
+  <!-- 电子保养卡（所有门店都有） -->
+  <section id="tab-tags" class="stack" hidden style="max-width:640px;width:100%">
+    <div class="card stack">
+      <b style="font-size:18px">✅ 这台设备已登录</b>
+      <div class="small muted" style="line-height:1.7">用<b>这个浏览器</b>打开车上贴纸的二维码，就能建电子保养卡、语音录入保养记录。<br>扫码后如果跳到了别的浏览器，复制链接粘回这里打开。</div>
+      <label for="tagIdIn" class="small muted">或者输入贴纸上的编号</label>
+      <input id="tagIdIn" placeholder="例：HF-DAQ5Z" autocapitalize="characters" autocomplete="off" style="min-height:48px;font-size:18px;letter-spacing:.06em">
+      <button class="btn big" type="button" id="tagOpenBtn">打开这张贴纸</button>
+      <div class="small" id="tagIdErr" style="color:#B91C1C"></div>
+    </div>
+  </section>
+
   <!-- 需求看板 -->
   <section id="tab-board" class="stack" hidden>
     <div class="row" style="justify-content:space-between">
@@ -241,6 +254,11 @@
   var apiOverride = params.get('api'); // 仅本地测试用
   if (apiOverride && /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(apiOverride)) API = apiOverride;
   var shop = (params.get('shop') || '').toLowerCase();
+  // 增值模块：门店买了才显示。inspect = 需求看板 + 录入检查（模块 B）。电子保养卡所有门店都有。
+  var SHOP_MODULES = { demo: ['inspect'], hyperfine: [] };
+  function hasModule(m) { return (SHOP_MODULES[shop] || []).indexOf(m) >= 0; }
+  // 从贴纸页过来登录的，登录后跳回那张贴纸
+  var BACK = /^\/t\/\?id=[A-Za-z0-9-]{4,20}$/.test(params.get('back') || '') ? params.get('back') : '';
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
@@ -350,11 +368,12 @@
     var name = SHOP_NAMES[shop] || shop;
     document.querySelectorAll('.js-shopname').forEach(function (el) { el.textContent = name; });
     document.title = name + ' · 门店后台';
-    $('joinLink').href = 'join.html?shop=' + encodeURIComponent(shop) + (apiOverride ? '&api=' + encodeURIComponent(API) : '');
+    $('joinLink').href = 'join.html?shop=' + encodeURIComponent(shop) + (apiOverride ? '&api=' + encodeURIComponent(API) : '') + (BACK ? '&back=' + encodeURIComponent(BACK) : '');
     var c = creds();
     if (!c.token && !c.key) { showGate(); return; }
     api('/me').then(function (me) {
       state.me = me;
+      if (BACK) { location.replace(BACK); return; }
       $('meName').textContent = me.name; $('meRole').textContent = me.roleName;
       $('gateView').hidden = true; $('appView').hidden = false;
       buildTabs();
@@ -365,8 +384,9 @@
   var tabDefs = [];
   function buildTabs() {
     tabDefs = [];
-    if (can('needs.read_all') || can('needs.read_own')) tabDefs.push({ k: 'board', l: can('needs.read_all') ? '需求看板' : '我录入的' });
-    if (can('needs.create')) tabDefs.push({ k: 'inspect', l: '录入检查' });
+    if (can('needs.create')) tabDefs.push({ k: 'tags', l: '电子保养卡' });
+    if (hasModule('inspect') && (can('needs.read_all') || can('needs.read_own'))) tabDefs.push({ k: 'board', l: can('needs.read_all') ? '需求看板' : '我录入的' });
+    if (hasModule('inspect') && can('needs.create')) tabDefs.push({ k: 'inspect', l: '录入检查' });
     if (can('staff.manage')) tabDefs.push({ k: 'staff', l: '员工与权限' });
     var nav = $('tabs'); nav.innerHTML = '';
     if (!tabDefs.length) { nav.innerHTML = '<div class="empty" style="width:100%">你的账号暂时没有任何功能权限，请联系老板开通。</div>'; return; }
@@ -381,14 +401,20 @@
     if (!tabDefs.length) return;
     var want = location.hash.replace('#', '');
     var ok = tabDefs.some(function (t) { return t.k === want; });
-    if (!ok) want = can('needs.read_all') ? 'board' : (can('needs.create') ? 'inspect' : tabDefs[0].k);
+    if (!ok) want = hasModule('inspect') ? (can('needs.read_all') ? 'board' : (can('needs.create') ? 'inspect' : tabDefs[0].k)) : tabDefs[0].k;
     document.querySelectorAll('#tabs .tab').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.k === want ? 'true' : 'false'); });
-    ['board', 'inspect', 'staff'].forEach(function (k) { $('tab-' + k).hidden = k !== want; });
+    ['tags', 'board', 'inspect', 'staff'].forEach(function (k) { $('tab-' + k).hidden = k !== want; });
     if (want === 'board') loadBoard();
     if (want === 'inspect') renderInspect();
     if (want === 'staff') loadStaffTab();
   }
   window.addEventListener('hashchange', function () { if (state.me) route(); });
+  $('tagOpenBtn').addEventListener('click', function () {
+    var id = $('tagIdIn').value.toUpperCase().replace(/[^A-Z0-9-]/g, '');
+    if (/^[A-Z]{2}[A-Z0-9]{5}$/.test(id)) id = id.slice(0, 2) + '-' + id.slice(2);
+    if (!/^[A-Z]{2}-[A-Z0-9]{4,8}$/.test(id)) { $('tagIdErr').textContent = '编号格式不对，贴纸上是 HF- 开头的 5 位编号。'; return; }
+    location.href = '/t/?id=' + id;
+  });
 
   // ---------- 需求看板 ----------
   function loadBoard() {
