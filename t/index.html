@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<!-- AutocareAI 智能保养贴 · 车卡页 v1.0 · 2026-12-20 · 车主扫码/碰贴纸打开：激活、车卡、底部聊天、出事了；门店员工登录后同一页面可语音录入电子保养卡。用法：/t/?id=HF-XXXXX -->
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F1E3C">
+<title>我的车卡</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F1E3C'/%3E%3Cg fill='none' stroke='%23F5A623' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 21H6.5A1.5 1.5 0 0 1 5 19.5v-9A1.5 1.5 0 0 1 6.5 9h11A1.5 1.5 0 0 1 19 10.5V13'/%3E%3Ccircle cx='16' cy='21' r='3'/%3E%3Ccircle cx='24' cy='21' r='3'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0F1E3C;--navy2:#1A2D52;--navy3:#243B6B;--gold:#F5A623;--gold-ink:#A8650A;--gold-soft:#FDF3E1;--ink:#111827;--mut:#5B6472;--line:#E3E7EE;--bg:#F3F5F9;--red:#B91C1C;--red-bg:#FEE2E2;--red-dot:#DC2626;--yel:#854D0E;--yel-bg:#FEF3C7;--yel-dot:#EAB308;--grn:#166534;--grn-bg:#DCFCE7;--grn-dot:#16A34A}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;background:#0A1530;color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font-family:inherit;font-size:16px}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.app{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--bg);display:flex;flex-direction:column}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hide{display:none!important}
+.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px 24px;text-align:center;color:var(--mut)}
+.spin{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin,.dots span{animation:none}}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:12px;border:none;font-size:16px;font-weight:700;padding:0 18px;width:100%}
+.btn-navy{background:var(--navy);color:#fff}.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-line{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+.btn:disabled{opacity:.5}
+.link{background:none;border:none;color:var(--mut);font-size:14px;padding:10px;text-decoration:underline}
+.card{background:#fff;border-radius:18px;padding:18px;margin:0 16px}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.tag i{width:7px;height:7px;border-radius:50%}
+.lv-red{color:var(--red);background:var(--red-bg)}.lv-red i{background:var(--red-dot)}
+.lv-yellow{color:var(--yel);background:var(--yel-bg)}.lv-yellow i{background:var(--yel-dot)}
+.lv-green{color:var(--grn);background:var(--grn-bg)}.lv-green i{background:var(--grn-dot)}
+svg.ic{width:20px;height:20px;flex-shrink:0}
+
+/* 车卡 */
+.hero{background:var(--navy);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 20px 64px;display:flex;flex-direction:column;gap:14px}
+.hrow{display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;border-radius:50%;background:var(--gold);display:grid;place-items:center;flex-shrink:0}
+.shopname{font-size:15px;font-weight:700;flex:1;line-height:1.3}
+.sos-pill{background:#C62828;color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:0 12px;min-height:38px;display:flex;align-items:center;gap:4px;border:none}
+.carname{font-size:24px;font-weight:800;line-height:1.25}
+.carsub{font-size:14px;color:#E5E9F2}
+.next{margin-top:-48px;box-shadow:0 6px 20px rgba(15,30,60,.10);display:flex;flex-direction:column;gap:10px}
+.next .k{font-size:14px;font-weight:700;color:var(--gold-ink)}
+.next .v{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.next .v b{font-size:26px;font-weight:800;color:var(--navy)}
+.next .v span{font-size:14px;color:var(--mut)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar div{height:100%;background:var(--gold)}
+.next .s{font-size:13px;font-weight:600}
+.todos{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+.todos h2{font-size:15px}
+.todo{display:flex;align-items:center;gap:10px}
+.todo .t{font-size:14.5px;font-weight:600;line-height:1.4}
+.todo .d{font-size:12.5px;color:var(--mut)}
+.last{font-size:12.5px;color:var(--mut)}
+.book{flex-direction:column;gap:0;min-height:56px}
+.book small{font-size:12px;font-weight:500;color:#C9D2E3}
+.sub{margin:14px 16px 0;background:var(--gold-soft);border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px}
+.sub p{font-size:13.5px;line-height:1.5;flex:1;color:var(--ink)}
+.sub a{background:var(--navy);color:#fff;font-size:13.5px;font-weight:700;border-radius:10px;padding:10px 12px;white-space:nowrap}
+.foot{text-align:center;font-size:12px;color:var(--mut);padding:14px 16px 8px}
+.foot button{background:none;border:none;color:var(--mut);text-decoration:underline;font-size:12px;padding:8px}
+.dock{position:sticky;bottom:0;margin-top:auto;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;box-shadow:0 -6px 20px rgba(15,30,60,.06)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips button{flex-shrink:0;font-size:13.5px;color:var(--gold-ink);background:var(--gold-soft);border:none;border-radius:999px;padding:9px 12px}
+.inrow{display:flex;gap:8px;align-items:center}
+.ib{width:46px;height:46px;border-radius:12px;border:none;display:grid;place-items:center;flex-shrink:0}
+.ib.cam{background:var(--bg);color:var(--navy)}.ib.send{background:var(--gold);color:var(--navy)}
+.fake{flex:1;min-height:46px;border:1.5px solid #CBD2DD;border-radius:12px;padding:0 14px;display:flex;align-items:center;font-size:15px;color:var(--mut);background:#fff;text-align:left}
+.staffbtn{position:fixed;right:16px;bottom:150px;z-index:20;background:var(--gold);color:var(--navy);border:none;border-radius:999px;padding:0 16px;min-height:48px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.25);display:flex;align-items:center;gap:6px}
+
+/* 激活 */
+.act{flex:1;background:var(--navy);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 20px 24px;display:flex;flex-direction:column;gap:18px}
+.act h1{font-size:28px;font-weight:900;line-height:1.3}
+.act p{font-size:15px;line-height:1.6;color:#C9D2E3}
+.act .card{margin:0;color:var(--ink);display:flex;flex-direction:column;gap:14px}
+.plate{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:10px;padding:10px 14px}
+.plate b{font-size:18px;letter-spacing:.08em;color:var(--navy)}
+.optbox{background:var(--navy2);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+
+/* 聊天 */
+.chat{flex:1;display:flex;flex-direction:column;background:var(--navy2);color:#fff;min-height:100vh;min-height:100dvh}
+.chead{background:var(--navy3);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid rgba(255,255,255,.08);position:sticky;top:0;z-index:5}
+.chead .r{display:flex;align-items:center;gap:8px}
+.back{background:none;border:none;color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;gap:2px;min-height:44px;padding-right:6px}
+.cname{font-size:15px;font-weight:700;line-height:1.3}
+.cstat{font-size:12px;color:#C9D2E3;display:flex;align-items:center;gap:6px}.cstat i{width:7px;height:7px;border-radius:50%;background:#4ADE80}
+.carchip{align-self:flex-start;display:flex;align-items:center;gap:6px;background:rgba(245,166,35,.14);border:1px solid rgba(245,166,35,.4);color:var(--gold);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600}
+.msgs{flex:1;padding:16px 14px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}
+.m{max-width:86%;font-size:15.5px;line-height:1.6;padding:10px 14px;word-break:break-word}
+.m.u{align-self:flex-end;background:var(--gold);color:var(--navy);font-weight:500;border-radius:16px 16px 4px 16px}
+.m.a{align-self:flex-start;background:rgba(255,255,255,.1);border-radius:16px 16px 16px 4px}
+.m img{display:block;max-width:100%;max-height:220px;border-radius:10px;margin-bottom:6px}
+.qrow{display:flex;gap:8px;flex-wrap:wrap}
+.qrow button{font-size:14px;color:var(--gold);background:rgba(245,166,35,.12);border:1px solid rgba(245,166,35,.35);border-radius:999px;padding:9px 13px;text-align:left}
+.dots{align-self:flex-start;display:flex;gap:4px;padding:13px 14px;background:rgba(255,255,255,.1);border-radius:16px}
+.dots span{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);animation:b 1.2s infinite}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes b{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-5px)}}
+.cbar{position:sticky;bottom:0;background:var(--navy2);border-top:1px solid rgba(255,255,255,.08);padding:10px 12px calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center}
+.cbar .cam{background:rgba(255,255,255,.08);color:rgba(255,255,255,.85)}
+#cin{flex:1;min-width:0;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;padding:0 14px;font-size:16px;outline:none}
+#cin::placeholder{color:rgba(255,255,255,.5)}
+.prev{padding:8px 14px 0;background:var(--navy2)}
+.prev div{position:relative;display:inline-block;width:56px;height:56px;border-radius:8px;overflow:hidden}
+.prev img{width:100%;height:100%;object-fit:cover}
+.prev button{position:absolute;top:2px;right:2px;width:22px;height:22px;border:none;border-radius:50%;background:rgba(0,0,0,.65);color:#fff}
+.cfoot{text-align:center;font-size:11px;color:rgba(255,255,255,.45);padding:0 12px 8px;background:var(--navy2)}
+.cfoot a{text-decoration:underline}
+
+/* 出事了 */
+.sos{background:#C62828;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 20px 22px;display:flex;flex-direction:column;gap:12px}
+.sos .back{padding:0}
+.sos h1{font-size:22px;font-weight:800;line-height:1.35}
+.call911{background:#fff;color:#B71C1C;font-size:22px;font-weight:900;min-height:60px}
+.steps{margin-top:0}
+.step{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:none}
+.step .n{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;font-weight:800;display:grid;place-items:center;flex-shrink:0}
+.step .n.g{background:var(--gold);color:var(--navy)}
+.step b{display:block;font-size:15px;margin-bottom:3px}.step p{font-size:13.5px;color:var(--mut);line-height:1.5}
+.sosbtns{margin:16px 16px 0;display:flex;flex-direction:column;gap:10px}
+.note{font-size:12px;color:var(--mut);line-height:1.6;padding:14px 20px 24px}
+
+/* 技师 */
+.tech{flex:1;padding:calc(16px + env(safe-area-inset-top)) 16px 24px;display:flex;flex-direction:column;gap:14px}
+.thead{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.thead b{font-size:16px;color:var(--navy)}
+.okbox{background:#fff;border:1.5px solid #4ADE80;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.okbox b{font-size:15px;display:block}.okbox span{font-size:13px;color:var(--mut)}
+.hint3{background:var(--navy);color:#fff;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.hint3 b{font-size:14px;color:var(--gold)}
+.hint3 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hint3 .g3 span{background:var(--navy2);border-radius:10px;padding:10px 4px;font-size:14px;font-weight:700;text-align:center}
+.mic{width:132px;height:132px;border-radius:50%;border:none;background:var(--gold);display:grid;place-items:center;box-shadow:0 0 0 14px rgba(245,166,35,.22);margin:6px auto 0}
+.mic.on{background:#DC2626;box-shadow:0 0 0 14px rgba(220,38,38,.2)}
+.micl{text-align:center;font-size:15px;font-weight:700;color:var(--navy)}
+textarea.say{width:100%;min-height:110px;border:1.5px solid #CBD2DD;border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.6;resize:vertical;background:#fff;color:var(--ink)}
+.small{font-size:12.5px;color:var(--mut);line-height:1.5}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font-size:13px;color:var(--mut);font-weight:600}
+.f input{min-height:46px;border:1.5px solid #CBD2DD;border-radius:10px;padding:0 12px;font-size:17px;background:#fff;color:var(--ink);width:100%}
+.warn{background:#FEF3C7;color:#854D0E;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.svc{display:flex;gap:8px;align-items:center}
+.svc input{flex:1}
+.x{width:44px;height:46px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--mut);font-size:20px;flex-shrink:0}
+.tdo{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;background:#fff}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{min-height:40px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:700;color:var(--mut)}
+.seg button[aria-pressed=true].r{background:var(--red-bg);border-color:var(--red-dot);color:var(--red)}
+.seg button[aria-pressed=true].y{background:var(--yel-bg);border-color:var(--yel-dot);color:var(--yel)}
+.seg button[aria-pressed=true].g{background:var(--grn-bg);border-color:var(--grn-dot);color:var(--grn)}
+.add{background:none;border:none;color:var(--gold-ink);font-weight:700;font-size:14px;padding:8px 0;text-align:left}
+.sec{background:#fff;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.sec h3{font-size:14px;color:var(--mut)}
+.err{color:#B91C1C;font-size:14px;font-weight:600;min-height:20px}
+</style>
+</head>
+<body>
+<div class="app" id="app"><div class="center"><div class="spin" aria-hidden="true"></div><p>正在打开车卡…</p></div></div>
+<input type="file" id="file" accept="image/*" class="hide">
+
+<script>
+(function () {
+'use strict';
+var API = 'https://autocareai-api.dalinma49.workers.dev';
+var q = new URLSearchParams(location.search);
+var TAG = String(q.get('id') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
+var app = document.getElementById('app');
+var S = { data: null, shop: null, view: 'loading', history: [], busy: false, pending: null, tech: null, chatStarted: false };
+var SESSION = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now() + '-' + Math.random().toString(36).slice(2));
+var LV = { red: '立即处理', yellow: '近期处理', green: '关注' };
+
+// ---------- 小工具 ----------
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+function km(n) { return n ? Number(n).toLocaleString('en-CA') + ' km' : ''; }
+function fmtDate(iso) { if (!iso) return ''; var p = iso.split('-'); return Number(p[0]) + ' 年 ' + Number(p[1]) + ' 月 ' + Number(p[2]) + ' 日'; }
+function monthLabel(iso) { var p = iso.split('-'), d = Number(p[2]); return '约 ' + Number(p[1]) + ' 月' + (d <= 10 ? '上旬' : d <= 20 ? '中' : '下旬'); }
+function daysTo(iso) { var t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((new Date(iso + 'T00:00:00') - t) / 864e5); }
+function digits(s) { return String(s || '').replace(/[^0-9]/g, ''); }
+var I = {
+  car: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14l-1.5-6.5a2 2 0 0 0-2-1.5h-7a2 2 0 0 0-2 1.5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></svg>',
+  warn: '<svg class="ic" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
+  cam: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg>',
+  send: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
+  back: '<svg class="ic" style="width:18px;height:18px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>',
+  phone: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="#0F1E3C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4"/></svg>',
+  ok: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+};
+function shopTel() { return S.shop && S.shop.phone ? 'tel:' + digits(S.shop.phone) : ''; }
+function shopWa(text) { return S.shop && S.shop.whatsapp ? 'https://wa.me/' + digits(S.shop.whatsapp) + (text ? '?text=' + encodeURIComponent(text) : '') : ''; }
+
+// ---------- 门店员工身份（和看板共用登录：先在 join.html 用邀请码登录一次）----------
+function creds() {
+  if (!S.shop) return null;
+  try { var t = JSON.parse(localStorage.getItem('aca_staff_' + S.shop.id) || 'null'); if (t && t.token) return { 'X-Staff-Token': t.token }; } catch (e) {}
+  try { var k = sessionStorage.getItem('aca_shopkey_' + S.shop.id); if (k) return { 'X-Shop-Key': k }; } catch (e) {}
+  return null;
+}
+function staffApi(action, body) {
+  var h = { 'Content-Type': 'application/json' }, c = creds() || {};
+  for (var k in c) h[k] = c[k];
+  return fetch(API + '/api/' + encodeURIComponent(S.shop.id) + '/tags/' + encodeURIComponent(TAG) + '/' + action, { method: 'POST', headers: h, body: JSON.stringify(body) })
+    .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) { var e = new Error(d.error || 'error'); e.status = r.status; throw e; } return d; }); });
+}
+
+// ---------- 读取 ----------
+function load() {
+  if (!/^[A-Z]{2}-[A-Z0-9]{4,8}$/.test(TAG)) { renderMsg('这张贴纸的链接不完整', '请重新扫一下贴纸，或者直接联系门店。'); return; }
+  fetch(API + '/api/tag/' + encodeURIComponent(TAG), { cache: 'no-store' })
+    .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'error'); return d; }); })
+    .then(function (d) {
+      S.data = d; S.shop = d.shop;
+      document.title = (d.shop && d.shop.name ? d.shop.name + ' · ' : '') + '我的车卡';
+      if (d.status !== 'bound') { if (creds()) openTech(); else renderUnbound(); return; }
+      if (!ls('aca_seen_' + TAG)) renderActivate(); else renderCard();
+    })
+    .catch(function () { renderMsg('暂时打不开车卡', '网络可能有点问题，稍后再扫一次试试。'); });
+}
+function renderMsg(t, p) { app.innerHTML = '<div class="center"><b style="font-size:18px;color:var(--ink)">' + esc(t) + '</b><p>' + esc(p) + '</p></div>'; }
+
+// ---------- 没绑定的贴纸 ----------
+function renderUnbound() {
+  var sh = S.shop || {};
+  app.innerHTML = '<div class="act"><div class="hrow"><span class="logo">' + I.car.replace('currentColor', '#0F1E3C') + '</span><span class="shopname">' + esc(sh.name || '') + '</span></div>' +
+    '<h1>这张贴纸<br>还没激活</h1><p>贴纸需要在门店交车时激活，才会显示你的车况和保养提醒。现在也可以直接问门店的 AI 服务顾问。</p>' +
+    '<a class="btn btn-gold" href="/chat.html?shop=' + encodeURIComponent(sh.id || 'demo') + '&src=tag">问 AI 服务顾问</a>' +
+    (shopTel() ? '<a class="btn btn-ghost" href="' + shopTel() + '">' + I.phone + '致电门店</a>' : '') +
+    '<div style="margin-top:auto;text-align:center"><button class="link" style="color:#C9D2E3" id="stafflogin">门店员工？登录后激活</button></div></div>';
+  document.getElementById('stafflogin').onclick = staffLogin;
+}
+function staffLogin() { location.href = '/dashboard.html?shop=' + encodeURIComponent(S.shop.id) + '&back=' + encodeURIComponent(location.pathname + location.search); }
+
+// ---------- 第一次打开：确认是我的车 ----------
+function renderActivate() {
+  var d = S.data, sh = S.shop || {}, wa = shopWa('订阅提醒 ' + TAG);
+  app.innerHTML = '<div class="act"><div class="hrow"><span class="logo">' + I.car.replace('currentColor', '#0F1E3C') + '</span><span class="shopname">' + esc(sh.name || '') + '</span></div>' +
+    '<div><h1>你好，朋友<br>这是你的车卡</h1><p style="margin-top:10px">交车时门店已经登记好这辆车，<b style="color:#fff">不用填任何资料</b>。看一眼是不是你的车就行。</p></div>' +
+    '<div class="card"><div class="hrow" style="gap:14px"><span style="color:var(--navy)">' + I.car + '</span><div><b style="font-size:17px">' + esc(d.car || '我的车') + '</b>' +
+    (d.last_date ? '<div class="last">' + esc(fmtDate(d.last_date)) + ' 到店</div>' : '') + '</div></div>' +
+    (d.plate_last3 ? '<div class="plate"><span class="last">车牌</span><b>•••• ' + esc(d.plate_last3) + '</b></div>' : '') +
+    '<button class="btn btn-gold" id="yes">是我的车，打开车卡</button>' +
+    (shopTel() ? '<a class="link" style="text-align:center" href="' + shopTel() + '">不是我的车？告诉门店</a>' : '') + '</div>' +
+    (wa ? '<div class="optbox"><b style="font-size:15px">要保养到期提醒吗？（可选）</b><span style="font-size:13px;line-height:1.55;color:#C9D2E3">点一下会打开 WhatsApp，自动填好“订阅提醒”，你按发送就行。随时回复 STOP 退订。</span>' +
+      '<a class="btn btn-ghost" href="' + wa + '" target="_blank" rel="noopener">用 WhatsApp 订阅</a>' +
+      '<a class="link" style="color:var(--gold);text-align:center" href="sms:' + digits(sh.whatsapp) + '?&body=' + encodeURIComponent('订阅提醒 ' + TAG) + '">没有 WhatsApp？用短信订阅</a></div>' : '') +
+    '<p style="margin-top:auto;text-align:center;font-size:12px">车卡只显示保养信息，不显示你的姓名、电话和金额。<br><a href="/privacy.html" style="color:var(--gold);text-decoration:underline">隐私政策</a></p></div>';
+  document.getElementById('yes').onclick = function () { ls('aca_seen_' + TAG, '1'); renderCard(); };
+}
+
+// ---------- 车卡 ----------
+function nextBlock(d) {
+  if (!d.next_date && !d.next_km) return '<div class="card next"><span class="k">下次保养</span><span class="last">门店还没设定下次保养时间。</span></div>';
+  var html = '<div class="card next"><span class="k">下次保养</span><div class="v">';
+  if (d.next_date) html += '<b>' + esc(monthLabel(d.next_date)) + '</b>';
+  if (d.next_km) html += '<span>' + (d.next_date ? '或 ' : '') + esc(km(d.next_km)) + (d.next_date ? '，先到为准' : '') + '</span>';
+  html += '</div>';
+  if (d.next_date && d.last_date) {
+    var tot = (new Date(d.next_date) - new Date(d.last_date)) / 864e5, left = daysTo(d.next_date);
+    var pct = Math.max(4, Math.min(100, Math.round((1 - left / Math.max(tot, 1)) * 100)));
+    html += '<div class="bar" aria-hidden="true"><div style="width:' + pct + '%;' + (left < 0 ? 'background:var(--red-dot)' : '') + '"></div></div>';
+    html += '<span class="s" style="color:' + (left < 0 ? 'var(--red)' : left <= 30 ? 'var(--yel)' : 'var(--mut)') + '">' +
+      (left < 0 ? '已经过了 ' + (-left) + ' 天，建议尽快保养' : left <= 30 ? '还有 ' + left + ' 天，可以约了' : '还有 ' + left + ' 天') + '</span>';
+  }
+  return html + '</div>';
+}
+function renderCard() {
+  S.view = 'card';
+  var d = S.data, sh = S.shop || {}, wa = shopWa('订阅提醒 ' + TAG);
+  var todos = (d.todos || []).slice().sort(function (a, b) { return ['red', 'yellow', 'green'].indexOf(a.level) - ['red', 'yellow', 'green'].indexOf(b.level); });
+  var html = '<div class="hero"><div class="hrow"><span class="logo">' + I.car.replace('currentColor', '#0F1E3C') + '</span><span class="shopname">' + esc(sh.name || '') + ' · 我的车</span>' +
+    '<button class="sos-pill" id="sos">' + I.warn + '出事了</button></div>' +
+    '<div><div class="carname">' + esc(d.car || '我的车') + '</div><div class="carsub">' + (d.mileage ? '当前里程 <b style="color:#fff">' + esc(km(d.mileage)) + '</b>' : '') + '</div></div></div>' +
+    nextBlock(d) +
+    '<div class="card todos"><h2>技师建议</h2>';
+  if (todos.length) todos.forEach(function (t) {
+    html += '<div class="todo"><span class="tag lv-' + esc(t.level) + '"><i></i>' + esc(LV[t.level] || '') + '</span><div><div class="t">' + esc(t.item) + '</div>' + (t.due ? '<div class="d">' + esc(t.due) + '</div>' : '') + '</div></div>';
+  });
+  else html += '<span class="last">技师这次没有建议的项目。</span>';
+  if (d.last_date) html += '<span class="last">上次到店 ' + esc(fmtDate(d.last_date)) + ((d.last_services || []).length ? ' · ' + esc(d.last_services.join('、')) : '') + '</span>';
+  html += '<button class="btn btn-navy book" id="book"><span>预约保养</span>' + (todos.length ? '<small>可以顺便做技师建议的项目</small>' : '') + '</button></div>';
+  if (wa && !ls('aca_sub_' + TAG)) html += '<div class="sub"><p>保养到期时提醒你？用 WhatsApp 订阅，随时可退订。</p><a href="' + wa + '" target="_blank" rel="noopener" id="subbtn">订阅提醒</a></div>';
+  html += '<div class="foot">车卡只显示保养信息，不含姓名、电话和金额 · <a href="/privacy.html" style="text-decoration:underline">隐私政策</a><br>' +
+    (creds() ? '' : '<button id="stafflogin">门店员工登录</button>') + '</div>' +
+    '<div class="dock"><div class="chips">' +
+    ['刹车一踩有点响', '仪表盘亮了个黄灯', '下次保养要做什么？', '大概多少钱？'].map(function (c) { return '<button type="button" data-q="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') +
+    '</div><div class="inrow"><button class="ib cam" type="button" id="dcam" aria-label="拍照提问">' + I.cam + '</button>' +
+    '<button class="fake" type="button" id="dask">车有问题？直接问…</button>' +
+    '<button class="ib send" type="button" id="dsend" aria-label="打开聊天">' + I.send + '</button></div></div>';
+  if (creds()) html += '<button class="staffbtn" id="techbtn">' + I.mic.replace('width="52" height="52"', 'width="20" height="20"') + '技师录入</button>';
+  app.innerHTML = html;
+  document.getElementById('sos').onclick = renderSOS;
+  document.getElementById('book').onclick = function () { openChat(todos.length ? '我想预约保养，顺便看看技师建议的项目，什么时候有空位？' : '我想预约保养，什么时候有空位？'); };
+  var sb = document.getElementById('subbtn'); if (sb) sb.onclick = function () { ls('aca_sub_' + TAG, '1'); };
+  var sl = document.getElementById('stafflogin'); if (sl) sl.onclick = staffLogin;
+  var tb = document.getElementById('techbtn'); if (tb) tb.onclick = openTech;
+  app.querySelectorAll('[data-q]').forEach(function (b) { b.onclick = function () { openChat(b.getAttribute('data-q')); }; });
+  document.getElementById('dask').onclick = function () { openChat(); };
+  document.getElementById('dsend').onclick = function () { openChat(); };
+  document.getElementById('dcam').onclick = function () { openChat(null, true); };
+  window.scrollTo(0, 0);
+}
+
+// ---------- 聊天（带着这辆车的信息）----------
+function openChat(firstText, wantPhoto) {
+  S.view = 'chat';
+  var d = S.data, sh = S.shop || {};
+  app.innerHTML = '<div class="chat"><div class="chead"><div class="r"><button class="back" id="cback">' + I.back + '我的车</button>' +
+    '<div style="flex:1;min-width:0"><div class="cname">' + esc(sh.name || '') + ' · AI 服务顾问</div><div class="cstat"><i></i>在线 · 通常几秒内回复</div></div></div>' +
+    '<span class="carchip">' + I.car.replace('class="ic"', 'class="ic" style="width:14px;height:14px"') + '正在聊：' + esc(d.car || '我的车') + (d.mileage ? ' · ' + esc(km(d.mileage)) : '') + '</span></div>' +
+    '<div class="msgs" id="msgs" aria-live="polite"></div>' +
+    '<div class="prev hide" id="prev"><div><img id="pimg" alt=""><button type="button" id="pclr" aria-label="移除图片">×</button></div></div>' +
+    '<div class="cbar"><button class="ib cam" type="button" id="ccam" aria-label="拍照或上传图片">' + I.cam + '</button>' +
+    '<label class="sr" for="cin">输入消息</label><input id="cin" autocomplete="off" enterkeyhint="send" placeholder="发照片或直接打字…">' +
+    '<button class="ib send" type="button" id="csend" aria-label="发送">' + I.send + '</button></div>' +
+    '<div class="cfoot">对话会被记录用于改进服务，请勿发送证件、银行卡等敏感信息 · <a href="/privacy.html" target="_blank">隐私政策</a></div></div>';
+  document.getElementById('cback').onclick = function () { renderCard(); };
+  document.getElementById('ccam').onclick = function () { document.getElementById('file').click(); };
+  document.getElementById('pclr').onclick = clearImg;
+  document.getElementById('csend').onclick = sendChat;
+  document.getElementById('cin').onkeydown = function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); sendChat(); } };
+  // 重画已有对话
+  if (!S.chatStarted) {
+    S.chatStarted = true;
+    var greet = '朋友你好！我是' + (sh.name || '门店') + '的 AI 服务顾问，你的' + (d.car || '车') + '的保养记录我这边都能看到。' +
+      (d.next_date ? '下次保养' + monthLabel(d.next_date) + '。' : '') + '车有什么问题？可以拍张照片发我。';
+    S.greet = greet;
+  }
+  addMsg('a', S.greet);
+  S.history.forEach(function (m) { addMsg(m.role === 'user' ? 'u' : 'a', m.view || (typeof m.content === 'string' ? m.content : ''), m.img); });
+  if (!S.history.length && !firstText) quick(['下次保养要做什么？', '刹车一踩有点响', '帮我约个时间']);
+  if (firstText) talk(firstText);
+  else if (wantPhoto) document.getElementById('file').click();
+  else document.getElementById('cin').focus({ preventScroll: true });
+}
+function msgsEl() { return document.getElementById('msgs'); }
+function down() { window.scrollTo(0, document.body.scrollHeight); var m = msgsEl(); if (m) m.scrollTop = m.scrollHeight; }
+function addMsg(who, text, img) {
+  var m = document.createElement('div'); m.className = 'm ' + who;
+  m.innerHTML = (img ? '<img src="' + img + '" alt="">' : '') + esc(text || '').replace(/\n/g, '<br>');
+  msgsEl().appendChild(m); down();
+}
+function quick(list) {
+  var w = document.createElement('div'); w.className = 'qrow';
+  list.forEach(function (t) { var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = function () { w.remove(); talk(t); }; w.appendChild(b); });
+  msgsEl().appendChild(w); down();
+}
+function strip(t) { return String(t || '').replace(/\*\*(.*?)\*\*/g, '$1').replace(/`([^`]*)`/g, '$1').replace(/(^|\n)\s{0,3}#{1,6}\s*/g, '$1').replace(/(^|\n)\s{0,3}[-*]\s+/g, '$1• '); }
+function talk(text, img) {
+  if (S.busy) return;
+  S.busy = true; document.getElementById('csend').disabled = true;
+  addMsg('u', text, img && img.dataUrl);
+  var content = img ? [{ type: 'image', source: { type: 'base64', media_type: img.mediaType, data: img.base64 } }, { type: 'text', text: text || '帮我看看这张图片' }] : text;
+  S.history.push({ role: 'user', content: content, view: text, img: img && img.dataUrl });
+  var t = document.createElement('div'); t.className = 'dots'; t.innerHTML = '<span></span><span></span><span></span>'; msgsEl().appendChild(t); down();
+  var msgs = S.history.map(function (m) { return { role: m.role, content: m.content }; });
+  fetch(API + '/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ shop: S.shop.id, session_id: SESSION, tag_id: TAG, messages: msgs }) })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      t.remove();
+      var reply = strip((data.content && data.content[0] && data.content[0].text) || '不好意思，暂时连接有问题，稍后再试，或者直接致电门店。');
+      S.history.push({ role: 'assistant', content: reply });
+      addMsg('a', reply);
+    })
+    .catch(function () { t.remove(); S.history.pop(); addMsg('a', '不好意思，网络暂时有点问题，稍后再试试！'); })
+    .then(function () { S.busy = false; var b = document.getElementById('csend'); if (b) b.disabled = false; });
+}
+function sendChat() {
+  var i = document.getElementById('cin'), text = i.value.trim();
+  if ((!text && !S.pending) || S.busy) return;
+  i.value = ''; var img = S.pending; clearImg(); talk(text, img);
+}
+function clearImg() { S.pending = null; var p = document.getElementById('prev'); if (p) p.classList.add('hide'); }
+document.getElementById('file').onchange = function (e) {
+  var f = e.target.files[0]; e.target.value = '';
+  if (!f || !/^image\//.test(f.type)) return;
+  var img = new Image(), r = new FileReader();
+  r.onload = function (ev) { img.src = ev.target.result; };
+  img.onload = function () {
+    var w = img.width, h = img.height, max = 1600;
+    if (w > max || h > max) { if (w > h) { h = Math.round(h * max / w); w = max; } else { w = Math.round(w * max / h); h = max; } }
+    var c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
+    var url = c.toDataURL('image/jpeg', 0.82);
+    S.pending = { dataUrl: url, base64: url.split(',')[1], mediaType: 'image/jpeg' };
+    if (S.view !== 'chat') openChat();
+    document.getElementById('pimg').src = url; document.getElementById('prev').classList.remove('hide');
+    document.getElementById('cin').focus({ preventScroll: true });
+  };
+  r.readAsDataURL(f);
+};
+
+// ---------- 出事了（固定内容，不经过 AI）----------
+function renderSOS() {
+  S.view = 'sos';
+  var sh = S.shop || {}, wa = shopWa('我出事故了（贴纸 ' + TAG + '），现场照片：');
+  var steps = [
+    ['开双闪，确认自己安全', '能安全挪车就挪到路边，不要站在车流里。'],
+    ['拍照', '双方车辆和损伤、车牌、现场全景，对方驾照和保险单。'],
+    ['要不要报警', '一般情况可能需要去事故报告中心登记，以警方和当地规定为准。'],
+    ['拖车：你决定拖去哪里', '不要急着跟现场主动找上来的拖车走。先联系门店。', 1],
+    ['通知保险公司', '尽快报案，准备好照片和对方信息。']
+  ];
+  app.innerHTML = '<div class="sos"><button class="back" id="sback">' + I.back + '返回车卡</button><h1>有人受伤、车辆起火，或停在危险位置？</h1>' +
+    '<a class="btn call911" href="tel:911">' + I.phone + '立即拨打 911</a></div>' +
+    '<div style="padding:18px 20px 8px"><b style="font-size:16px;color:var(--navy)">没人受伤？按顺序做</b></div>' +
+    '<div class="card steps">' + steps.map(function (s, i) { return '<div class="step"><span class="n' + (s[2] ? ' g' : '') + '">' + (i + 1) + '</span><div><b>' + esc(s[0]) + '</b><p>' + esc(s[1]) + '</p></div></div>'; }).join('') + '</div>' +
+    '<div class="sosbtns">' + (shopTel() ? '<a class="btn btn-navy" href="' + shopTel() + '">' + I.phone + '联系' + esc(sh.name || '门店') + '：拖车和维修</a>' : '') +
+    (wa ? '<a class="btn btn-line" href="' + wa + '" target="_blank" rel="noopener">' + I.cam + '把现场照片发给门店</a>' : '') + '</div>' +
+    '<p class="note">以上是一般提示，不是法律意见。具体以警方、保险公司和当地规定为准。</p>';
+  document.getElementById('sback').onclick = renderCard;
+  window.scrollTo(0, 0);
+}
+
+// ---------- 技师录入：说一句话 → 整理 → 确认 → 更新车卡 ----------
+var REC = null;
+function openTech() {
+  S.view = 'tech';
+  var d = S.data, bound = d.status === 'bound';
+  S.tech = { text: '' };
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  app.innerHTML = '<div class="tech"><div class="thead"><b>技师录入 · ' + esc(S.shop.name || '') + '</b>' + (bound ? '<button class="link" id="tback" style="padding:8px 0">返回车卡</button>' : '') + '</div>' +
+    '<div class="okbox">' + I.ok + '<div><b>贴纸 ' + esc(TAG) + (bound ? ' · ' + esc(d.car) : ' · 新贴纸') + '</b><span>' +
+    (bound ? '上次记录 ' + esc(km(d.mileage)) + (d.last_date ? ' · ' + esc(fmtDate(d.last_date)) : '') : '第一次录入会把这张贴纸绑定到这辆车') + '</span></div></div>' +
+    '<div class="hint3"><b>说这几件事就行</b><div class="g3"><span>里程</span><span>今天做了啥</span><span>还有啥待办</span></div>' +
+    (bound ? '' : '<span style="font-size:13px;color:#C9D2E3">新车再加一句车型和车牌，比如“2019 款 RAV4，车牌 CMKP 482”</span>') + '</div>' +
+    (SR ? '<button class="mic" id="mic" aria-label="点一下开始说话，再点一下结束">' + I.mic + '</button><div class="micl" id="micl">点一下开始说话</div>' : '') +
+    '<label class="sr" for="say">技师原话</label><textarea class="say" id="say" placeholder="例：八万六千公里，换了机油，前 brake pad 剩三成，三个月内换，雨刷该换了。"></textarea>' +
+    '<p class="small">' + (SR ? '说完会自动出现在上面，可以直接改字。' : '点输入框，用键盘上的麦克风说话，或者直接打字。') + '</p>' +
+    '<div class="err" id="terr"></div><button class="btn btn-navy" id="parse">AI 整理</button></div>';
+  var tb = document.getElementById('tback'); if (tb) tb.onclick = function () { stopRec(); renderCard(); };
+  if (SR) setupRec(SR);
+  document.getElementById('parse').onclick = doParse;
+  window.scrollTo(0, 0);
+}
+function setupRec(SR) {
+  var mic = document.getElementById('mic'), lab = document.getElementById('micl'), box = document.getElementById('say');
+  var base = '';
+  mic.onclick = function () {
+    if (REC) { stopRec(); return; }
+    REC = new SR(); REC.lang = 'zh-CN'; REC.continuous = true; REC.interimResults = true;
+    base = box.value ? box.value.replace(/\s*$/, '') + ' ' : '';
+    REC.onresult = function (e) {
+      var fin = '', tmp = '';
+      for (var i = 0; i < e.results.length; i++) { if (e.results[i].isFinal) fin += e.results[i][0].transcript; else tmp += e.results[i][0].transcript; }
+      box.value = base + fin + tmp;
+    };
+    REC.onerror = function (e) { lab.textContent = e.error === 'not-allowed' ? '没有麦克风权限：请在浏览器设置里允许，或用键盘麦克风' : '没听清，再点一下重新说'; };
+    REC.onend = function () { REC = null; mic.classList.remove('on'); if (lab.textContent === '正在听… 说完再点一下') lab.textContent = '点一下继续说'; };
+    try { REC.start(); mic.classList.add('on'); lab.textContent = '正在听… 说完再点一下'; } catch (e) { REC = null; }
+  };
+}
+function stopRec() { if (REC) { try { REC.stop(); } catch (e) {} REC = null; } var m = document.getElementById('mic'); if (m) m.classList.remove('on'); }
+function doParse() {
+  stopRec();
+  var text = document.getElementById('say').value.trim(), err = document.getElementById('terr'), btn = document.getElementById('parse');
+  if (!text) { err.textContent = '先说一句或打几个字。'; return; }
+  err.textContent = ''; btn.disabled = true; btn.textContent = 'AI 正在整理…';
+  staffApi('parse', { text: text }).then(function (r) {
+    S.tech = { text: text, p: r.parsed, warnings: r.warnings || [] };
+    renderConfirm();
+  }).catch(function (e) {
+    btn.disabled = false; btn.textContent = 'AI 整理';
+    err.textContent = e.status === 401 ? '登录已失效，请重新用邀请链接登录。' : e.status === 403 ? '你的账号没有录入权限，请联系老板。' : '整理失败了，再试一次，或者改几个字再整理。';
+  });
+}
+function renderConfirm() {
+  var d = S.data, bound = d.status === 'bound', p = S.tech.p;
+  var svcs = p.services.length ? p.services.slice() : [''];
+  var todos = p.todos.slice();
+  function svcRow(v, i) { return '<div class="svc"><label class="sr" for="sv' + i + '">今天做的项目</label><input id="sv' + i + '" class="f-in" data-svc value="' + esc(v) + '" placeholder="例：换机油" style="min-height:46px;border:1.5px solid #CBD2DD;border-radius:10px;padding:0 12px;font-size:16px"><button class="x" type="button" data-delsvc aria-label="删除这一项">×</button></div>'; }
+  function todoRow(t, i) {
+    return '<div class="tdo" data-todo><div class="svc"><label class="sr" for="ti' + i + '">待办项目</label><input id="ti' + i + '" data-item value="' + esc(t.item) + '" placeholder="例：前刹车片（剩约30%）" style="min-height:46px;border:1.5px solid #CBD2DD;border-radius:10px;padding:0 12px;font-size:16px"><button class="x" type="button" data-deltodo aria-label="删除这一项">×</button></div>' +
+      '<div class="seg" role="group" aria-label="紧急程度">' + [['red', 'r', '立即处理'], ['yellow', 'y', '近期处理'], ['green', 'g', '关注']].map(function (l) { return '<button type="button" class="' + l[1] + '" data-lv="' + l[0] + '" aria-pressed="' + (t.level === l[0]) + '">' + l[2] + '</button>'; }).join('') + '</div>' +
+      '<label class="sr" for="td' + i + '">期限</label><input id="td' + i + '" data-due value="' + esc(t.due || '') + '" placeholder="期限，例：3 个月内（可不填）" style="min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:15px"></div>';
+  }
+  app.innerHTML = '<div class="tech"><div class="thead"><button class="back" id="redo" style="color:var(--navy);padding:0">' + I.back + '重新说</button><span class="small">' + esc(TAG) + '</span></div>' +
+    '<b style="font-size:22px;color:var(--navy)">看一眼，没错就确认</b>' +
+    '<div class="sec"><div class="f"><label for="mil">里程（km）</label><input id="mil" inputmode="numeric" value="' + esc(p.mileage || '') + '" placeholder="例：86000"></div>' +
+    S.tech.warnings.map(function (w) { return '<div class="warn">' + esc(w) + '</div>'; }).join('') +
+    (bound ? '' : '<div class="row2"><div class="f"><label for="car">车型</label><input id="car" value="' + esc(p.car || '') + '" placeholder="2019 丰田 RAV4"></div><div class="f"><label for="plate">车牌</label><input id="plate" value="' + esc(p.plate || '') + '" placeholder="CMKP 482" autocapitalize="characters"></div></div>') +
+    '</div>' +
+    '<div class="sec"><h3>今天做了</h3><div id="svcs" style="display:flex;flex-direction:column;gap:8px">' + svcs.map(svcRow).join('') + '</div><button class="add" type="button" id="addsvc">+ 加一项</button>' +
+    '<p class="small">做了换机油，会自动算下次保养（' + 8000 + ' km 或 6 个月，先到为准）。</p></div>' +
+    '<div class="sec"><h3>待办（技师建议）</h3><div id="todos" style="display:flex;flex-direction:column;gap:10px">' + todos.map(todoRow).join('') + '</div><button class="add" type="button" id="addtodo">+ 补一项</button></div>' +
+    '<p class="small">原话：“' + esc(S.tech.text) + '”</p>' +
+    '<div class="err" id="cerr"></div><button class="btn btn-navy" id="save">确认，更新车卡</button><p class="small" style="text-align:center">车主下次扫贴纸就能看到</p></div>';
+  var n = 100;
+  document.getElementById('redo').onclick = openTech;
+  document.getElementById('addsvc').onclick = function () { var w = document.createElement('div'); w.innerHTML = svcRow('', n++); document.getElementById('svcs').appendChild(w.firstChild); bind(); };
+  document.getElementById('addtodo').onclick = function () { var w = document.createElement('div'); w.innerHTML = todoRow({ item: '', level: 'yellow', due: '' }, n++); document.getElementById('todos').appendChild(w.firstChild); bind(); };
+  function bind() {
+    app.querySelectorAll('[data-delsvc]').forEach(function (b) { b.onclick = function () { b.parentNode.remove(); }; });
+    app.querySelectorAll('[data-deltodo]').forEach(function (b) { b.onclick = function () { b.closest('[data-todo]').remove(); }; });
+    app.querySelectorAll('[data-lv]').forEach(function (b) { b.onclick = function () { b.parentNode.querySelectorAll('[data-lv]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true'); }; });
+  }
+  bind();
+  document.getElementById('save').onclick = doSave;
+  window.scrollTo(0, 0);
+}
+function doSave() {
+  var err = document.getElementById('cerr'), btn = document.getElementById('save');
+  var mileage = Number(digits(document.getElementById('mil').value));
+  if (!mileage) { err.textContent = '请填里程。'; return; }
+  var body = { mileage: mileage, transcript: S.tech.text,
+    services: [].map.call(app.querySelectorAll('[data-svc]'), function (i) { return i.value.trim(); }).filter(Boolean),
+    todos: [].map.call(app.querySelectorAll('[data-todo]'), function (t) {
+      var on = t.querySelector('[data-lv][aria-pressed=true]');
+      return { item: t.querySelector('[data-item]').value.trim(), level: on ? on.getAttribute('data-lv') : 'yellow', due: t.querySelector('[data-due]').value.trim() };
+    }).filter(function (t) { return t.item; }),
+    next_km: S.tech.p.next_km || null, next_date: S.tech.p.next_date || null };
+  var car = document.getElementById('car'), plate = document.getElementById('plate');
+  if (car) { body.car = car.value.trim(); if (!body.car) { err.textContent = '新贴纸请填车型。'; return; } }
+  if (plate) body.plate = plate.value.trim();
+  err.textContent = ''; btn.disabled = true; btn.textContent = '正在保存…';
+  staffApi('record', body).then(function (r) {
+    S.data = Object.assign({}, S.data, r.card, { status: 'bound' });
+    app.innerHTML = '<div class="center" style="color:var(--ink)">' + I.ok.replace('class="ic"', 'class="ic" style="width:56px;height:56px"') +
+      '<b style="font-size:22px">车卡已更新</b><p style="color:var(--mut)">' + esc(S.data.car) + ' · ' + esc(km(S.data.mileage)) +
+      (S.data.next_date ? '<br>下次保养 ' + esc(monthLabel(S.data.next_date)) + (S.data.next_km ? ' 或 ' + esc(km(S.data.next_km)) : '') : '') + '</p>' +
+      '<button class="btn btn-navy" id="seecard" style="max-width:320px">看看车主看到的车卡</button><p class="small">做下一台：用手机相机扫下一张贴纸。</p></div>';
+    document.getElementById('seecard').onclick = function () { ls('aca_seen_' + TAG, '1'); renderCard(); };
+  }).catch(function (e) {
+    btn.disabled = false; btn.textContent = '确认，更新车卡';
+    err.textContent = e.message === 'car_required' ? '新贴纸请填车型。' : e.status === 401 ? '登录已失效，请重新登录。' : '保存失败了，再点一次试试。';
+  });
+}
+
+load();
+})();
+</script>
+</body>
+</html>
