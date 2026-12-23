@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AutocareAI 智能保养贴 · 车卡页 v1.4 · 2026-12-23（拍照按钮放进车牌/VIN 输入框；保存后可直接扫下一台；新贴纸先建卡：车牌+车型，拍照或粘贴 VIN 识别）· 车主扫码/碰贴纸打开：激活、车卡、底部聊天、出事了；门店员工登录后同一页面可语音录入电子保养卡。用法：/t/?id=HF-XXXXX -->
+<!-- AutocareAI 智能保养贴 · 车卡页 v1.5 · 2026-12-23（车牌、VIN 必填；拍照按钮放进车牌/VIN 输入框；保存后可直接扫下一台；新贴纸先建卡：车牌+车型，拍照或粘贴 VIN 识别）· 车主扫码/碰贴纸打开：激活、车卡、底部聊天、出事了；门店员工登录后同一页面可语音录入电子保养卡。用法：/t/?id=HF-XXXXX -->
 <html lang="zh-Hans">
 <head>
 <meta charset="UTF-8">
@@ -429,8 +429,8 @@ function renderBuild() {
   app.innerHTML = '<div class="tech"><div class="thead"><b>建电子保养卡 · ' + esc(S.shop.name || '') + '</b></div>' +
     '<div class="okbox">' + I.ok + '<div><b>贴纸 ' + esc(TAG) + ' · 新贴纸</b><span>第一步：确认车牌和车型，以后扫这张贴纸就不用再填</span></div></div>' +
     '<input type="file" id="bfile" accept="image/*" capture="environment" class="hide">' +
-    '<div class="sec"><div class="f"><label for="bplate">车牌</label><div class="inw"><input id="bplate" value="' + esc(b.plate) + '" placeholder="CMKP 482" autocapitalize="characters"><button class="incam" type="button" data-snap="plate" aria-label="拍车牌识别">' + I.cam + '</button></div></div>' +
-    '<div class="f"><label for="bvin">VIN（可不填；输入或拍照，自动查车型）</label><div class="inw"><input id="bvin" value="' + esc(b.vin) + '" placeholder="17 位" autocapitalize="characters" autocomplete="off" spellcheck="false"><button class="incam" type="button" data-snap="vin" aria-label="拍 VIN 码识别">' + I.cam + '</button></div></div>' +
+    '<div class="sec"><div class="f"><label for="bplate">车牌 <b style="color:#DC2626">*</b></label><div class="inw"><input id="bplate" value="' + esc(b.plate) + '" placeholder="CMKP 482" autocapitalize="characters"><button class="incam" type="button" data-snap="plate" aria-label="拍车牌识别">' + I.cam + '</button></div></div>' +
+    '<div class="f"><label for="bvin">VIN <b style="color:#DC2626">*</b>（输入或拍照，自动查车型）</label><div class="inw"><input id="bvin" value="' + esc(b.vin) + '" placeholder="17 位" autocapitalize="characters" autocomplete="off" spellcheck="false"><button class="incam" type="button" data-snap="vin" aria-label="拍 VIN 码识别">' + I.cam + '</button></div></div>' +
     '<div class="f"><label for="bcar">车型（年份 品牌 型号）</label><input id="bcar" value="' + esc(b.car) + '" placeholder="2019 Toyota RAV4"></div>' +
     '<p class="small" id="bsrc">📷 拍车尾车牌，或挡风玻璃左下角 / 车门框上的 VIN 码。照片只用来识别，不保存。</p><div class="err" id="berr"></div></div>' +
     '<button class="btn btn-navy" id="bnext" type="button">下一步：语音录入</button></div>';
@@ -474,7 +474,9 @@ function renderBuild() {
         vin = document.getElementById('bvin').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (!plate) { err.textContent = '请填车牌。'; return; }
     if (!car) { err.textContent = '请填车型。'; return; }
-    if (vin && vin.length !== 17) { err.textContent = 'VIN 应该是 17 位，不确定就清空。'; return; }
+    if (!vin) { err.textContent = '请填 VIN（17 位），可以点框里的📷拍照识别。'; return; }
+    if (vin.length !== 17) { err.textContent = 'VIN 应该是 17 位，现在是 ' + vin.length + ' 位，请核对。'; return; }
+    if (/[IOQ]/.test(vin)) { err.textContent = 'VIN 里不会有 I、O、Q，请核对（常见是 1 和 0 看错）。'; return; }
     S.build = { car: car, plate: plate, vin: vin };
     openTech();
   };
