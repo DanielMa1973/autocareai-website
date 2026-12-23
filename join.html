@@ -70,7 +70,8 @@
   var $ = function (id) { return document.getElementById(id); };
 
   function show(type, text) { var m = $('msg'); m.className = 'msg ' + type; m.textContent = text; m.hidden = false; }
-  function dashUrl() { var u = 'dashboard.html?shop=' + encodeURIComponent(shop); if (API !== 'https://autocareai-api.dalinma49.workers.dev') u += '&api=' + encodeURIComponent(API); return u; }
+  var BACK = /^\/t\/\?id=[A-Za-z0-9-]{4,20}$/.test(params.get('back') || '') ? params.get('back') : '';
+  function dashUrl() { if (BACK) return BACK; var u = 'dashboard.html?shop=' + encodeURIComponent(shop); if (API !== 'https://autocareai-api.dalinma49.workers.dev') u += '&api=' + encodeURIComponent(API); return u; }
 
   if (!/^[a-z0-9_-]{1,40}$/.test(shop)) {
     $('title').textContent = '链接不完整';
@@ -79,7 +80,7 @@
     return;
   }
   $('shopName').textContent = SHOP_NAMES[shop] || shop;
-  $('ownerLink').href = dashUrl();
+  $('ownerLink').href = 'dashboard.html?shop=' + encodeURIComponent(shop) + (BACK ? '&back=' + encodeURIComponent(BACK) : '');
   document.title = '加入 ' + (SHOP_NAMES[shop] || shop) + ' · AutocareAI';
 
   // 已经登录过这家店 → 直接进看板（除非链接里带了新邀请码）
@@ -100,7 +101,7 @@
         if (res.status === 200 && res.d && res.d.ok && res.d.token) {
           try { localStorage.setItem(KEY, JSON.stringify({ token: res.d.token, name: res.d.name })); } catch (e) {}
           // 把邀请码从地址栏去掉，避免截图或转发时泄露
-          history.replaceState(null, '', location.pathname + '?shop=' + encodeURIComponent(shop));
+          history.replaceState(null, '', location.pathname + '?shop=' + encodeURIComponent(shop) + (BACK ? '&back=' + encodeURIComponent(BACK) : ''));
           show('ok', '欢迎，' + res.d.name + '！正在进入后台…');
           setTimeout(function () { location.replace(dashUrl()); }, 900);
         } else {
