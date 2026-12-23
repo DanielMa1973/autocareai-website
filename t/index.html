@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AutocareAI 智能保养贴 · 车卡页 v1.0 · 2026-12-20 · 车主扫码/碰贴纸打开：激活、车卡、底部聊天、出事了；门店员工登录后同一页面可语音录入电子保养卡。用法：/t/?id=HF-XXXXX -->
+<!-- AutocareAI 智能保养贴 · 车卡页 v1.1 · 2026-12-23（新贴纸先建卡：车牌+车型，可拍照识别）· 车主扫码/碰贴纸打开：激活、车卡、底部聊天、出事了；门店员工登录后同一页面可语音录入电子保养卡。用法：/t/?id=HF-XXXXX -->
 <html lang="zh-Hans">
 <head>
 <meta charset="UTF-8">
@@ -220,7 +220,7 @@ function load() {
     .then(function (d) {
       S.data = d; S.shop = d.shop;
       document.title = (d.shop && d.shop.name ? d.shop.name + ' · ' : '') + '我的车卡';
-      if (d.status !== 'bound') { if (creds()) openTech(); else renderUnbound(); return; }
+      if (d.status !== 'bound') { if (creds()) renderBuild(); else renderUnbound(); return; }
       if (!ls('aca_seen_' + TAG)) renderActivate(); else renderCard();
     })
     .catch(function () { renderMsg('暂时打不开车卡', '网络可能有点问题，稍后再扫一次试试。'); });
@@ -419,23 +419,82 @@ function renderSOS() {
   window.scrollTo(0, 0);
 }
 
+// ---------- 建卡（新贴纸第一次）：车牌 + 车型，可拍照识别 ----------
+function renderBuild() {
+  S.view = 'build';
+  var b = S.build || { car: '', plate: '', vin: '' };
+  app.innerHTML = '<div class="tech"><div class="thead"><b>建电子保养卡 · ' + esc(S.shop.name || '') + '</b></div>' +
+    '<div class="okbox">' + I.ok + '<div><b>贴纸 ' + esc(TAG) + ' · 新贴纸</b><span>第一步：确认车牌和车型，以后扫这张贴纸就不用再填</span></div></div>' +
+    '<button class="btn btn-navy" id="snap" type="button">📷 拍照识别</button>' +
+    '<p class="small" style="margin-top:-4px">拍车尾车牌，或挡风玻璃左下角 / 车门框上的 VIN 码（17 位）。拍 VIN 能自动查出年份和车型。照片只用来识别，不保存。</p>' +
+    '<input type="file" id="bfile" accept="image/*" capture="environment" class="hide">' +
+    '<div class="err" id="berr"></div>' +
+    '<div class="sec"><div class="f"><label for="bplate">车牌</label><input id="bplate" value="' + esc(b.plate) + '" placeholder="CMKP 482" autocapitalize="characters"></div>' +
+    '<div class="f"><label for="bcar">车型（年份 品牌 型号）</label><input id="bcar" value="' + esc(b.car) + '" placeholder="2019 Toyota RAV4"></div>' +
+    '<div class="f"><label for="bvin">VIN（可不填）</label><input id="bvin" value="' + esc(b.vin) + '" placeholder="17 位" autocapitalize="characters"></div>' +
+    '<p class="small" id="bsrc"></p></div>' +
+    '<button class="btn btn-navy" id="bnext" type="button">下一步：语音录入</button></div>';
+  var snap = document.getElementById('snap'), bf = document.getElementById('bfile'), err = document.getElementById('berr');
+  snap.onclick = function () { bf.click(); };
+  bf.onchange = function (e) {
+    var f = e.target.files[0]; e.target.value = '';
+    if (!f || !/^image\//.test(f.type)) return;
+    err.textContent = ''; snap.disabled = true; snap.textContent = '正在识别…';
+    shrink(f, 1600, function (url) {
+      staffApi('parse', { image: url.split(',')[1], media_type: 'image/jpeg' }).then(function (r) {
+        var sc = r.scan || {}, got = [];
+        if (sc.plate) { document.getElementById('bplate').value = sc.plate; got.push('车牌'); }
+        if (sc.car) { document.getElementById('bcar').value = sc.car; got.push('车型'); }
+        if (sc.vin) { document.getElementById('bvin').value = sc.vin; got.push('VIN'); }
+        document.getElementById('bsrc').textContent = got.length ? '已识别：' + got.join('、') + (sc.source === 'vin' ? '（车型由 VIN 查出）' : sc.car ? '（车型是看车标猜的，请核对）' : '') + '。请核对一下。' : '';
+        if (!got.length) err.textContent = '没认出来，换个角度再拍一张，或者直接手填。';
+      }).catch(function (e2) {
+        err.textContent = e2.status === 401 ? '登录已失效，请重新用邀请链接登录。' : '识别失败了，再拍一张或直接手填。';
+      }).then(function () { snap.disabled = false; snap.textContent = '📷 拍照识别'; });
+    });
+  };
+  document.getElementById('bnext').onclick = function () {
+    var car = document.getElementById('bcar').value.trim(), plate = document.getElementById('bplate').value.trim().toUpperCase(),
+        vin = document.getElementById('bvin').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!plate) { err.textContent = '请填车牌。'; return; }
+    if (!car) { err.textContent = '请填车型。'; return; }
+    if (vin && vin.length !== 17) { err.textContent = 'VIN 应该是 17 位，不确定就清空。'; return; }
+    S.build = { car: car, plate: plate, vin: vin };
+    openTech();
+  };
+  window.scrollTo(0, 0);
+}
+function shrink(f, max, cb) {
+  var img = new Image(), r = new FileReader();
+  r.onload = function (ev) { img.src = ev.target.result; };
+  img.onload = function () {
+    var w = img.width, h = img.height;
+    if (w > max || h > max) { if (w > h) { h = Math.round(h * max / w); w = max; } else { w = Math.round(w * max / h); h = max; } }
+    var c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
+    cb(c.toDataURL('image/jpeg', 0.85));
+  };
+  r.readAsDataURL(f);
+}
+
 // ---------- 技师录入：说一句话 → 整理 → 确认 → 更新车卡 ----------
 var REC = null;
 function openTech() {
   S.view = 'tech';
   var d = S.data, bound = d.status === 'bound';
+  if (!bound && !S.build) { renderBuild(); return; }
   S.tech = { text: '' };
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   app.innerHTML = '<div class="tech"><div class="thead"><b>技师录入 · ' + esc(S.shop.name || '') + '</b>' + (bound ? '<button class="link" id="tback" style="padding:8px 0">返回车卡</button>' : '') + '</div>' +
-    '<div class="okbox">' + I.ok + '<div><b>贴纸 ' + esc(TAG) + (bound ? ' · ' + esc(d.car) : ' · 新贴纸') + '</b><span>' +
-    (bound ? '上次记录 ' + esc(km(d.mileage)) + (d.last_date ? ' · ' + esc(fmtDate(d.last_date)) : '') : '第一次录入会把这张贴纸绑定到这辆车') + '</span></div></div>' +
+    '<div class="okbox">' + I.ok + '<div><b>贴纸 ' + esc(TAG) + (bound ? ' · ' + esc(d.car) : ' · ' + esc(S.build.car)) + '</b><span>' +
+    (bound ? '上次记录 ' + esc(km(d.mileage)) + (d.last_date ? ' · ' + esc(fmtDate(d.last_date)) : '') : '车牌 ' + esc(S.build.plate) + ' · <button class="link" id="tedit" style="padding:0">改</button>') + '</span></div></div>' +
     '<div class="hint3"><b>说这几件事就行</b><div class="g3"><span>里程</span><span>今天做了啥</span><span>还有啥待办</span></div>' +
-    (bound ? '' : '<span style="font-size:13px;color:#C9D2E3">新车再加一句车型和车牌，比如“2019 款 RAV4，车牌 CMKP 482”</span>') + '</div>' +
+    '</div>' +
     (SR ? '<button class="mic" id="mic" aria-label="点一下开始说话，再点一下结束">' + I.mic + '</button><div class="micl" id="micl">点一下开始说话</div>' : '') +
     '<label class="sr" for="say">技师原话</label><textarea class="say" id="say" placeholder="例：八万六千公里，换了机油，前 brake pad 剩三成，三个月内换，雨刷该换了。"></textarea>' +
     '<p class="small">' + (SR ? '说完会自动出现在上面，可以直接改字。' : '点输入框，用键盘上的麦克风说话，或者直接打字。') + '</p>' +
     '<div class="err" id="terr"></div><button class="btn btn-navy" id="parse">AI 整理</button></div>';
   var tb = document.getElementById('tback'); if (tb) tb.onclick = function () { stopRec(); renderCard(); };
+  var te = document.getElementById('tedit'); if (te) te.onclick = function () { stopRec(); renderBuild(); };
   if (SR) setupRec(SR);
   document.getElementById('parse').onclick = doParse;
   window.scrollTo(0, 0);
@@ -485,7 +544,7 @@ function renderConfirm() {
     '<b style="font-size:22px;color:var(--navy)">看一眼，没错就确认</b>' +
     '<div class="sec"><div class="f"><label for="mil">里程（km）</label><input id="mil" inputmode="numeric" value="' + esc(p.mileage || '') + '" placeholder="例：86000"></div>' +
     S.tech.warnings.map(function (w) { return '<div class="warn">' + esc(w) + '</div>'; }).join('') +
-    (bound ? '' : '<div class="row2"><div class="f"><label for="car">车型</label><input id="car" value="' + esc(p.car || '') + '" placeholder="2019 丰田 RAV4"></div><div class="f"><label for="plate">车牌</label><input id="plate" value="' + esc(p.plate || '') + '" placeholder="CMKP 482" autocapitalize="characters"></div></div>') +
+    (bound ? '' : '<p class="small">新卡：' + esc(S.build.car) + ' · 车牌 ' + esc(S.build.plate) + '</p>') +
     '</div>' +
     '<div class="sec"><h3>今天做了</h3><div id="svcs" style="display:flex;flex-direction:column;gap:8px">' + svcs.map(svcRow).join('') + '</div><button class="add" type="button" id="addsvc">+ 加一项</button>' +
     '<p class="small">做了换机油，会自动算下次保养（' + 8000 + ' km 或 6 个月，先到为准）。</p></div>' +
@@ -516,12 +575,10 @@ function doSave() {
       return { item: t.querySelector('[data-item]').value.trim(), level: on ? on.getAttribute('data-lv') : 'yellow', due: t.querySelector('[data-due]').value.trim() };
     }).filter(function (t) { return t.item; }),
     next_km: S.tech.p.next_km || null, next_date: S.tech.p.next_date || null };
-  var car = document.getElementById('car'), plate = document.getElementById('plate');
-  if (car) { body.car = car.value.trim(); if (!body.car) { err.textContent = '新贴纸请填车型。'; return; } }
-  if (plate) body.plate = plate.value.trim();
+  if (S.data.status !== 'bound' && S.build) { body.car = S.build.car; body.plate = S.build.plate; if (S.build.vin) body.vin = S.build.vin; }
   err.textContent = ''; btn.disabled = true; btn.textContent = '正在保存…';
   staffApi('record', body).then(function (r) {
-    S.data = Object.assign({}, S.data, r.card, { status: 'bound' });
+    S.data = Object.assign({}, S.data, r.card, { status: 'bound' }); S.build = null;
     app.innerHTML = '<div class="center" style="color:var(--ink)">' + I.ok.replace('class="ic"', 'class="ic" style="width:56px;height:56px"') +
       '<b style="font-size:22px">车卡已更新</b><p style="color:var(--mut)">' + esc(S.data.car) + ' · ' + esc(km(S.data.mileage)) +
       (S.data.next_date ? '<br>下次保养 ' + esc(monthLabel(S.data.next_date)) + (S.data.next_km ? ' 或 ' + esc(km(S.data.next_km)) : '') : '') + '</p>' +
