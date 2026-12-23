@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AutocareAI 智能保养贴 · 车卡页 v1.2 · 2026-12-23（新贴纸先建卡：车牌+车型，拍照或粘贴 VIN 识别）· 车主扫码/碰贴纸打开：激活、车卡、底部聊天、出事了；门店员工登录后同一页面可语音录入电子保养卡。用法：/t/?id=HF-XXXXX -->
+<!-- AutocareAI 智能保养贴 · 车卡页 v1.4 · 2026-12-23（拍照按钮放进车牌/VIN 输入框；保存后可直接扫下一台；新贴纸先建卡：车牌+车型，拍照或粘贴 VIN 识别）· 车主扫码/碰贴纸打开：激活、车卡、底部聊天、出事了；门店员工登录后同一页面可语音录入电子保养卡。用法：/t/?id=HF-XXXXX -->
 <html lang="zh-Hans">
 <head>
 <meta charset="UTF-8">
@@ -159,6 +159,9 @@ textarea.say{width:100%;min-height:110px;border:1.5px solid #CBD2DD;border-radiu
 .add{background:none;border:none;color:var(--gold-ink);font-weight:700;font-size:14px;padding:8px 0;text-align:left}
 .sec{background:#fff;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
 .sec h3{font-size:14px;color:var(--mut)}
+.inw{position:relative}.inw input{padding-right:56px}
+.incam{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:44px;height:40px;border:none;border-radius:8px;background:var(--gold-soft);color:var(--navy);display:grid;place-items:center}
+.incam:disabled{opacity:.5}
 .err{color:#B91C1C;font-size:14px;font-weight:600;min-height:20px}
 </style>
 </head>
@@ -425,21 +428,19 @@ function renderBuild() {
   var b = S.build || { car: '', plate: '', vin: '' };
   app.innerHTML = '<div class="tech"><div class="thead"><b>建电子保养卡 · ' + esc(S.shop.name || '') + '</b></div>' +
     '<div class="okbox">' + I.ok + '<div><b>贴纸 ' + esc(TAG) + ' · 新贴纸</b><span>第一步：确认车牌和车型，以后扫这张贴纸就不用再填</span></div></div>' +
-    '<button class="btn btn-navy" id="snap" type="button">📷 拍照识别</button>' +
-    '<p class="small" style="margin-top:-4px">拍车尾车牌，或挡风玻璃左下角 / 车门框上的 VIN 码（17 位）。拍 VIN 能自动查出年份和车型。照片只用来识别，不保存。</p>' +
     '<input type="file" id="bfile" accept="image/*" capture="environment" class="hide">' +
-    '<div class="err" id="berr"></div>' +
-    '<div class="sec"><div class="f"><label for="bplate">车牌</label><input id="bplate" value="' + esc(b.plate) + '" placeholder="CMKP 482" autocapitalize="characters"></div>' +
-    '<div class="f"><label for="bvin">VIN（粘贴或输入 17 位，自动查车型；可不填）</label><input id="bvin" value="' + esc(b.vin) + '" placeholder="例：2T3W1RFV8KW012345" autocapitalize="characters" autocomplete="off" spellcheck="false"></div>' +
+    '<div class="sec"><div class="f"><label for="bplate">车牌</label><div class="inw"><input id="bplate" value="' + esc(b.plate) + '" placeholder="CMKP 482" autocapitalize="characters"><button class="incam" type="button" data-snap="plate" aria-label="拍车牌识别">' + I.cam + '</button></div></div>' +
+    '<div class="f"><label for="bvin">VIN（可不填；输入或拍照，自动查车型）</label><div class="inw"><input id="bvin" value="' + esc(b.vin) + '" placeholder="17 位" autocapitalize="characters" autocomplete="off" spellcheck="false"><button class="incam" type="button" data-snap="vin" aria-label="拍 VIN 码识别">' + I.cam + '</button></div></div>' +
     '<div class="f"><label for="bcar">车型（年份 品牌 型号）</label><input id="bcar" value="' + esc(b.car) + '" placeholder="2019 Toyota RAV4"></div>' +
-    '<p class="small" id="bsrc"></p></div>' +
+    '<p class="small" id="bsrc">📷 拍车尾车牌，或挡风玻璃左下角 / 车门框上的 VIN 码。照片只用来识别，不保存。</p><div class="err" id="berr"></div></div>' +
     '<button class="btn btn-navy" id="bnext" type="button">下一步：语音录入</button></div>';
-  var snap = document.getElementById('snap'), bf = document.getElementById('bfile'), err = document.getElementById('berr');
-  snap.onclick = function () { bf.click(); };
+  var bf = document.getElementById('bfile'), err = document.getElementById('berr'), snaps = app.querySelectorAll('[data-snap]'), want = '';
+  function busy(on) { snaps.forEach(function (x) { x.disabled = on; }); }
+  snaps.forEach(function (x) { x.onclick = function () { want = x.getAttribute('data-snap'); bf.click(); }; });
   bf.onchange = function (e) {
     var f = e.target.files[0]; e.target.value = '';
     if (!f || !/^image\//.test(f.type)) return;
-    err.textContent = ''; snap.disabled = true; snap.textContent = '正在识别…';
+    err.textContent = ''; busy(true); document.getElementById('bsrc').textContent = '正在识别' + (want === 'vin' ? ' VIN' : '车牌') + '…';
     shrink(f, 1600, function (url) {
       staffApi('parse', { image: url.split(',')[1], media_type: 'image/jpeg' }).then(function (r) {
         var sc = r.scan || {}, got = [];
@@ -447,10 +448,11 @@ function renderBuild() {
         if (sc.car) { document.getElementById('bcar').value = sc.car; got.push('车型'); }
         if (sc.vin) { document.getElementById('bvin').value = sc.vin; got.push('VIN'); }
         document.getElementById('bsrc').textContent = got.length ? '已识别：' + got.join('、') + (sc.source === 'vin' ? '（车型由 VIN 查出）' : sc.car ? '（车型是看车标猜的，请核对）' : '') + '。请核对一下。' : '';
-        if (!got.length) err.textContent = '没认出来，换个角度再拍一张，或者直接手填。';
+        if (!got.length) { document.getElementById('bsrc').textContent = ''; err.textContent = '没认出来，换个角度再拍一张，或者直接手填。'; }
       }).catch(function (e2) {
+        document.getElementById('bsrc').textContent = '';
         err.textContent = e2.status === 401 ? '登录已失效，请重新用邀请链接登录。' : '识别失败了，再拍一张或直接手填。';
-      }).then(function () { snap.disabled = false; snap.textContent = '📷 拍照识别'; });
+      }).then(function () { busy(false); });
     });
   };
   var vinIn = document.getElementById('bvin'), lastVin = '';
@@ -596,7 +598,8 @@ function doSave() {
     app.innerHTML = '<div class="center" style="color:var(--ink)">' + I.ok.replace('class="ic"', 'class="ic" style="width:56px;height:56px"') +
       '<b style="font-size:22px">车卡已更新</b><p style="color:var(--mut)">' + esc(S.data.car) + ' · ' + esc(km(S.data.mileage)) +
       (S.data.next_date ? '<br>下次保养 ' + esc(monthLabel(S.data.next_date)) + (S.data.next_km ? ' 或 ' + esc(km(S.data.next_km)) : '') : '') + '</p>' +
-      '<button class="btn btn-navy" id="seecard" style="max-width:320px">看看车主看到的车卡</button><p class="small">做下一台：用手机相机扫下一张贴纸。</p></div>';
+      '<a class="btn btn-gold" style="max-width:320px" href="/dashboard.html?shop=' + encodeURIComponent(S.shop.id) + '&scan=1#tags">📷 扫下一台</a>' +
+      '<button class="btn btn-line" id="seecard" style="max-width:320px">看看车主看到的车卡</button></div>';
     document.getElementById('seecard').onclick = function () { ls('aca_seen_' + TAG, '1'); renderCard(); };
   }).catch(function (e) {
     btn.disabled = false; btn.textContent = '确认，更新车卡';
