@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AutocareAI 智能保养贴 · 车卡页 v1.1 · 2026-12-23（新贴纸先建卡：车牌+车型，可拍照识别）· 车主扫码/碰贴纸打开：激活、车卡、底部聊天、出事了；门店员工登录后同一页面可语音录入电子保养卡。用法：/t/?id=HF-XXXXX -->
+<!-- AutocareAI 智能保养贴 · 车卡页 v1.2 · 2026-12-23（新贴纸先建卡：车牌+车型，拍照或粘贴 VIN 识别）· 车主扫码/碰贴纸打开：激活、车卡、底部聊天、出事了；门店员工登录后同一页面可语音录入电子保养卡。用法：/t/?id=HF-XXXXX -->
 <html lang="zh-Hans">
 <head>
 <meta charset="UTF-8">
@@ -430,8 +430,8 @@ function renderBuild() {
     '<input type="file" id="bfile" accept="image/*" capture="environment" class="hide">' +
     '<div class="err" id="berr"></div>' +
     '<div class="sec"><div class="f"><label for="bplate">车牌</label><input id="bplate" value="' + esc(b.plate) + '" placeholder="CMKP 482" autocapitalize="characters"></div>' +
+    '<div class="f"><label for="bvin">VIN（粘贴或输入 17 位，自动查车型；可不填）</label><input id="bvin" value="' + esc(b.vin) + '" placeholder="例：2T3W1RFV8KW012345" autocapitalize="characters" autocomplete="off" spellcheck="false"></div>' +
     '<div class="f"><label for="bcar">车型（年份 品牌 型号）</label><input id="bcar" value="' + esc(b.car) + '" placeholder="2019 Toyota RAV4"></div>' +
-    '<div class="f"><label for="bvin">VIN（可不填）</label><input id="bvin" value="' + esc(b.vin) + '" placeholder="17 位" autocapitalize="characters"></div>' +
     '<p class="small" id="bsrc"></p></div>' +
     '<button class="btn btn-navy" id="bnext" type="button">下一步：语音录入</button></div>';
   var snap = document.getElementById('snap'), bf = document.getElementById('bfile'), err = document.getElementById('berr');
@@ -452,6 +452,20 @@ function renderBuild() {
         err.textContent = e2.status === 401 ? '登录已失效，请重新用邀请链接登录。' : '识别失败了，再拍一张或直接手填。';
       }).then(function () { snap.disabled = false; snap.textContent = '📷 拍照识别'; });
     });
+  };
+  var vinIn = document.getElementById('bvin'), lastVin = '';
+  vinIn.oninput = function () {
+    var v = vinIn.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (v.length !== 17 || v === lastVin) return;
+    lastVin = v; vinIn.value = v;
+    var src = document.getElementById('bsrc');
+    if (/[IOQ]/.test(v)) { src.textContent = 'VIN 里不会有 I、O、Q，请核对（常见是 1 和 0 看错）。'; return; }
+    src.textContent = '正在用 VIN 查车型…';
+    staffApi('parse', { vin: v }).then(function (r) {
+      var sc = r.scan || {};
+      if (sc.car) { document.getElementById('bcar').value = sc.car; src.textContent = '车型由 VIN 查出：' + sc.car + '。请核对一下。'; }
+      else src.textContent = '这个 VIN 没查到车型，请核对 VIN 或手填车型。';
+    }).catch(function () { src.textContent = '查车型失败，请手填车型。'; });
   };
   document.getElementById('bnext').onclick = function () {
     var car = document.getElementById('bcar').value.trim(), plate = document.getElementById('bplate').value.trim().toUpperCase(),
